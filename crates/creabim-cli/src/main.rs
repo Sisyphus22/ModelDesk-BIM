@@ -28,8 +28,11 @@ usage: (<model> is a .modeldesk project or a legacy .modeldesk.json file)
                                        paving, planting and a car
   modeldesk catalogue [out-dir]          list the starter catalogue, or write
                                        each object as a catalogue file
-  modeldesk catalogue-import <file> <dir>
-                                       read a .blend, .FCStd, .gltf or .glb
+  modeldesk catalogue-turn <dir> <key> <degrees>
+                                       turn an object of a catalogue folder,
+                                       so its back stands against walls
+  modeldesk catalogue-import [--apart] <file> <dir>
+                                       read a .dae, .blend, .FCStd, .gltf or .glb
                                        file as one catalogue object into dir
   modeldesk build <spec.json> <out>      build a model from a JSON description
                                        (docs/json-format.md)
@@ -135,6 +138,67 @@ fn main() -> ExitCode {
             }
             Ok(())
         }
+        ["catalogue-turn", dir, key, degrees] => {
+            let at = |ext: &str| std::path::Path::new(dir).join(format!("{key}.{ext}"));
+            let turned = || -> Result<(), String> {
+                let degrees: f64 = degrees.parse().map_err(|_| "not an angle".to_string())?;
+                let text = std::fs::read_to_string(at("json")).map_err(|e| e.to_string())?;
+                let mut c: creabim_core::objects::CatalogueObject =
+                    serde_json::from_str(&text).map_err(|e| e.to_string())?;
+                let mut full = match std::fs::read(at("full")) {
+                    Ok(b) => Some(
+                        creabim_geom::fullshape::Detail::from_bytes(&b)
+                            .ok_or("its full shape can't be read")?,
+                    ),
+                    Err(_) => None,
+                };
+                creabim_exchange::catalogue::turn(&mut c, full.as_mut(), degrees);
+                if let Some(d) = full {
+                    std::fs::write(at("full"), d.to_bytes()).map_err(|e| e.to_string())?;
+                }
+                std::fs::write(at("json"), c.to_json()).map_err(|e| e.to_string())
+            };
+            turned()
+        }
+        ["catalogue-import", "--apart", file, dir] => {
+            let path = std::path::Path::new(file);
+            let slug = |s: &str| {
+                let s: String = s
+                    .to_lowercase()
+                    .chars()
+                    .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+                    .collect();
+                s.trim_matches('-').to_string()
+            };
+            let stem = slug(path.file_stem().and_then(|s| s.to_str()).unwrap_or("object"));
+            creabim_exchange::dae::read_file(path, true)
+                .map_err(|e| e.to_string())
+                .and_then(|pieces| {
+                    std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+                    for (n, p) in pieces.into_iter().enumerate() {
+                        let key = format!("{stem}-{}", n + 1);
+                        let (c, d) = creabim_exchange::catalogue::full_object(
+                            p.detail,
+                            &p.name,
+                            &format!("user/{key}"),
+                        );
+                        let s = c.object.size();
+                        println!(
+                            "{key} \"{}\": {:.2} × {:.2} × {:.2} m, {} triangles, {} for drawings",
+                            p.name,
+                            s.x,
+                            s.y,
+                            s.z,
+                            d.triangles.len(),
+                            c.object.parts.iter().map(|p| p.mesh.faces.len()).sum::<usize>()
+                        );
+                        let to = |ext: &str| std::path::Path::new(dir).join(format!("{key}.{ext}"));
+                        std::fs::write(to("full"), d.to_bytes()).map_err(|e| e.to_string())?;
+                        std::fs::write(to("json"), c.to_json()).map_err(|e| e.to_string())?;
+                    }
+                    Ok(())
+                })
+        }
         ["catalogue-import", file, dir] => {
             let path = std::path::Path::new(file);
             let stem = path
@@ -143,10 +207,14 @@ fn main() -> ExitCode {
                 .unwrap_or("object")
                 .to_lowercase()
                 .replace(|c: char| !c.is_ascii_alphanumeric(), "-");
-            creabim_exchange::catalogue::read_file(path, &format!("user/{stem}"))
+            creabim_exchange::catalogue::read_full(path, &format!("user/{stem}"))
                 .map_err(|e| e.to_string())
-                .and_then(|c| {
+                .and_then(|(c, full)| {
                     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+                    if let Some(d) = full {
+                        let to = std::path::Path::new(dir).join(format!("{stem}.full"));
+                        std::fs::write(to, d.to_bytes()).map_err(|e| e.to_string())?;
+                    }
                     let out = std::path::Path::new(dir).join(format!("{stem}.json"));
                     std::fs::write(&out, c.to_json()).map_err(|e| e.to_string())?;
                     let s = c.object.size();

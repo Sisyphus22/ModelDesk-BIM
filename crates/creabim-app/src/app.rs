@@ -4197,6 +4197,7 @@ impl CreaBimApp {
         };
         let now = ui.input(|i| i.time);
         let (lamps, lamps_key) = self.lamps_now();
+        let full = self.full_shapes();
         let tex = self.rendered.update(
             ui.ctx(),
             crate::rendered::View {
@@ -4207,6 +4208,7 @@ impl CreaBimApp {
                 pixels: size,
                 scene_gen: self.geometry_gen,
                 items: &self.scene,
+                full,
                 ground,
                 sun,
                 lamps,

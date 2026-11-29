@@ -63,6 +63,10 @@ pub enum RenderMode {
     Blueprint,
     /// A model cut from balsa on a cork base, with sponge trees.
     Balsa,
+    /// Fine pen line and scribbled leaves over flat washes, on cream paper.
+    PenWash,
+    /// Vermilion and violet markers on kraft paper, white highlights.
+    Kraft,
 }
 
 /// The four display buttons of the 3D view's header, each a family of
@@ -128,7 +132,7 @@ impl Family {
 
 impl RenderMode {
     /// The drawing styles, as Properties lists them.
-    pub const STYLES: [RenderMode; 11] = [
+    pub const STYLES: [RenderMode; 13] = [
         RenderMode::Toon,
         RenderMode::Clay,
         RenderMode::LineWash,
@@ -140,6 +144,8 @@ impl RenderMode {
         RenderMode::Comic,
         RenderMode::Blueprint,
         RenderMode::Balsa,
+        RenderMode::PenWash,
+        RenderMode::Kraft,
     ];
 
     /// The display button it belongs to.
@@ -157,14 +163,16 @@ impl RenderMode {
             | RenderMode::Marker
             | RenderMode::Comic
             | RenderMode::Blueprint
-            | RenderMode::Balsa => Family::Style,
+            | RenderMode::Balsa
+            | RenderMode::PenWash
+            | RenderMode::Kraft => Family::Style,
             RenderMode::Realtime | RenderMode::RealtimeReflections | RenderMode::PathTraced => {
                 Family::Rendered
             }
         }
     }
 
-    pub const ALL: [RenderMode; 18] = [
+    pub const ALL: [RenderMode; 20] = [
         RenderMode::Shaded,
         RenderMode::ShadedEdges,
         RenderMode::HiddenLine,
@@ -182,6 +190,8 @@ impl RenderMode {
         RenderMode::Comic,
         RenderMode::Blueprint,
         RenderMode::Balsa,
+        RenderMode::PenWash,
+        RenderMode::Kraft,
         RenderMode::PathTraced,
     ];
 
@@ -205,6 +215,8 @@ impl RenderMode {
             RenderMode::Comic => "Comic",
             RenderMode::Blueprint => "Blueprint",
             RenderMode::Balsa => "Balsa model",
+            RenderMode::PenWash => "Pen and wash",
+            RenderMode::Kraft => "Kraft marker",
         }
     }
 
@@ -228,6 +240,8 @@ impl RenderMode {
             RenderMode::Comic => "palette",
             RenderMode::Blueprint => "grid-3x3",
             RenderMode::Balsa => "box",
+            RenderMode::PenWash => "pen-tool",
+            RenderMode::Kraft => "pencil",
         }
     }
 
@@ -257,6 +271,8 @@ impl RenderMode {
             RenderMode::Marker => "Felt marker strokes on layout paper, with a thin pen line",
             RenderMode::Comic => "Strong colour, halftone dots and heavy lines",
             RenderMode::Blueprint => "White lines on blue, with a faint grid and hatched shade",
+            RenderMode::PenWash => "Fine pen line and scribbled leaves over flat washes, on cream paper",
+            RenderMode::Kraft => "Vermilion and violet markers on kraft paper, white highlights",
             RenderMode::Balsa => "A model cut from balsa on a cork base, with sponge trees",
             RenderMode::PathTraced => {
                 "Real light, bounced: refines pass by pass while the view stays still"
@@ -287,6 +303,8 @@ impl RenderMode {
             RenderMode::Comic => Mode::Look(Look::Comic),
             RenderMode::Blueprint => Mode::Look(Look::Blueprint),
             RenderMode::Balsa => Mode::Look(Look::Balsa),
+            RenderMode::PenWash => Mode::Look(Look::PenWash),
+            RenderMode::Kraft => Mode::Look(Look::Kraft),
             RenderMode::PathTraced => Mode::Path { samples: 256 },
         })
     }

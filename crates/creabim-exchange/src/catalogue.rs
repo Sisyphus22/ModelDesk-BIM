@@ -10,10 +10,129 @@ use creabim_core::objects::{
     self, CatalogueObject, IfcKind, Mount, ObjectCategory, ObjectPart, ObjectType,
 };
 use creabim_core::{Hatch, Material};
+use creabim_geom::fullshape::Detail;
 use std::path::Path;
 
 /// The file kinds an object can be read from (lower-case extensions).
-pub const EXTENSIONS: &[&str] = &["blend", "fcstd", "gltf", "glb"];
+pub const EXTENSIONS: &[&str] = &["dae", "blend", "fcstd", "gltf", "glb"];
+
+/// Read a file as a catalogue object keyed `key`, with its full shape and
+/// textures for renders when the file has them.
+pub fn read_full(
+    path: &Path,
+    key: &str,
+) -> Result<(CatalogueObject, Option<Detail>), ExchangeError> {
+    if !is_dae(path) {
+        return read_file(path, key).map(|c| (c, None));
+    }
+    let stem = words_of(path);
+    crate::dae::read_file(path, false)?
+        .into_iter()
+        .next()
+        .map(|p| full_object(p.detail, &stem, key))
+        .map(|(c, d)| (c, Some(d)))
+        .ok_or_else(|| ExchangeError::Other("the file has no shapes in it".into()))
+}
+
+fn is_dae(path: &Path) -> bool {
+    path.extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("dae"))
+}
+
+fn words_of(path: &Path) -> String {
+    path.file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("Object")
+        .replace(['_', '-'], " ")
+}
+
+/// An object made of a full shape: its lighter parts, and the shape set
+/// on the floor as they are.
+pub fn full_object(mut d: Detail, name: &str, key: &str) -> (CatalogueObject, Detail) {
+    if let Some((lo, hi)) = d.bounds() {
+        d.shift([-(lo[0] + hi[0]) / 2.0, -hi[1], -lo[2]]);
+    }
+    let d = crate::dae::lighter(&d, crate::dae::FULL);
+    let (parts, mut materials) = crate::dae::light_parts(&d);
+    // a material is found by its name in a project, and files' names for
+    // them are anything ("material 5"): each object's are its own
+    for (n, _) in materials.iter_mut().flatten() {
+        *n = format!("{} · {n}", name.trim());
+    }
+    let (category, ifc, mount) = guess(name);
+    let name = name.trim();
+    let mut chars = if name.is_empty() { "Object" } else { name }.chars();
+    let name = chars
+        .next()
+        .map(|c| c.to_uppercase().chain(chars).collect())
+        .unwrap_or_default();
+    let c = CatalogueObject {
+        key: key.to_string(),
+        name,
+        description: String::new(),
+        object: ObjectType {
+            category,
+            ifc,
+            mount,
+            offset: 0.0,
+            parts,
+            symbol: crate::topview::symbol(&d),
+            catalogue: Some(key.to_string()),
+            light: None,
+        },
+        materials,
+    };
+    (c, d)
+}
+
+/// Turn an object `degrees` counter-clockwise seen from above, so that its
+/// front faces -Y and its back can stand against a wall.
+pub fn turn(c: &mut CatalogueObject, full: Option<&mut Detail>, degrees: f64) {
+    let (sn, cs) = match degrees.rem_euclid(360.0) {
+        90.0 => (1.0, 0.0),
+        180.0 => (0.0, -1.0),
+        270.0 => (-1.0, 0.0),
+        d => d.to_radians().sin_cos(),
+    };
+    let spin = |x: f64, y: f64| (x * cs - y * sn, x * sn + y * cs);
+    for p in &mut c.object.parts {
+        for v in &mut p.mesh.vertices {
+            (v.x, v.y) = spin(v.x, v.y);
+        }
+    }
+    let mut symbol = std::mem::take(&mut c.object.symbol);
+    let mut points = |f: &mut dyn FnMut(&mut glam::DVec2)| {
+        for i in &mut symbol {
+            match i {
+                objects::SymbolItem::Loop(p) => p.iter_mut().for_each(&mut *f),
+                objects::SymbolItem::Line(a, b) => {
+                    f(a);
+                    f(b);
+                }
+            }
+        }
+    };
+    points(&mut |p| (p.x, p.y) = spin(p.x, p.y));
+    let Some(d) = full else {
+        // no full shape: its symbol is drawn from its parts again
+        objects::recentre(&mut c.object.parts);
+        return;
+    };
+    for v in d.positions.iter_mut().chain(&mut d.normals) {
+        let (x, y) = spin(v[0] as f64, v[1] as f64);
+        (v[0], v[1]) = (x as f32, y as f32);
+    }
+    // both by the full shape's box, so they stay one on the other
+    if let Some((lo, hi)) = d.bounds() {
+        let by = [-(lo[0] + hi[0]) / 2.0, -hi[1], -lo[2]];
+        d.shift(by);
+        points(&mut |p| *p += glam::DVec2::new(by[0] as f64, by[1] as f64));
+        for v in c.object.parts.iter_mut().flat_map(|p| &mut p.mesh.vertices) {
+            *v += glam::DVec3::from_array(by.map(f64::from));
+        }
+    }
+    c.object.symbol = symbol;
+}
 
 /// Read a file as a catalogue object keyed `key`.
 pub fn read_file(path: &Path, key: &str) -> Result<CatalogueObject, ExchangeError> {
@@ -22,6 +141,9 @@ pub fn read_file(path: &Path, key: &str) -> Result<CatalogueObject, ExchangeErro
         .and_then(|e| e.to_str())
         .unwrap_or("")
         .to_ascii_lowercase();
+    if ext == "dae" {
+        return read_full(path, key).map(|(c, _)| c);
+    }
     let (incoming, looks) = match ext.as_str() {
         "blend" => {
             let scene = creabim_blend::read_file(path)?;
@@ -250,6 +372,38 @@ pub fn guess(words: &str) -> (ObjectCategory, IfcKind, Mount) {
         (C::Other, "IfcFurniture", "NOTDEFINED", Mount::Floor)
     };
     (c, IfcKind::new(class, p).normalized(), m)
+}
+
+#[cfg(test)]
+mod turn_tests {
+    use super::*;
+
+    #[test]
+    fn a_turned_object_keeps_its_two_shapes_together() {
+        let d = Detail {
+            positions: vec![[0.0; 3], [2.0, 0.0, 0.0], [2.0, 1.0, 0.0], [0.0, 1.0, 3.0]],
+            normals: vec![[1.0, 0.0, 0.0]; 4],
+            uvs: vec![[0.0; 2]; 4],
+            triangles: vec![[0, 1, 2], [0, 2, 3]],
+            of: vec![0, 0],
+            surfaces: vec![creabim_geom::fullshape::Surface {
+                name: "Oak".into(),
+                color: [0.5; 3],
+                surface: [0.5, 0.0, 1.0],
+                picture: None,
+            }],
+            pictures: vec![],
+        };
+        let (mut c, mut d) = full_object(d, "sofa", "user/sofa");
+        turn(&mut c, Some(&mut d), 90.0);
+        let (lo, hi) = d.bounds().unwrap();
+        // 2 × 1 × 3 is now 1 × 2 × 3, its back edge at the origin
+        assert!((hi[0] - lo[0] - 1.0).abs() < 1e-5 && (hi[1] - lo[1] - 2.0).abs() < 1e-5);
+        assert!(hi[1].abs() < 1e-5 && lo[2].abs() < 1e-5 && (lo[0] + hi[0]).abs() < 1e-5);
+        assert!((d.normals[0][1] - 1.0).abs() < 1e-5);
+        let (l, h) = c.object.bounds();
+        assert!((l.x - lo[0] as f64).abs() < 1e-4 && (h.y - hi[1] as f64).abs() < 1e-4);
+    }
 }
 
 #[cfg(test)]

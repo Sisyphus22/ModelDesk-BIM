@@ -9,6 +9,7 @@
 pub mod assign;
 pub mod blend;
 pub mod catalogue;
+pub mod dae;
 pub mod freecad;
 pub mod gis;
 pub mod gltf;
@@ -18,6 +19,7 @@ pub mod materials;
 pub mod shape;
 pub mod survey;
 pub mod titleblock;
+pub mod topview;
 
 pub use assign::{assign, Assign};
 pub use link::{sync, Incoming, SyncReport};

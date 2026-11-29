@@ -411,6 +411,7 @@ impl CreaBimApp {
         };
         let aspect = w as f32 / h as f32;
         let (lamps, lamps_key) = self.lamps_now();
+        let full = self.full_shapes();
         let view = crate::rendered::View {
             mode,
             view_proj: self.camera.view_proj(aspect),
@@ -419,6 +420,7 @@ impl CreaBimApp {
             pixels: [w, h],
             scene_gen: self.geometry_gen,
             items: &self.scene,
+            full,
             ground: (!terrain).then_some((-0.15, [0.36, 0.49, 0.25])),
             sun,
             lamps,

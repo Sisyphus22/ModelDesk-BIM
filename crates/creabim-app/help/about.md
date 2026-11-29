@@ -18,7 +18,7 @@ ModelDesk BIM is design-first BIM. It offers direct modelling for design work, n
 
 You shape the building as freely as in Blender, and it stays a building. The walls, slabs and roofs know what they are, and plans, sections, sheets, schedules and IFC follow from them.
 
-**ModelDesk BIM is a modified version of CreaBIM, changed on 30 November 2026.** Its name, logo, start picture, file ending and six of its drawing styles are its own; the rest of what it does is CreaBIM 1.2.1.
+**ModelDesk BIM is a modified version of CreaBIM, changed on 30 November 2026.** Its name, logo, start picture, file ending and eight of its drawing styles and its textured 3D objects are its own; the rest of what it does is CreaBIM 1.2.1.
 
 **CreaBIM is developed and designed by Regis Benoit Brice Nde Tene.** Its official source is [github.com/chopinregis/CreaBIM](https://github.com/chopinregis/CreaBIM). ModelDesk BIM is not made or endorsed by CreaBIM. Copyright 2026 Regis Benoit Brice Nde Tene and contributors; there is no warranty.
 

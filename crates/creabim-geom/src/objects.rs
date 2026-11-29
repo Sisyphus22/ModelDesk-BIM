@@ -68,6 +68,36 @@ pub fn object_shade(
         return vec![];
     }
     let mut out = Vec::new();
+    // an object brought in from a file has an outline drawn from it, truer
+    // than its parts' hulls: tinted by that, in its biggest part's colour
+    if t.catalogue
+        .as_deref()
+        .is_some_and(|k| k.starts_with("user/"))
+        && t.symbol.iter().any(|s| matches!(s, SymbolItem::Loop(_)))
+    {
+        let big = t.parts.iter().max_by_key(|p| p.mesh.faces.len());
+        let rgb = match big
+            .and_then(|p| p.material)
+            .and_then(|m| model.get(m))
+            .map(|m| &m.kind)
+        {
+            Some(ElementKind::Material(m)) => m.color,
+            _ => [0.8, 0.78, 0.74],
+        };
+        let Some(rgb) = graphics.below_tint(rgb) else {
+            return vec![];
+        };
+        for s in &t.symbol {
+            if let SymbolItem::Loop(p) = s {
+                out.push(PlanItem::Shade {
+                    id: e.id,
+                    points: p.iter().map(|q| o.to_plan(*q)).collect(),
+                    rgb,
+                });
+            }
+        }
+        return out;
+    }
     for (mesh, material) in objects::model_parts(model, e) {
         let rgb = match material.and_then(|m| model.get(m)).map(|m| &m.kind) {
             Some(ElementKind::Material(m)) => m.color,

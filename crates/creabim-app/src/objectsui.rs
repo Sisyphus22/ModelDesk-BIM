@@ -99,9 +99,98 @@ pub(super) fn save_to(dir: &Path, c: &CatalogueObject) -> std::io::Result<PathBu
     Ok(path)
 }
 
+/// Where the full shape of the object keyed `key` is kept in `dir`.
+fn full_path(dir: &Path, key: &str) -> Option<PathBuf> {
+    let stem = key.strip_prefix("user/")?;
+    // the key comes from a project file: only ever a name in this folder
+    let plain = !stem.is_empty()
+        && stem
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
+    plain.then(|| dir.join(format!("{stem}.full")))
+}
+
+/// Write `c` into `dir`, its full shape first.
+pub(super) fn save_full(
+    dir: &Path,
+    c: &CatalogueObject,
+    full: Option<&creabim_geom::fullshape::Detail>,
+) -> std::io::Result<PathBuf> {
+    if let (Some(full), Some(p)) = (full, full_path(dir, &c.key)) {
+        std::fs::create_dir_all(dir)?;
+        std::fs::write(p, full.to_bytes())?;
+    }
+    save_to(dir, c)
+}
+
+/// The full shape of the object keyed `key`, read once a run.
+pub(super) fn full_of(key: &str) -> Option<std::sync::Arc<creabim_render::full::Full>> {
+    use std::sync::{Arc, Mutex, OnceLock};
+    type Known = std::collections::HashMap<
+        PathBuf,
+        (
+            Option<std::time::SystemTime>,
+            Option<Arc<creabim_render::full::Full>>,
+        ),
+    >;
+    static KNOWN: OnceLock<Mutex<Known>> = OnceLock::new();
+    let path = full_path(&user_dir()?, key)?;
+    let when = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
+    let mut known = KNOWN.get_or_init(Default::default).lock().ok()?;
+    if let Some((at, full)) = known.get(&path) {
+        if *at == when {
+            return full.clone();
+        }
+    }
+    let full = std::fs::read(&path)
+        .ok()
+        .and_then(|b| creabim_geom::fullshape::Detail::from_bytes(&b))
+        .map(|d| Arc::new(creabim_render::full::Full::new(d)));
+    known.insert(path, (when, full.clone()));
+    full
+}
+
+impl super::CreaBimApp {
+    /// The full shapes of the objects in the model that have one in the
+    /// catalogue, where they stand: what renders draw.
+    pub(super) fn full_shapes(&self) -> Vec<creabim_render::full::Placed> {
+        let model = self.doc.model();
+        let mut out = vec![];
+        for e in model.iter() {
+            let ElementKind::Object(o) = &e.kind else {
+                continue;
+            };
+            let Some(t) = objects::type_of(model, e) else {
+                continue;
+            };
+            let Some(full) = t.catalogue.as_deref().and_then(full_of) else {
+                continue;
+            };
+            let z = objects::base_z_of(model, o, t);
+            let at = |x: f64, y: f64, h: f64| o.to_model(DVec3::new(x, y, h), z);
+            let c = at(0.0, 0.0, 0.0);
+            let axis = |p: DVec3| (p - c).as_vec3().extend(0.0);
+            out.push(creabim_render::full::Placed {
+                id: e.id,
+                full,
+                at: glam::Mat4::from_cols(
+                    axis(at(1.0, 0.0, 0.0)),
+                    axis(at(0.0, 1.0, 0.0)),
+                    axis(at(0.0, 0.0, 1.0)),
+                    c.as_vec3().extend(1.0),
+                ),
+            });
+        }
+        out
+    }
+}
+
 /// Remove the object keyed `key` from `dir`.
 pub(super) fn delete_from(dir: &Path, key: &str) -> std::io::Result<()> {
     let stem = key.strip_prefix("user/").unwrap_or(key);
+    if let Some(p) = full_path(dir, key) {
+        let _ = std::fs::remove_file(p);
+    }
     std::fs::remove_file(dir.join(format!("{stem}.json")))
 }
 
@@ -1104,8 +1193,8 @@ impl CreaBimApp {
             .unwrap_or("object")
             .to_string();
         let key = free_key(&dir, &stem);
-        match creabim_exchange::catalogue::read_file(path, &key) {
-            Ok(c) => match save_to(&dir, &c) {
+        match creabim_exchange::catalogue::read_full(path, &key) {
+            Ok((c, full)) => match save_full(&dir, &c, full.as_ref()) {
                 Ok(_) => {
                     let s = c.object.size();
                     self.status = format!(

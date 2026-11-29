@@ -350,6 +350,8 @@ fn each_of_the_new_styles_draws_the_model_its_own_way() {
         Look::Comic,
         Look::Blueprint,
         Look::Balsa,
+        Look::PenWash,
+        Look::Kraft,
     ];
     let made: Vec<_> = looks.iter().map(|l| draw(*l)).collect();
     for (l, px) in looks.iter().zip(&made) {

@@ -28,7 +28,14 @@ pub struct Spot<'a> {
 pub fn is_ours(look: Look) -> bool {
     matches!(
         look,
-        Look::Illustration | Look::Ink | Look::Marker | Look::Comic | Look::Blueprint | Look::Balsa
+        Look::Illustration
+            | Look::Ink
+            | Look::Marker
+            | Look::Comic
+            | Look::Blueprint
+            | Look::Balsa
+            | Look::PenWash
+            | Look::Kraft
     )
 }
 
@@ -40,7 +47,8 @@ pub fn line_weight(look: Look, samples_high: usize) -> usize {
     let w = match look {
         Look::Comic => 1.6,
         Look::Ink => 1.2,
-        Look::Illustration => 1.0,
+        Look::Illustration | Look::PenWash => 1.0,
+        Look::Kraft => 1.3,
         Look::Marker => 0.8,
         _ => 0.0,
     };
@@ -54,8 +62,21 @@ pub fn draw(look: Look, s: &Spot) -> Vec3 {
         Look::Marker => marker(s),
         Look::Comic => comic(s),
         Look::Blueprint => blueprint(s),
+        Look::PenWash => pen_wash(s),
+        Look::Kraft => kraft(s),
         _ => balsa(s),
     }
+}
+
+/// How far a hand's line strays here, in pixels of a picture 1000 high.
+pub fn wobble(look: Look, q: Vec2) -> Vec2 {
+    let k = match look {
+        Look::Ink | Look::PenWash => 2.6,
+        Look::Kraft => 3.4,
+        Look::Marker => 1.6,
+        _ => return Vec2::ZERO,
+    };
+    Vec2::new(fbm(q / 24.0, 2, 101) - 0.5, fbm(q / 24.0, 2, 113) - 0.5) * k
 }
 
 /// The outlines made `by` samples thicker.
@@ -93,7 +114,7 @@ impl Spot<'_> {
 
     /// Its material's colour, as displayed.
     fn base(&self) -> Vec3 {
-        to_srgb(self.scene.material(self.g.tri).base)
+        to_srgb(self.scene.material_at(self.g.tri, self.g.u, self.g.v).base)
     }
 
     /// How squarely the sun meets it, leaves softer, its shadow left out.
@@ -192,39 +213,48 @@ fn illustration(s: &Spot) -> Vec3 {
     c.lerp(line, s.edge.min(1.0) * weight)
 }
 
-/// Brush and black ink on white paper: solid shadow, hatching where the
-/// light only grazes, dark glass.
+/// Brush and pen in black ink on white paper: shade hatched or solid,
+/// leaves scribbled, lawns left white with a tuft of grass here and there.
 fn ink(s: &Spot) -> Vec3 {
-    let paper = Vec3::new(0.985, 0.98, 0.965);
-    let black = Vec3::new(0.055, 0.055, 0.065);
+    let paper = Vec3::new(0.990, 0.988, 0.980);
+    let black = Vec3::new(0.045, 0.045, 0.050);
     let g = s.g;
     let mut a = 0f32;
     if g.hit {
         let albedo = luminance(s.base());
         if s.foliage() {
-            let t =
-                s.facing() * (0.35 + 0.65 * g.sun) * (0.5 + 0.5 * g.ao) + (s.clump() - 0.5) * 0.85;
-            a = if t < 0.34 { 1.0 } else { 0.0 };
+            let t = s.leaf_light();
+            if t < 0.16 {
+                // solid, with a few leaves of paper left in it
+                a = 1.0 - leaves(s.q, 0.10, 8.0, 73) * 0.9;
+            } else {
+                a = leaves(s.q, smoothstep(0.66, 0.18, t), 8.5, 71);
+            }
+        } else if s.lawn() {
+            a = s.strokes(3.0, 6.0, 0.62, 3) * (1.0 - s.sunlit());
+            a = a.max(tufts(s.q, g.t, 91));
         } else {
             let lit = s.sunlit();
             // cast shadows and faces turned from the sun; pale surfaces
             // keep some paper in them, dark ones go solid
-            let density = 0.72 - 0.35 * smoothstep(0.35, 0.85, albedo);
-            let angle = if g.n.z > 0.7 { 4.0 } else { 58.0 };
-            let shadow = s.strokes(angle, 7.0, density, 3);
-            a = a.max(shadow * (1.0 - lit));
+            let density = 0.70 - 0.38 * smoothstep(0.30, 0.85, albedo);
+            let angle = if g.n.z.abs() > 0.7 { 4.0 } else { 60.0 };
+            a = s.strokes(angle, 6.5, density, 3) * (1.0 - lit);
             // dark materials in the light
-            if albedo < 0.34 {
-                a = a.max(s.strokes(angle, 7.0, 0.50, 4));
+            if albedo < 0.30 {
+                a = a.max(s.strokes(angle, 6.0, 0.46, 4));
             }
-            // a deep corner
-            if g.ao < 0.42 {
-                a = a.max(s.strokes(-32.0, 6.0, 0.42, 5));
+            if albedo < 0.14 {
+                a = 1.0;
+            }
+            // a deep corner, hatched across
+            if g.ao < 0.45 {
+                a = a.max(s.strokes(-34.0, 6.5, 0.36, 5));
             }
         }
     }
-    if g.glass > 0 {
-        a = a.max(s.strokes(58.0, 9.0, 0.62, 8) * if g.hit { 0.80 } else { 0.35 });
+    if g.glass > 0 && !g.hit {
+        a = a.max(s.strokes(60.0, 9.0, 0.25, 8));
     }
     paper.lerp(black, a.max(s.edge).min(1.0))
 }
@@ -404,7 +434,7 @@ fn balsa(s: &Spot) -> Vec3 {
             c
         };
     }
-    let m = s.scene.material(g.tri);
+    let m = &s.scene.material_at(g.tri, g.u, g.v);
     let at = s.on_surface();
     let albedo = if m.foliage {
         // sponge: pale olive, pitted
@@ -438,4 +468,206 @@ fn balsa(s: &Spot) -> Vec3 {
         Vec3::new(0.30, 0.20, 0.13),
         s.edge.min(1.0) * if m.foliage { 0.10 } else { 0.42 },
     )
+}
+
+/// Dark scribbled leaves: short pen strokes lying every way, as many as
+/// `density` (0..1) asks for; 1 on a stroke.
+fn leaves(q: Vec2, density: f32, size: f32, seed: u32) -> f32 {
+    let p = q / size;
+    let c = p.floor();
+    let mut ink = 0f32;
+    for dy in -1..=1 {
+        for dx in -1..=1 {
+            let k = c + Vec2::new(dx as f32, dy as f32);
+            let r = |n: u32| noise(k * 1.618 + Vec2::splat(n as f32 * 17.3 + 0.37), seed + n);
+            if r(1) > density * 0.92 + 0.02 {
+                continue;
+            }
+            let at = k + Vec2::new(0.2 + 0.6 * r(2), 0.2 + 0.6 * r(3));
+            let (sn, cs) = (r(4) * 6.5).sin_cos();
+            let d = p - at;
+            let (along, across) = (d.x * cs + d.y * sn, -d.x * sn + d.y * cs);
+            // a leaf's two bent edges
+            let bend = 0.30 * (1.0 - (along / 0.52).powi(2)).max(0.0);
+            if along.abs() < 0.52 {
+                let off = (across.abs() - bend).abs();
+                ink = ink.max(smoothstep(0.17, 0.07, off));
+            }
+        }
+    }
+    ink
+}
+
+/// Tufts of grass here and there: a few blades each.
+fn tufts(q: Vec2, depth: f32, seed: u32) -> f32 {
+    let size = (900.0 / depth.max(6.0)).clamp(18.0, 64.0);
+    let p = q / size;
+    let c = p.floor();
+    let r = |n: u32| noise(c * 1.37 + Vec2::splat(n as f32 * 9.1 + 0.5), seed + n);
+    if r(1) > 0.43 {
+        return 0.0;
+    }
+    let at = Vec2::new(0.3 + 0.4 * r(2), 0.55 + 0.2 * r(3));
+    let d = p - at;
+    let mut ink = 0f32;
+    for b in 0..5 {
+        let lean = (b as f32 - 2.0) * 0.16;
+        let tall = 0.26 - 0.03 * (b as f32 - 2.0).abs();
+        let t = -d.y / tall;
+        if (0.0..1.0).contains(&t) {
+            let x = d.x - (b as f32 - 2.0) * 0.055 - lean * t * t * 0.5;
+            ink = ink.max(smoothstep(0.034, 0.014, x.abs()) * (1.0 - 0.4 * t));
+        }
+    }
+    ink
+}
+
+impl Spot<'_> {
+    /// Grass, as far as it can be told: level and green.
+    fn lawn(&self) -> bool {
+        if !self.g.hit {
+            return false;
+        }
+        let m = self.scene.material(self.g.tri);
+        self.g.n.z > 0.85 && !m.foliage && m.base.y > m.base.x * 1.05 && m.base.y > m.base.z * 1.25
+    }
+
+    /// How light the leaves are here, about 0..1.
+    fn leaf_light(&self) -> f32 {
+        self.facing() * (0.35 + 0.65 * self.g.sun) * (0.5 + 0.5 * self.g.ao)
+            + (self.clump() - 0.5) * 0.8
+    }
+
+    /// How far inside the sheet's ragged edge: 0 on bare paper, 1 within.
+    fn inside(&self, margin: f32, rag: f32, seed: u32) -> f32 {
+        let d = self
+            .uv
+            .x
+            .min(1.0 - self.uv.x)
+            .min((self.uv.y).min(1.0 - self.uv.y));
+        let r = fbm(self.q / 26.0, 3, seed) * rag;
+        smoothstep(0.0, 0.004, d - margin - r + rag * 0.5)
+    }
+}
+
+/// Pen and wash: a fine wobbling pen line and scribbled leaves over flat
+/// muted washes, on cream paper left bare round the edge.
+fn pen_wash(s: &Spot) -> Vec3 {
+    let paper = Vec3::new(0.990, 0.980, 0.915);
+    let pen = Vec3::new(0.105, 0.095, 0.085);
+    let g = s.g;
+    let mottle = 1.0 + 0.05 * (fbm(s.q / 70.0, 3, 51) - 0.5);
+    let mut line = s.edge;
+    let mut c = if !g.hit {
+        Vec3::new(0.795, 0.845, 0.865)
+    } else if s.foliage() {
+        let t = s.leaf_light();
+        let base = s.base();
+        let lit = base.lerp(Vec3::new(0.735, 0.720, 0.530), 0.72);
+        let dim = base.lerp(Vec3::new(0.575, 0.560, 0.395), 0.72);
+        let deep = base.lerp(Vec3::new(0.330, 0.320, 0.220), 0.72);
+        line = line
+            .max(leaves(s.q, smoothstep(0.62, 0.05, t), 9.0, 71))
+            .min(0.92);
+        if t > 0.44 {
+            lit
+        } else if t > 0.18 {
+            dim
+        } else {
+            deep
+        }
+    } else if s.lawn() {
+        let wash = s.base().lerp(Vec3::new(0.840, 0.815, 0.640), 0.80);
+        line = line.max(tufts(s.q, g.t, 91) * 0.85);
+        (wash * Vec3::new(0.73, 0.725, 0.70)).lerp(wash, s.sunlit())
+    } else {
+        let base = vivid(s.base(), 0.88);
+        let wash = base.lerp(paper, 0.20) * Vec3::new(1.0, 0.985, 0.945);
+        let lit = s.sunlit();
+        let shade = wash * Vec3::new(0.70, 0.675, 0.645);
+        // the pen darkens the shade a little, and dark things more
+        let dark = 1.0 - smoothstep(0.10, 0.42, luminance(base));
+        let angle = if g.n.z.abs() > 0.7 { 6.0 } else { 84.0 };
+        let hatch = s.strokes(angle, 6.5, 0.20, 31);
+        let deep = 0.36 * (1.0 - lit) * smoothstep(0.75, 0.35, g.ao);
+        line = line.max(hatch * deep.max(0.42 * dark));
+        shade.lerp(wash, lit)
+    };
+    if g.glass > 0 {
+        c = c.lerp(Vec3::new(0.80, 0.80, 0.74), 0.14);
+    }
+    c *= mottle;
+    c = c.lerp(pen, line.min(1.0) * 0.94);
+    paper.lerp(c, s.inside(0.018, 0.016, 61))
+}
+
+/// Markers on kraft paper: two pens, vermilion and violet, with the paper
+/// for the light and a little white for the highlights.
+fn kraft(s: &Spot) -> Vec3 {
+    let fibre = smoothstep(0.80, 0.90, noise(Vec2::new(s.q.x / 9.0, s.q.y / 2.6), 5))
+        * noise(s.q / 60.0, 6);
+    let grain = noise(s.q / 1.5, 7) - 0.5;
+    let paper = Vec3::new(0.872, 0.798, 0.672) * (1.0 - 0.10 * fibre + 0.035 * grain);
+    let violet = Vec3::new(0.445, 0.310, 0.500);
+    let vermilion = Vec3::new(0.865, 0.345, 0.180);
+    let khaki = Vec3::new(0.665, 0.605, 0.440);
+    let pen = Vec3::new(0.085, 0.070, 0.080);
+    let g = s.g;
+    // broad strokes, a little uneven, ending raggedly
+    let angle: f32 = if s.lawn() { 3.0 } else { 52.0 };
+    let (sn, cs) = angle.to_radians().sin_cos();
+    let (al, ac) = (s.q.x * cs + s.q.y * sn, -s.q.x * sn + s.q.y * cs);
+    let band = (ac / 13.0 + (noise(Vec2::new(al / 90.0, ac / 13.0), 9) - 0.5) * 0.5).floor();
+    let stroke = 0.90 + 0.10 * noise(Vec2::new(band * 3.1, al / 130.0), 11);
+    let ragged = (noise(Vec2::new(band * 1.7, al / 34.0), 13) - 0.5) * 0.30;
+    let lay = |under: Vec3, ink: Vec3, k: f32| under.lerp(ink * stroke, k.clamp(0.0, 1.0) * 0.92);
+    let mut line = s.edge;
+    let mut c = if !g.hit {
+        paper
+    } else if s.foliage() {
+        let t = s.leaf_light() + ragged * 0.5;
+        line *= 0.9;
+        if t > 0.30 {
+            lay(paper, khaki, 0.92)
+        } else {
+            lay(paper, violet, 0.94)
+        }
+    } else {
+        let base = s.base();
+        let l = luminance(base);
+        let warm = (base.x - base.z).max(0.0) * 1.2 + (base.x - base.y).max(0.0);
+        let lit = smoothstep(0.35, 0.62, s.sunlit() + ragged * 0.8);
+        let local = if s.lawn() {
+            line = line.max(tufts(s.q, g.t, 97));
+            lay(paper, khaki, 0.62)
+        } else if warm > 0.17 && l > 0.10 {
+            // timber, brick, leather: the vermilion pen
+            let ink = vermilion.lerp(khaki, smoothstep(0.50, 0.78, l) * 0.5);
+            lay(paper, ink, 0.90)
+        } else if l < 0.34 {
+            lay(paper, Vec3::new(0.455, 0.400, 0.335), 0.95)
+        } else if base.z > base.x + 0.03 {
+            lay(paper, Vec3::new(0.665, 0.555, 0.690), 0.85)
+        } else {
+            let pale = paper * Vec3::new(1.02, 1.0, 0.97);
+            lay(paper, pale, smoothstep(0.35, 0.8, l))
+        };
+        // shade: the violet pen over it, see-through
+        let shade = local * Vec3::new(0.665, 0.520, 0.690) * (0.94 + 0.06 * stroke);
+        let mut c = shade.lerp(local, lit);
+        // gouache where the sun is strongest, sparingly
+        let dab = noise(Vec2::new(band * 2.3, al / 46.0), 17);
+        if lit > 0.95 && s.facing() > 0.45 && dab > 0.93 && l > 0.25 && !s.lawn() {
+            c = c.lerp(Vec3::new(0.985, 0.975, 0.955), 0.85);
+        }
+        // a few pen strokes in the deepest shade
+        let hatch = s.strokes(64.0, 8.0, 0.16, 37) * (1.0 - lit) * smoothstep(0.60, 0.35, g.ao);
+        line = line.max(hatch * 0.75);
+        c
+    };
+    if g.glass > 0 {
+        c = c.lerp(Vec3::new(0.760, 0.630, 0.715), 0.34);
+    }
+    c = c.lerp(pen, line.min(1.0) * 0.95);
+    paper.lerp(c, s.inside(0.006, 0.030, 63))
 }

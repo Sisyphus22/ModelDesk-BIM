@@ -246,6 +246,8 @@ fn main() {
                     Look::Comic,
                     Look::Blueprint,
                     Look::Balsa,
+                    Look::PenWash,
+                    Look::Kraft,
                 ]
             };
             let settings = Settings::default();

@@ -13,7 +13,7 @@ The 3D view can show the model as lines, as shaded surfaces, in a drawing style,
 | 1 | **X-ray** | See through walls and slabs, in the Line and Solid looks |
 | 2 | **Line** | Edges only: *Hidden line* (white surfaces and their visible edges, like a drawing) or *Wireframe* (every edge, the hidden ones too) |
 | 3 | **Solid** | Shaded surfaces in their materials' colours: *Shaded* or *Shaded with edges* |
-| 4 | **Style** | A drawing style: *Toon*, *Clay*, *Line and wash*, *Watercolour*, *Sketch*, *Illustration*, *Ink*, *Marker*, *Comic*, *Blueprint* or *Balsa model* |
+| 4 | **Style** | A drawing style: *Toon*, *Clay*, *Line and wash*, *Watercolour*, *Sketch*, *Illustration*, *Ink*, *Marker*, *Comic*, *Blueprint*, *Balsa model*, *Pen and wash* or *Kraft marker* |
 | 5 | **Rendered** | Lit by the sun and the sky: *Quick*, *Quick with reflections* or *Photoreal* |
 
 Each button shows the look of its kind you used last. The small arrow beside the lit button lists its looks, so *Hidden line* and *Wireframe* are one click apart.
@@ -43,6 +43,8 @@ Further down, **Output** keeps a render.
   - *Comic*: strong colour, halftone dots and heavy lines;
   - *Blueprint*: white lines on blue, with hatched shade;
   - *Balsa model*: a model cut from balsa on a cork base;
+  - *Pen and wash*: a fine pen line and scribbled leaves over flat washes, on cream paper;
+  - *Kraft marker*: vermilion and violet markers on kraft paper;
   - and *Toon*, *Clay*, *Line and wash*, *Watercolour* and *Sketch*.
 - **Renderer**: *Quick* (sun and sky, soft shadows, darker corners) or *Photoreal* (real light, bounced). **Reflect** › *Glass, metal* makes them reflect the scene in Quick.
 - **Overlay** › *Grids, levels*: grid bubbles, levels and dimensions over a Style or Rendered look. Saved images leave them out.

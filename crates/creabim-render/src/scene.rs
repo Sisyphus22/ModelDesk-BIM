@@ -20,6 +20,8 @@ pub struct Material {
     pub foliage: bool,
     /// Light given off, as radiance: a lamp's diffuser seen by the camera.
     pub emit: Vec3,
+    /// Its texture: one of the scene's pictures, counted from 1; 0 none.
+    pub picture: u32,
 }
 
 impl Material {
@@ -31,6 +33,7 @@ impl Material {
             glass: false,
             foliage: false,
             emit: Vec3::ZERO,
+            picture: 0,
         }
     }
 }
@@ -63,6 +66,10 @@ pub struct Scene {
     /// Each lamp's strongest intensity, as luminance at one metre: the
     /// most it can give anywhere, for passing it over from afar.
     pub lamp_peak: Vec<f32>,
+    /// Where each triangle's corners are on its texture: for the first
+    /// triangles only, those of full shapes.
+    pub uv: Vec<[[f32; 2]; 3]>,
+    pub pictures: Vec<std::sync::Arc<crate::full::Picture>>,
 }
 
 /// How many groups light is kept in, for mixing after rendering: group 0
@@ -195,13 +202,80 @@ impl Scene {
     /// The same, standing on a wide flat ground at `ground` (height and
     /// colour) when the model has no terrain of its own to stand on.
     pub fn from_items_on(items: &[SceneItem], ground: Option<(f32, [f32; 3])>) -> Scene {
+        Scene::with_full(items, ground, &[])
+    }
+
+    /// The same, the elements in `full` drawn by their full shapes.
+    pub fn with_full(
+        items: &[SceneItem],
+        ground: Option<(f32, [f32; 3])>,
+        full: &[crate::full::Placed],
+    ) -> Scene {
         let mut pos = vec![];
         let mut nrm = vec![];
         let mut mat = vec![];
         let mut obj = vec![];
         let mut materials: Vec<Material> = vec![];
         let mut objects: HashMap<_, u32> = HashMap::new();
+        let mut uv = vec![];
+        let mut pictures: Vec<std::sync::Arc<crate::full::Picture>> = vec![];
+        for p in full {
+            // hidden in the view, cropped out of it: not in its items
+            if !items.iter().any(|i| i.id == p.id && !i.ghost) {
+                continue;
+            }
+            let d = &p.full.detail;
+            let first = pictures.len() as u32;
+            pictures.extend(p.full.pictures.iter().cloned());
+            let looks: Vec<u32> = d
+                .surfaces
+                .iter()
+                .map(|s| {
+                    materials.push(Material {
+                        base: match s.picture {
+                            Some(_) => Vec3::ONE,
+                            None => srgb_to_linear(s.color),
+                        },
+                        rough: s.surface[0].clamp(0.04, 1.0),
+                        metal: s.surface[1].clamp(0.0, 1.0),
+                        glass: s.surface[2] < 0.95,
+                        foliage: false,
+                        emit: Vec3::ZERO,
+                        picture: s.picture.map_or(0, |n| first + n + 1),
+                    });
+                    materials.len() as u32 - 1
+                })
+                .collect();
+            let turn = p.at.inverse().transpose();
+            let at: Vec<Vec3> = d
+                .positions
+                .iter()
+                .map(|q| p.at.transform_point3(Vec3::from(*q)))
+                .collect();
+            let up: Vec<Vec3> = d
+                .normals
+                .iter()
+                .map(|q| turn.transform_vector3(Vec3::from(*q)).normalize_or(Vec3::Z))
+                .collect();
+            let n = objects.len() as u32;
+            let oi = *objects.entry(p.id).or_insert(n);
+            for (t, of) in d.triangles.iter().zip(&d.of) {
+                let c = t.map(|i| i as usize);
+                let q = c.map(|i| at[i]);
+                if (q[1] - q[0]).cross(q[2] - q[0]).length_squared() < 1e-16 {
+                    continue;
+                }
+                pos.push(q);
+                nrm.push(c.map(|i| up[i]));
+                mat.push(looks[*of as usize]);
+                obj.push(oi);
+                uv.push(c.map(|i| d.uvs[i]));
+            }
+        }
         for item in items {
+            if full.iter().any(|p| p.id == item.id) {
+                continue;
+            }
             if item.ghost {
                 continue;
             }
@@ -219,6 +293,7 @@ impl Scene {
                 glass,
                 foliage: item.finish == Some(creabim_geom::tree::FOLIAGE),
                 emit: Vec3::ZERO,
+                picture: 0,
             };
             let mi = match materials.iter().position(|x| *x == m) {
                 Some(i) => i,
@@ -297,6 +372,8 @@ impl Scene {
             hi,
             lamps: vec![],
             lamp_peak: vec![],
+            uv,
+            pictures,
         }
     }
 
@@ -329,6 +406,7 @@ impl Scene {
                 glass: false,
                 foliage: false,
                 emit: l.intensity(l.axis) / area,
+                picture: 0,
             };
             self.materials.push(m);
             let mi = self.materials.len() as u32 - 1;
@@ -372,6 +450,39 @@ impl Scene {
 
     pub fn material(&self, tri: u32) -> &Material {
         &self.materials[self.mat[tri as usize] as usize]
+    }
+
+    /// The material at a point of a triangle: its texture's colour there.
+    pub fn material_at(&self, tri: u32, u: f32, v: f32) -> Material {
+        let mut m = *self.material(tri);
+        if let (Some(p), Some(c)) = (
+            (m.picture as usize)
+                .checked_sub(1)
+                .and_then(|i| self.pictures.get(i)),
+            self.uv.get(tri as usize),
+        ) {
+            let w = 1.0 - u - v;
+            let at = [0, 1].map(|k| c[0][k] * w + c[1][k] * u + c[2][k] * v);
+            m.base *= p.at(at).0;
+        }
+        m
+    }
+
+    /// Is a texture cut away at a point of a triangle (between leaves)?
+    pub fn cut_away(&self, tri: u32, u: f32, v: f32) -> bool {
+        let i = self.material(tri).picture as usize;
+        match (
+            i.checked_sub(1).and_then(|i| self.pictures.get(i)),
+            self.uv.get(tri as usize),
+        ) {
+            (Some(p), Some(c)) => {
+                let w = 1.0 - u - v;
+                p.at([0, 1].map(|k| c[0][k] * w + c[1][k] * u + c[2][k] * v))
+                    .1
+                    < 0.5
+            }
+            _ => false,
+        }
     }
 
     pub fn is_glass(&self, tri: u32) -> bool {

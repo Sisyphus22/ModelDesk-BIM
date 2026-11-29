@@ -9,6 +9,7 @@
 
 pub mod bvh;
 pub mod denoise;
+pub mod full;
 pub mod job;
 pub mod look;
 pub mod path;

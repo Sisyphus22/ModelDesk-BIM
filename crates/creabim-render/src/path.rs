@@ -184,7 +184,11 @@ fn sample(scene: &Scene, sky: &Sky, o: Vec3, d: Vec3, rng: &mut Rng, rays: &mut 
         } else {
             (n, geo)
         };
-        let m = *scene.material(h.tri);
+        if scene.cut_away(h.tri, h.u, h.v) {
+            o = p + d * 1e-3;
+            continue;
+        }
+        let m = scene.material_at(h.tri, h.u, h.v);
         if m.emit != Vec3::ZERO {
             // a lamp seen: its group is the nearest lamp's
             px.direct[lamp_group(scene, p)] += thr * m.emit;
@@ -369,7 +373,11 @@ fn path(
         } else {
             (n, geo)
         };
-        let m = *scene.material(h.tri);
+        if scene.cut_away(h.tri, h.u, h.v) {
+            o = p + d * 1e-3;
+            continue;
+        }
+        let m = scene.material_at(h.tri, h.u, h.v);
         if m.glass {
             let f = schlick(n.dot(-d).abs(), 0.04);
             if rng.f() < f {

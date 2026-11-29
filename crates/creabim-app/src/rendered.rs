@@ -107,6 +107,8 @@ pub struct View<'a> {
     pub pixels: [u32; 2],
     pub scene_gen: u64,
     pub items: &'a [SceneItem],
+    /// Full shapes of the catalogue objects among them.
+    pub full: Vec<creabim_render::full::Placed>,
     /// A ground to stand on (height and colour) when the model has none.
     pub ground: Option<(f32, [f32; 3])>,
     pub sun: SunAt,
@@ -245,6 +247,7 @@ impl Rendered {
         };
         let gen = v.scene_key();
         let lamps = v.lamps.clone();
+        let full = v.full.clone();
         let ground = v.ground;
         let mut camera = Camera::from_view_proj(v.view_proj, v.eye, v.target);
         camera.fov = 45.0;
@@ -261,7 +264,7 @@ impl Rendered {
                 let scene = match cached {
                     Some(s) => s,
                     None => {
-                        let mut s = Scene::from_items_on(&items.unwrap_or_default(), ground);
+                        let mut s = Scene::with_full(&items.unwrap_or_default(), ground, &full);
                         if !lamps.is_empty() {
                             s.add_lamps(lamps);
                         }
@@ -353,6 +356,7 @@ impl Rendered {
         };
         let gen = v.scene_key();
         let lamps = v.lamps.clone();
+        let full = v.full.clone();
         let ground = v.ground;
         let mut camera = Camera::from_view_proj(v.view_proj, v.eye, v.target);
         camera.fov = 45.0;
@@ -366,7 +370,7 @@ impl Rendered {
                 let scene = match cached {
                     Some(s) => s,
                     None => {
-                        let mut s = Scene::from_items_on(&items.unwrap_or_default(), ground);
+                        let mut s = Scene::with_full(&items.unwrap_or_default(), ground, &full);
                         if !lamps.is_empty() {
                             s.add_lamps(lamps);
                         }

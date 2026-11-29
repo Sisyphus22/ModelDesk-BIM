@@ -44,6 +44,10 @@ pub enum Look {
     Blueprint,
     /// A model cut from balsa on a cork base.
     Balsa,
+    /// A wobbling pen line over flat washes on cream paper.
+    PenWash,
+    /// Vermilion and violet markers on kraft paper.
+    Kraft,
 }
 
 impl Look {
@@ -67,6 +71,8 @@ impl Look {
             Look::Comic => "comic",
             Look::Blueprint => "blueprint",
             Look::Balsa => "balsa",
+            Look::PenWash => "pen-wash",
+            Look::Kraft => "kraft",
         }
     }
 }
@@ -84,6 +90,9 @@ pub struct G {
     /// Shading normal, turned to face the camera.
     pub n: Vec3,
     pub tri: u32,
+    /// Where on the triangle.
+    pub u: f32,
+    pub v: f32,
     pub obj: u32,
     /// Panes of glass passed through first, and the first one's normal.
     pub glass: u8,
@@ -215,7 +224,7 @@ fn primary(scene: &Scene, mut o: Vec3, d: Vec3) -> G {
         ..Default::default()
     };
     let mut travelled = 0.0;
-    for _ in 0..8 {
+    for _ in 0..24 {
         let Some(h) = scene.bvh.intersect(o, d, 1e6) else {
             g.t = 1e6;
             return g;
@@ -223,6 +232,10 @@ fn primary(scene: &Scene, mut o: Vec3, d: Vec3) -> G {
         let (n, _) = scene.normals(h.tri, h.u, h.v);
         let n = if n.dot(d) > 0.0 { -n } else { n };
         travelled += h.t;
+        if scene.cut_away(h.tri, h.u, h.v) {
+            o += d * (h.t + 1e-3);
+            continue;
+        }
         if scene.is_glass(h.tri) {
             if g.glass == 0 {
                 g.glass_n = n;
@@ -237,6 +250,7 @@ fn primary(scene: &Scene, mut o: Vec3, d: Vec3) -> G {
         g.p = o + d * h.t;
         g.n = n;
         g.tri = h.tri;
+        (g.u, g.v) = (h.u, h.v);
         g.obj = scene.obj[h.tri as usize];
         return g;
     }
@@ -319,7 +333,17 @@ fn realtime(scene: &Scene, sky: &Sky, g: &G, traced: bool, rng: &mut Rng) -> Vec
     }
     let mut c = if g.hit {
         let c = surface(
-            scene, sky, g.tri, g.p, g.n, -g.dir, g.sun, g.ao, traced, rng,
+            scene,
+            sky,
+            g.tri,
+            (g.u, g.v),
+            g.p,
+            g.n,
+            -g.dir,
+            g.sun,
+            g.ao,
+            traced,
+            rng,
         );
         haze(c, sky, g.dir, g.t)
     } else {
@@ -363,6 +387,7 @@ fn surface(
     scene: &Scene,
     sky: &Sky,
     tri: u32,
+    on: (f32, f32),
     p: Vec3,
     n: Vec3,
     v: Vec3,
@@ -371,7 +396,7 @@ fn surface(
     traced: bool,
     rng: &mut Rng,
 ) -> Vec3 {
-    let m = scene.material(tri);
+    let m = &scene.material_at(tri, on.0, on.1);
     if m.emit != Vec3::ZERO {
         // a lamp's glowing face
         return m.emit;
@@ -467,7 +492,7 @@ fn trace_simple(scene: &Scene, sky: &Sky, o: Vec3, d: Vec3, rng: &mut Rng) -> Ve
         } else {
             0.0
         };
-        let m = scene.material(h.tri);
+        let m = &scene.material_at(h.tri, h.u, h.v);
         let diffuse = m.base * (1.0 - m.metal);
         let c = diffuse / PI * (sky.sun_light * n.dot(l).max(0.0) * sun + sky.ambient(n) * 0.8);
         return haze(c, sky, d, h.t);
@@ -480,7 +505,7 @@ fn trace_simple(scene: &Scene, sky: &Sky, o: Vec3, d: Vec3, rng: &mut Rng) -> Ve
 fn today(scene: &Scene, g: &G) -> Vec3 {
     let bg = Vec3::new(0.93, 0.94, 0.96);
     let mut c = if g.hit {
-        let m = scene.material(g.tri);
+        let m = &scene.material_at(g.tri, g.u, g.v);
         shade_today(m, g.n, -g.dir)
     } else {
         bg
@@ -627,7 +652,15 @@ pub fn shade(
                         scene,
                         sky,
                         g: gs,
-                        edge: edge[i],
+                        edge: {
+                            // the line strays a little, as a hand's does
+                            let k = h as f32 / 1000.0;
+                            let w = crate::styles::wobble(look, q / k) * k * ss;
+                            let at = |v: usize, d: f32, n: usize| {
+                                (v as f32 + d).round().clamp(0.0, n as f32 - 1.0) as usize
+                            };
+                            edge[at(y, w.y, gh) * gw + at(x, w.x, gw)]
+                        },
                         q: q * (1000.0 / h as f32),
                         uv: Vec2::new(q.x / w as f32, q.y / h as f32),
                     },
@@ -651,7 +684,9 @@ pub fn shade(
                 | Look::Marker
                 | Look::Comic
                 | Look::Blueprint
-                | Look::Balsa => Vec3::ZERO,
+                | Look::Balsa
+                | Look::PenWash
+                | Look::Kraft => Vec3::ZERO,
             };
         }
     });
@@ -693,7 +728,7 @@ fn clay(scene: &Scene, sky: &Sky, g: &G) -> Vec3 {
         let c = bg.lerp(Vec3::new(0.86, 0.88, 0.91), k);
         return if g.glass > 0 { c * 0.92 } else { c };
     }
-    let m = scene.material(g.tri);
+    let m = &scene.material_at(g.tri, g.u, g.v);
     let albedo = if m.foliage {
         0.62
     } else if m.metal > 0.5 {
@@ -729,7 +764,7 @@ fn line_wash(scene: &Scene, sky: &Sky, g: &G, edge: f32, q: Vec2, h: f32) -> Vec
         let k = smoothstep(0.55, 0.0, q.y / h);
         paper.lerp(Vec3::new(0.80, 0.87, 0.93), k * 0.7)
     } else {
-        let m = scene.material(g.tri);
+        let m = &scene.material_at(g.tri, g.u, g.v);
         let base = to_srgb(m.base);
         let wash = desaturate(base, 0.35).lerp(paper, 0.45);
         let lit = g.n.dot(sky.sun).max(0.0) * g.sun;
@@ -760,7 +795,7 @@ fn watercolour_wash(scene: &Scene, sky: &Sky, g: &G, q: Vec2) -> Vec3 {
             c
         };
     }
-    let m = scene.material(g.tri);
+    let m = &scene.material_at(g.tri, g.u, g.v);
     let base = to_srgb(m.base);
     // pigment: the colour pushed a little richer, then thinned with water
     let pig = desaturate(base, -0.25).clamp(Vec3::ZERO, Vec3::ONE);
@@ -864,7 +899,7 @@ fn sketch(scene: &Scene, sky: &Sky, g: &G, edge: f32, q: Vec2) -> Vec3 {
             0.0
         }
     } else {
-        let m = scene.material(g.tri);
+        let m = &scene.material_at(g.tri, g.u, g.v);
         let ndl = if m.foliage {
             (g.n.dot(sky.sun) * 0.6 + 0.4).max(0.0)
         } else {
@@ -911,7 +946,7 @@ fn sketch(scene: &Scene, sky: &Sky, g: &G, edge: f32, q: Vec2) -> Vec3 {
     let mut c = paper.lerp(graphite, a);
     // a hint of the materials' colour, as a light coloured pencil
     if g.hit {
-        let m = scene.material(g.tri);
+        let m = &scene.material_at(g.tri, g.u, g.v);
         let tint = desaturate(to_srgb(m.base), 0.2);
         c = c.lerp(c * tint.lerp(Vec3::ONE, 0.45), 0.6);
     }
@@ -925,7 +960,7 @@ fn toon(scene: &Scene, sky: &Sky, g: &G, edge: f32) -> Vec3 {
     let mut c = if !g.hit {
         bg
     } else {
-        let m = scene.material(g.tri);
+        let m = &scene.material_at(g.tri, g.u, g.v);
         let base = to_srgb(m.base);
         // a toon matcap: the normal as seen from the eye, lit from the
         // upper left, in three flat bands

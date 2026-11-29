@@ -47,12 +47,23 @@ Object types are listed in the [Types](types) window under *Objects*. Deleting a
 
 ## Your own objects
 
-- **From Blender, FreeCAD or glTF:** in the Catalogue window, *Import…* reads a `.blend`, `.FCStd`, `.gltf` or `.glb` file as one object. Each mesh becomes a part in its own material. The object is set on the floor with the middle of its back edge at the origin, so model it facing −Y (Blender's front view). Its category, IFC class and placement are guessed from the file's and the meshes' names, such as "sink", "toilet", "sofa", "bed" or "desk". An `ifc_class` custom property in Blender, or an IFC type in FreeCAD, takes precedence. Check the guess in Properties after placing it.
+- **From Blender, FreeCAD or glTF:** in the Catalogue window, *Import…* reads a `.dae`, `.blend`, `.FCStd`, `.gltf` or `.glb` file as one object. Each mesh becomes a part in its own material. The object is set on the floor with the middle of its back edge at the origin, so model it facing −Y (Blender's front view). Its category, IFC class and placement are guessed from the file's and the meshes' names, such as "sink", "toilet", "sofa", "bed" or "desk". An `ifc_class` custom property in Blender, or an IFC type in FreeCAD, takes precedence. Check the guess in Properties after placing it.
 - **From the model:** select an object, some masses or any elements, type a name and click *Save selection* in the Catalogue window, or **To catalogue** in an object's *Its type*. An object saves its type; anything else is saved as its 3D shape in its colours.
 
 Your catalogue is a folder of `.json` files, one per object, in `ModelDesk BIM/catalogue` in your settings folder (`%APPDATA%` on Windows, `~/.config` elsewhere). Copy them to share objects. A project file carries the types of the objects placed in it, so it opens the same on any computer.
 
 From a terminal, `modeldesk catalogue-import chair.blend <folder>` does the same import, and `modeldesk catalogue` lists the starters.
+
+## Textured objects
+
+A COLLADA file (`.dae`, from SketchUp's *File › Export › 3D Model* and most 3D programs) brings in its **textures** as well: keep the folder of pictures it was exported with beside it. The object is kept twice:
+
+- a **full shape**, with every picture on it, for the *Style* and *Rendered* looks of the [3D view](render) and for saved renders;
+- a **light shape**, in each texture's average colour, for plans, sections, elevations, the shaded 3D view and IFC.
+
+Place it like any object: it is in the plan, the sections and the 3D view at once. The full shape is a `.full` file beside the object's `.json` in your catalogue; copy both to share it. Where the `.full` is missing, renders draw the light shape.
+
+`modeldesk catalogue-import --apart set.dae <folder>` brings in each thing in a file as an object of its own: the sofa, the lamp and the rug of a furnished room. Only share objects whose licence lets you.
 
 ## IFC
 

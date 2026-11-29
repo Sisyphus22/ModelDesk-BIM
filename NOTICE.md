@@ -11,7 +11,8 @@ ModelDesk BIM is made from [CreaBIM](https://github.com/chopinregis/CreaBIM) 1.2
 - The installers have their own identity and no longer touch CreaBIM's.
 - IFC files name ModelDesk BIM as their author, and files by either program are read as native.
 - Added two colour themes, Dusty blue (the one it starts with) and Dusk blue.
-- Added six drawing styles to the 3D view and its renders: Illustration, Ink, Marker, Comic, Blueprint and Balsa model (`crates/creabim-render/src/styles.rs`).
+- Added eight drawing styles to the 3D view and its renders: Illustration, Ink, Marker, Comic, Blueprint, Balsa model, Pen and wash and Kraft marker (`crates/creabim-render/src/styles.rs`).
+- Added textured 3D objects: COLLADA (`.dae`) import with pictures, full shapes in renders, light shapes in drawings (`crates/creabim-exchange/src/dae.rs`, `crates/creabim-geom/src/fullshape.rs`, `crates/creabim-render/src/full.rs`).
 
 ## Kept from CreaBIM
 
