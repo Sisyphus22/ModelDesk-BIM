@@ -11,32 +11,52 @@
   A free, open-source BIM modeller for architects. Model your building in 3D, and its plans, sections, elevations, sheets, schedules, quantities and IFC follow on their own: always in step, on your own computer, with no subscription.
 </p>
 
-**ModelDesk BIM is a modified version of [CreaBIM](https://github.com/chopinregis/CreaBIM) 1.2.1**, which is developed and designed by Regis Benoit Brice Nde Tene. The name, logo and file ending changed; the program is CreaBIM's. See [NOTICE.md](NOTICE.md) for the changes and [AUTHORS.md](AUTHORS.md) for the credit.
+<p align="center">
+  <a href="https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest"><b>Download</b></a> ·
+  <a href="https://sisyphus22.github.io/ModelDesk-BIM/">Website</a> ·
+  <a href="#new-in-modeldesk-bim">What's new</a> ·
+  <a href="#what-works-today">What it does</a> ·
+  <a href="NOTICE.md">Credits</a>
+</p>
 
-**Status: 1.2. Ready to explore, not yet for production work.** The whole path works, from the site survey to permit sheets and IFC. Some parts are young: IFC export of some elements, Blender exchange and DXF. Everything that doesn't work yet is listed in [docs/KNOWN_GAPS.md](docs/KNOWN_GAPS.md).
+![A single-storey house with a deep roof, drawn as a flat-colour illustration](docs/gallery/illustration.jpg)
 
-**New in 1.2:**
-- template sets and a drawing standard per project (ISO or US);
-- the site, from a survey to terrain, earthworks, paving and planting;
-- 17 kinds of door and 14 kinds of window, drawn three ways;
-- stairs along a walk line, built as they are really built and checked against stair rules;
-- phasing for existing buildings;
-- a render with the sun, moods and the model's lamps;
-- hand-drawn line styles, pen sets and palettes;
-- general notes written once and broken into columns on sheets;
-- project time against the fee, kept on your own computer.
+**ModelDesk BIM is a modified version of [CreaBIM](https://github.com/chopinregis/CreaBIM) 1.2.1**, which is developed and designed by Regis Benoit Brice Nde Tene. Most of what it does is their work. See [NOTICE.md](NOTICE.md) for what changed and [AUTHORS.md](AUTHORS.md) for the credit. ModelDesk BIM is not made or endorsed by CreaBIM.
 
-The full list is in [docs/releases/1.2.0.md](docs/releases/1.2.0.md), and the fixes since in [docs/releases/1.2.1.md](docs/releases/1.2.1.md); 1.1 is in [docs/releases/1.1.0.md](docs/releases/1.1.0.md).
+## Download
 
-## Get it
+Get the latest from the [releases page](https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest).
 
-Build it from source: install Rust (stable, 1.95 or newer), then
+| | |
+|---|---|
+| **Windows** | Run the `-setup.exe`. No administrator rights needed; uninstall from Settings › Apps. There is a portable `.zip` too. |
+| **macOS** | Open the universal `.dmg` (Apple silicon and Intel) and drag ModelDesk BIM to Applications. The first time, open *System Settings › Privacy & Security* and choose *Open Anyway*. |
+| **Ubuntu** | `sudo apt install ./ModelDeskBIM-*-linux-x64.deb` |
+| **Fedora, RHEL 10** | `sudo dnf install ./ModelDeskBIM-*-linux-x64.rpm` |
+| **Other Linux** | Untar the `.tar.gz` and run `./modeldesk-bim` (needs WebKitGTK 4.1 and GTK 3). |
+| **From source** | Install Rust (stable), then `cargo run --release -p creabim-app`. |
 
-```sh
-cargo build --release -p creabim-app -p creabim-cli
-```
+The apps are not code-signed yet, so Windows may warn that the publisher is unknown: choose *More info*, then *Run anyway*. Each release lists SHA-256 checksums.
 
-The app is `target/release/modeldesk-bim` and the command line is `target/release/modeldesk`. To make an installer, run `packaging/windows/make-setup.ps1`, `packaging/linux/make-deb.sh`, `packaging/linux/make-rpm.sh` or `packaging/macos/make-dmg.sh`.
+## New in ModelDesk BIM
+
+**Eight new drawing styles** for the 3D view and its renders: *Illustration*, *Ink*, *Pen and wash*, *Kraft marker*, *Marker*, *Comic*, *Blueprint* and *Balsa model*. They are drawn from the model itself, its sunlight and its shadows, in about half a second.
+
+The looks they aim for:
+
+| Illustration | Ink |
+|:---:|:---:|
+| ![Illustration](docs/gallery/illustration.jpg) | ![Ink](docs/gallery/ink.jpg) |
+| **Pen and wash** | **Kraft marker** |
+| ![Pen and wash](docs/gallery/pen-and-wash.jpg) | ![Kraft marker](docs/gallery/kraft-marker.jpg) |
+
+*These five pictures are concept art made for ModelDesk BIM with an AI image tool (Gendo). They are the references the styles were designed from, not output of the program.*
+
+**Textured 3D objects.** Import a COLLADA `.dae` file with its textures, from SketchUp and most 3D programs. The full model, fabric, timber and all, shows in renders and drawing styles; a light version is drawn in plans, sections and elevations, with a true plan symbol made from it. No model files are included: bring your own, and only share ones whose licence lets you.
+
+**Two colour themes**, *Dusty blue* and *Dusk blue*, and a new look for the app.
+
+Project files end in `.modeldesk`. CreaBIM's `.creabim` files open and save too.
 
 ## Design in one tool, document in another: the seam
 
@@ -227,7 +247,7 @@ Files: *File → Save* and *Open* use the system file picker and keep a list of 
 | `creabim-app` | Desktop app: egui UI, wgpu 3D viewport rendered offscreen so any number of live views can exist. |
 | `creabim-cli` | Command-line export tools. |
 
-What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md); ideas are welcome in [Discussions](https://github.com/chopinregis/CreaBIM/discussions).
+What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## License
 

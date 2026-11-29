@@ -62,7 +62,7 @@ Version:        $rpm_version
 Release:        1%{?dist}
 Summary:        Free, open-source BIM modeller
 License:        GPL-3.0-or-later
-URL:            https://github.com/chopinregis/CreaBIM
+URL:            https://github.com/Sisyphus22/ModelDesk-BIM
 BuildArch:      x86_64
 Requires:       glibc >= 2.35
 Requires:       gtk3

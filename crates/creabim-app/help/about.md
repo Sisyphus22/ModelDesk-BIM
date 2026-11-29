@@ -20,7 +20,7 @@ You shape the building as freely as in Blender, and it stays a building. The wal
 
 **ModelDesk BIM is a modified version of CreaBIM, changed on 30 November 2026.** Its name, logo, start picture, file ending and eight of its drawing styles and its textured 3D objects are its own; the rest of what it does is CreaBIM 1.2.1.
 
-**CreaBIM is developed and designed by Regis Benoit Brice Nde Tene.** Its official source is [github.com/chopinregis/CreaBIM](https://github.com/chopinregis/CreaBIM). ModelDesk BIM is not made or endorsed by CreaBIM. Copyright 2026 Regis Benoit Brice Nde Tene and contributors; there is no warranty.
+**CreaBIM is developed and designed by Regis Benoit Brice Nde Tene.** Its official source is [github.com/chopinregis/CreaBIM](https://github.com/chopinregis/CreaBIM). ModelDesk BIM is not made or endorsed by CreaBIM. ModelDesk BIM's own source is [github.com/Sisyphus22/ModelDesk-BIM](https://github.com/Sisyphus22/ModelDesk-BIM). Copyright 2026 Regis Benoit Brice Nde Tene and contributors; there is no warranty.
 
 It is free software under the GNU General Public License, version 3 or later. You may use it for any purpose, study and change its source code, and share it, with or without your changes, under the same licence.
 

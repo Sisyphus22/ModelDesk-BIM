@@ -57,7 +57,7 @@ const CONTENT_H: f32 = 186.0;
 /// The room the setup page adds above its last line to reach CONTENT_H,
 /// worked out from what it measured the frame before.
 const PAD_KEY: &str = "splash.pad";
-const COMMUNITY: &str = "https://github.com/chopinregis/CreaBIM";
+const COMMUNITY: &str = "https://github.com/Sisyphus22/ModelDesk-BIM";
 
 fn label_of(list: &[(&'static str, &'static str)], id: &str) -> &'static str {
     list.iter()
@@ -402,8 +402,8 @@ impl CreaBimApp {
         let k = (h / PICTURE_FULL).clamp(PICTURE_MIN / PICTURE_FULL, 1.0);
         shade(
             &pa,
-            egui::Rect::from_min_max(r.min, egui::pos2(r.right(), r.top() + 120.0 * k)),
-            egui::Color32::from_black_alpha(120),
+            egui::Rect::from_min_max(r.min, egui::pos2(r.right(), r.top() + 170.0 * k)),
+            egui::Color32::from_black_alpha(185),
             clear,
         );
         shade(
@@ -757,13 +757,13 @@ impl CreaBimApp {
                     "file-text",
                     "Release notes",
                     "releases",
-                    "What changed in CreaBIM, release by release (opens the web page)",
+                    "What changed, release by release (opens the web page)",
                 ),
                 (
                     "message-square-text",
                     "Community",
                     "community",
-                    "The source of CreaBIM, which this is made from (opens the web page)",
+                    "Questions, ideas and the source (opens the web page)",
                 ),
             ]
             .into_iter()
@@ -803,7 +803,7 @@ impl CreaBimApp {
                             .color(p.muted),
                     );
                     ui.label(
-                        egui::RichText::new("OSAL ·")
+                        egui::RichText::new("GPL-3.0 ·")
                             .size(12.5)
                             .strong()
                             .color(p.text),

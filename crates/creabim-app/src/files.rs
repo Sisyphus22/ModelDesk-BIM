@@ -377,7 +377,7 @@ impl Default for Settings {
             colour_hints: true,
             family_last: Default::default(),
             family_pins: vec![],
-            interaction: "orange".into(),
+            interaction: "theme".into(),
             edit_edge_width: 1.0,
             edit_vertex_size: 4.0,
             setup_done: false,

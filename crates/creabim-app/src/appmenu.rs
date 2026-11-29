@@ -416,10 +416,9 @@ impl CreaBimApp {
     }
 }
 
-/// Where a manual update check looks: the releases page of CreaBIM, which
-/// ModelDesk BIM is a modified copy of. Nothing
+/// Where a manual update check looks: the project's releases page. Nothing
 /// is fetched in the background; the page opens in the browser when asked.
-pub(crate) const RELEASES: &str = "https://github.com/chopinregis/CreaBIM/releases";
+pub(crate) const RELEASES: &str = "https://github.com/Sisyphus22/ModelDesk-BIM/releases";
 
 /// One way to start a project in the New project window.
 pub(crate) struct Start {
@@ -727,7 +726,7 @@ impl CreaBimApp {
             Item::Separator,
             Item::new("app.updates", "Check for updates…")
                 .icon("refresh-cw")
-                .hint("Opens the releases of CreaBIM, the program this one is made from, in your browser. ModelDesk BIM never checks by itself: it stays offline."),
+                .hint("Opens the releases page in your browser. ModelDesk BIM never checks by itself: it stays offline."),
             Item::new("app.settings", "Settings…")
                 .key("Ctrl+,")
                 .icon("settings")
@@ -817,7 +816,7 @@ impl CreaBimApp {
             "app.updates" => {
                 ctx.open_url(egui::OpenUrl::new_tab(RELEASES));
                 self.status = format!(
-                    "This is ModelDesk BIM {}. CreaBIM's releases page is open in your browser; nothing was downloaded.",
+                    "This is ModelDesk BIM {}. The releases page is open in your browser; nothing was downloaded.",
                     crate::help::version_line().trim_start_matches("Version ")
                 );
             }
@@ -1097,8 +1096,8 @@ impl CreaBimApp {
                                     1 => {
                                         crate::props::section(ui, "Selection and grips colour");
                                         for (k, name, note, ink) in [
-                                            ("orange", "Orange", "Default. The selection, grips and ghosts in orange", crate::theme::ORANGE),
-                                            ("theme", "Follow the theme", "In the theme's own accent colour", theme_accent),
+                                            ("orange", "Orange", "The selection, grips and ghosts in orange", crate::theme::ORANGE),
+                                            ("theme", "Follow the theme", "Default. In the theme's own accent colour", theme_accent),
                                         ] {
                                             let r = crate::choices::choice_row(ui, interaction == k, name, note, |p, r| {
                                                 crate::choices::paint_interaction(p, r, ink)

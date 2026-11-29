@@ -50,7 +50,7 @@ Priority: optional
 Architecture: amd64
 Maintainer: ModelDesk BIM <noreply@localhost>
 Depends: libc6, libgtk-3-0 | libgtk-3-0t64, libwebkit2gtk-4.1-0, libxkbcommon-x11-0
-Homepage: https://github.com/chopinregis/CreaBIM
+Homepage: https://github.com/Sisyphus22/ModelDesk-BIM
 Description: free, open-source BIM modeller
  Model a building in 3D and produce its plans, sections, elevations,
  sheets, schedules, quantities, and IFC from the same model.

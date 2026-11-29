@@ -30,7 +30,9 @@ AppName=ModelDesk BIM
 AppVersion={#Version}
 AppVerName=ModelDesk BIM {#Version}
 AppPublisher=ModelDesk BIM (modified from CreaBIM by Regis Benoit Brice Nde Tene)
-AppPublisherURL=https://github.com/chopinregis/CreaBIM
+AppPublisherURL=https://github.com/Sisyphus22/ModelDesk-BIM
+AppSupportURL=https://github.com/Sisyphus22/ModelDesk-BIM/issues
+AppUpdatesURL=https://github.com/Sisyphus22/ModelDesk-BIM/releases
 VersionInfoVersion={#Version}
 VersionInfoDescription=ModelDesk BIM setup
 ; for the current user, in the same folder the earlier setup used

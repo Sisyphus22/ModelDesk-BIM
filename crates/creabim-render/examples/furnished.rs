@@ -92,6 +92,7 @@ fn main() {
         });
     }
     let m = doc.model();
+    std::fs::write(out.join("furnished.modeldesk.json"), m.to_json()).unwrap();
     for name in ["Section A-A", "Section B-B", "Ground Floor plan"] {
         let t = Instant::now();
         let Some(v) = m.iter().find(|e| e.name == name) else {

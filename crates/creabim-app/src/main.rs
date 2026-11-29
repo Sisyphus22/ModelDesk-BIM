@@ -184,7 +184,7 @@ fn start_failed_text(error: &str, log: Option<&std::path::Path>) -> String {
         );
     }
     text
-        + "\n\nTo report it, send that file to whoever gave you this copy of ModelDesk BIM. It is modified from CreaBIM, so please report a problem to CreaBIM only if it happens there too."
+        + "\n\nTo report it, attach that file to an issue at github.com/Sisyphus22/ModelDesk-BIM/issues."
 }
 
 /// The web panes are GTK child windows of an X11 window, so on Wayland the
@@ -221,7 +221,7 @@ mod start_tests {
             "{text}"
         );
         assert!(
-            text.contains("whoever gave you this copy of ModelDesk BIM"),
+            text.contains("github.com/Sisyphus22/ModelDesk-BIM/issues"),
             "{text}"
         );
     }
