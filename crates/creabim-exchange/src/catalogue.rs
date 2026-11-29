@@ -34,7 +34,7 @@ pub fn read_file(path: &Path, key: &str) -> Result<CatalogueObject, ExchangeErro
         "gltf" | "glb" => crate::gltf_read::read_file(path)?,
         other => {
             return Err(ExchangeError::Other(format!(
-                "CreaBIM can't read objects from .{other} files"
+                "ModelDesk BIM can't read objects from .{other} files"
             )))
         }
     };

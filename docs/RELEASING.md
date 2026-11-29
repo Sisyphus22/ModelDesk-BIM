@@ -1,8 +1,8 @@
-# Releasing CreaBIM
+# Releasing ModelDesk BIM
 
 Versions follow semantic versioning (`MAJOR.MINOR.PATCH`). Each release is also named by the day it was tagged, so the release and its files carry both:
-- release: **CreaBIM 1.0.0 · 2026-11-09**
-- files: `CreaBIM-1.0.0-2026-11-09-windows-x64.zip`, `CreaBIM-1.0.0-2026-11-09-linux-x64.tar.gz`, `CreaBIM-1.0.0-2026-11-09-linux-x64.deb`, `CreaBIM-1.0.0-2026-11-09-linux-x64.rpm`, `CreaBIM-1.0.0-2026-11-09-macos-universal.dmg`, `SHA256SUMS.txt`
+- release: **ModelDesk BIM 1.0.0 · 2026-11-09**
+- files: `ModelDesk-BIM-1.0.0-2026-11-09-windows-x64.zip`, `ModelDesk-BIM-1.0.0-2026-11-09-linux-x64.tar.gz`, `ModelDesk-BIM-1.0.0-2026-11-09-linux-x64.deb`, `ModelDesk-BIM-1.0.0-2026-11-09-linux-x64.rpm`, `ModelDesk-BIM-1.0.0-2026-11-09-macos-universal.dmg`, `SHA256SUMS.txt`
 
 The date is ISO (year-month-day), so it reads the same in every country and sorts in order.
 

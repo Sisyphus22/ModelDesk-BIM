@@ -29,9 +29,9 @@ class LiveProtocolTest(unittest.IsolatedAsyncioTestCase):
         port = server.sockets[0].getsockname()[1]
         try:
             env = {k: v for k, v in os.environ.items()
-                   if k not in ('CREABIM_MCP_PORT', 'CREABIM_MCP_TOKEN')}
+                   if k not in ('MODELDESK_MCP_PORT', 'MODELDESK_MCP_TOKEN')}
             for enabled in (False, True):
-                live_env = {'CREABIM_MCP_PORT': str(port), 'CREABIM_MCP_TOKEN': TOKEN} if enabled else {}
+                live_env = {'MODELDESK_MCP_PORT': str(port), 'MODELDESK_MCP_TOKEN': TOKEN} if enabled else {}
                 params = StdioServerParameters(command=sys.executable, args=[str(SERVER)],
                                                env={**env, **live_env})
                 async with stdio_client(params) as (reader, writer):

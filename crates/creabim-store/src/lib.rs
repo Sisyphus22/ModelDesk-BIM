@@ -1,4 +1,4 @@
-//! The `.creabim` project file.
+//! The `.modeldesk` project file.
 //!
 //! A project is a SQLite database holding the current elements and the
 //! journal of every edit (see [`schema`] for the tables). Two ways to use it:
@@ -10,7 +10,7 @@
 //!   commit, undo or redo. Only the change is written, inside one SQLite
 //!   transaction in WAL mode, which makes autosave cheap and crash-safe.
 //!
-//! Older `.creabim.json` files are read with [`import_json`]; [`load`]
+//! Older `.modeldesk.json` files are read with [`import_json`]; [`load`]
 //! accepts either format by extension.
 
 pub mod schema;
@@ -24,7 +24,9 @@ use rusqlite::{params, Connection, ErrorCode, OptionalExtension};
 use std::path::{Path, PathBuf};
 
 /// Extension of project files, without the dot.
-pub const EXTENSION: &str = "creabim";
+pub const EXTENSION: &str = "modeldesk";
+/// The same file as CreaBIM, which this program comes from, names it.
+pub const CREABIM_EXTENSION: &str = "creabim";
 
 #[derive(Debug, thiserror::Error)]
 pub enum StoreError {
@@ -32,11 +34,11 @@ pub enum StoreError {
     Io(#[from] std::io::Error),
     #[error("database error: {0}")]
     Sqlite(rusqlite::Error),
-    #[error("not a CreaBIM project file")]
+    #[error("not a ModelDesk BIM project file")]
     NotAProject,
     #[error(
-        "this project was saved by a newer CreaBIM (file format {found}; \
-         this version reads up to {supported}). Please update CreaBIM."
+        "this project was saved by a newer ModelDesk BIM (file format {found}; \
+         this version reads up to {supported}). Please update ModelDesk BIM."
     )]
     NewerFormat { found: i32, supported: i32 },
     #[error("the project file is damaged: {0}")]
@@ -88,7 +90,7 @@ pub fn open(path: impl AsRef<Path>) -> Result<Document> {
     Ok(read_document(&tx)?.0)
 }
 
-/// Read a legacy `.creabim.json` model. It has no history, so the document
+/// Read a legacy `.modeldesk.json` model. It has no history, so the document
 /// starts with empty undo and redo stacks.
 pub fn import_json(path: impl AsRef<Path>) -> Result<Document> {
     let s = std::fs::read_to_string(path)?;
@@ -97,7 +99,7 @@ pub fn import_json(path: impl AsRef<Path>) -> Result<Document> {
 }
 
 /// Read a project in either format: `*.json` through [`import_json`],
-/// anything else as a `.creabim` database.
+/// anything else as a `.modeldesk` database.
 pub fn load(path: impl AsRef<Path>) -> Result<Document> {
     let path = path.as_ref();
     if path
@@ -179,14 +181,17 @@ pub(crate) fn now_ms() -> i64 {
         .map_or(0, |d| d.as_millis() as i64)
 }
 
-/// `house.creabim` -> `house`.
+/// `house.modeldesk` -> `house`.
 fn project_name(path: &Path) -> String {
     let file = path
         .file_name()
         .map(|f| f.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let suffix = format!(".{EXTENSION}");
-    file.strip_suffix(&suffix).unwrap_or(&file).to_string()
+    [EXTENSION, CREABIM_EXTENSION]
+        .iter()
+        .find_map(|e| file.strip_suffix(&format!(".{e}")))
+        .unwrap_or(&file)
+        .to_string()
 }
 
 /// The undo stack followed by the redo stack reversed: the history as one

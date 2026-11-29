@@ -3,7 +3,7 @@
 //! cross aisles (its entrance), a path meeting its far edge (the door),
 //! and its bay schedule (Mockup_Site_Car_Park REV02, P1).
 //!
-//! `cargo run -p creabim-store --example car_park_demo -- out.creabim`
+//! `cargo run -p creabim-store --example car_park_demo -- out.modeldesk`
 
 use creabim_core::carpark::{CarPark, Requirement, StripUse};
 use creabim_core::{Document, Element, ElementKind, Level, Site, SiteForm, Transaction};

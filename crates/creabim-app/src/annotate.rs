@@ -1568,7 +1568,7 @@ pub fn style_ui(ui: &mut egui::Ui, s: &mut TextStyle) -> Option<&'static str> {
                     ui.add_space(4.0);
                     let head = match f.group() {
                         creabim_core::FontGroup::Standard => "IN EVERY PDF",
-                        creabim_core::FontGroup::CreaBim => "CREABIM",
+                        creabim_core::FontGroup::CreaBim => "CREABIM FONTS",
                         creabim_core::FontGroup::Classic => "CLASSICS",
                     };
                     ui.label(egui::RichText::new(head).small().weak());
@@ -1579,7 +1579,7 @@ pub fn style_ui(ui: &mut egui::Ui, s: &mut TextStyle) -> Option<&'static str> {
                 let r = ui.selectable_value(&mut s.font, f, text);
                 let r = if f.bundled() {
                     r.on_hover_text(
-                        "Shipped with CreaBIM: it goes inside the SVGs and PDFs that use it",
+                        "Shipped with ModelDesk BIM: it goes inside the SVGs and PDFs that use it",
                     )
                 } else {
                     r

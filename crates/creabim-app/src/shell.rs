@@ -86,7 +86,7 @@ impl Default for Shell {
             #[cfg(target_os = "macos")]
             mac_titlebar_rendered: None,
             failed: None,
-            classic: std::env::var_os("CREABIM_CLASSIC_UI").is_some(),
+            classic: std::env::var_os("MODELDESK_CLASSIC_UI").is_some(),
             theme: Theme::default(),
             settings: Default::default(),
             popup: None,
@@ -1112,7 +1112,7 @@ impl CreaBimApp {
             Item::new("open", "Open…")
                 .key("Ctrl+O")
                 .icon("folder-open")
-                .hint("Open a .creabim, .ifc or .ifcx file. Other files (.blend, .FCStd) are linked into this project."),
+                .hint("Open a .modeldesk, .ifc or .ifcx file. Other files (.blend, .FCStd) are linked into this project."),
             Item::sub("Open recent", recent).icon("folder"),
         ];
         if self.shell.web.is_none() {
@@ -1126,7 +1126,7 @@ impl CreaBimApp {
             Item::new("save", "Save")
                 .key("Ctrl+S")
                 .icon("save")
-                .hint("Save as a .creabim project file, with its undo history."),
+                .hint("Save as a .modeldesk project file, with its undo history."),
             Item::new("saveas", "Save as…").icon("save"),
             Item::new("template.save", "Save as template…")
                 .icon("layout-dashboard")
@@ -1191,10 +1191,10 @@ impl CreaBimApp {
                 .hint("The new JSON-based IFC. Its schema is still an alpha, so other tools may not read it yet."),
             Item::new("export.glb", "glTF (.glb) for Blender")
                 .icon("box")
-                .hint("Every element as a mesh with its CreaBIM id, so edits saved in Blender come back to the same elements."),
+                .hint("Every element as a mesh with its ModelDesk BIM id, so edits saved in Blender come back to the same elements."),
             Item::new("export.fcstd", "FreeCAD (.FCStd)")
                 .icon("freecad")
-                .hint("Every element as a solid with its BIM type and CreaBIM id; open it in FreeCAD, edit, save, and link it back."),
+                .hint("Every element as a solid with its BIM type and ModelDesk BIM id; open it in FreeCAD, edit, save, and link it back."),
             Item::new("export.pdf", "Sheets as PDF").icon("file-text"),
             Item::new("export.svg", "This view or sheet as SVG").icon("file"),
             Item::new("export.xlsx", "Schedules to Excel (.xlsx)")
@@ -2805,7 +2805,7 @@ impl CreaBimApp {
                     return;
                 };
                 let r = std::fs::write(&out, creabim_exchange::gltf::export_glb(self.doc.model()));
-                self.report(r, format!("Exported {out}. In Blender: File > Import > glTF, or use the CreaBIM add-on."));
+                self.report(r, format!("Exported {out}. In Blender: File > Import > glTF, or use the ModelDesk BIM add-on."));
             }
             "export.fcstd" => {
                 let Some(out) = self.export_to(with_extension(&self.path, "FCStd")) else {
@@ -4007,7 +4007,7 @@ impl CreaBimApp {
                 "unsaved": self.unsaved(),
                 "note": "",
             },
-            "app": {"key": "menu:CreaBIM", "label": "CreaBIM"},
+            "app": {"key": "menu:CreaBIM", "label": "ModelDesk BIM"},
             "right": [{
                 "kind": "menu", "key": "workspaces", "label": "", "value": self.areas.workspace,
                 "icon": "workspace", "big": true,
@@ -4848,7 +4848,7 @@ impl CreaBimApp {
             "sources": [
                 {"key": "start", "label": "Start", "icon": "file-plus", "sub": "The everyday starts", "items": starts,
                  "earlier": "Earlier starter houses"},
-                {"key": "sets", "label": "Templates", "icon": "layout-dashboard", "count": sets.len(), "sub": "CreaBIM's sets · a look for your sheets", "items": sets},
+                {"key": "sets", "label": "Templates", "icon": "layout-dashboard", "count": sets.len(), "sub": "ModelDesk BIM's sets · a look for your sheets", "items": sets},
                 {"key": "mine", "label": "My templates", "icon": "folder", "count": mine.len(), "sub": "Your own", "items": mine, "folder": true,
                  "hint": "Make more with File › Save as template…",
                  "empty": {"title": "No templates of your own yet", "line": "Open a project that looks the way you like, then choose File › Save as template… It will appear here. A template you downloaded goes in the same folder."}},
@@ -6123,7 +6123,7 @@ fn popup_size(p: &Popup, screen: egui::Rect) -> egui::Vec2 {
 /// Where a new project or a sample would be saved: beside the projects
 /// opened before, never over one of them.
 pub(super) fn new_path(name: &str) -> String {
-    format!("{name}.creabim")
+    format!("{name}.modeldesk")
 }
 
 /// egui's spacing and type, roomier than its defaults.

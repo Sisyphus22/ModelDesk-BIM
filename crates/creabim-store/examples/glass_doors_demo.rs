@@ -4,7 +4,7 @@
 //! a pair. A sheet shows the plan, the front from outside, the front from
 //! inside, the door schedule and a 3D view.
 //!
-//! `cargo run -p creabim-store --example glass_doors_demo -- glass_doors.creabim`
+//! `cargo run -p creabim-store --example glass_doors_demo -- glass_doors.modeldesk`
 
 use creabim_core::construction::{Construction, GlassFittings, LeafStyle};
 use creabim_core::{
@@ -37,7 +37,7 @@ fn made(op: Operation, leaf: LeafStyle, fittings: GlassFittings) -> OpeningFrame
 fn main() {
     let out = std::env::args()
         .nth(1)
-        .unwrap_or("glass_doors.creabim".into());
+        .unwrap_or("glass_doors.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

@@ -32,23 +32,23 @@ install -d "$stage/DEBIAN"
 install -d "$stage/usr/bin"
 install -d "$stage/usr/share/applications"
 install -d "$stage/usr/share/icons/hicolor/512x512/apps"
-install -d "$stage/usr/share/doc/creabim"
+install -d "$stage/usr/share/doc/modeldesk-bim"
 
-install -m 0755 "$target_dir/creabim-app" "$stage/usr/bin/creabim"
-install -m 0755 "$target_dir/creabim" "$stage/usr/bin/creabim-cli"
-install -m 0644 crates/creabim-app/assets/logo/png/creabim-app-icon-512.png \
-    "$stage/usr/share/icons/hicolor/512x512/apps/creabim.png"
-install -m 0644 LICENSE "$stage/usr/share/doc/creabim/copyright"
-install -m 0644 README.md "$stage/usr/share/doc/creabim/README.md"
-install -m 0644 docs/RELEASE_README.txt "$stage/usr/share/doc/creabim/README.txt"
+install -m 0755 "$target_dir/modeldesk-bim" "$stage/usr/bin/modeldesk-bim"
+install -m 0755 "$target_dir/modeldesk" "$stage/usr/bin/modeldesk-cli"
+install -m 0644 crates/creabim-app/assets/logo/png/modeldesk-app-icon-512.png \
+    "$stage/usr/share/icons/hicolor/512x512/apps/modeldesk-bim.png"
+install -m 0644 LICENSE "$stage/usr/share/doc/modeldesk-bim/copyright"
+install -m 0644 README.md "$stage/usr/share/doc/modeldesk-bim/README.md"
+install -m 0644 docs/RELEASE_README.txt "$stage/usr/share/doc/modeldesk-bim/README.txt"
 
 cat > "$stage/DEBIAN/control" <<CONTROL
-Package: creabim
+Package: modeldesk-bim
 Version: $version
 Section: graphics
 Priority: optional
 Architecture: amd64
-Maintainer: Regis Benoit Brice Nde Tene <chopinregis@users.noreply.github.com>
+Maintainer: ModelDesk BIM <noreply@localhost>
 Depends: libc6, libgtk-3-0 | libgtk-3-0t64, libwebkit2gtk-4.1-0, libxkbcommon-x11-0
 Homepage: https://github.com/chopinregis/CreaBIM
 Description: free, open-source BIM modeller
@@ -57,19 +57,19 @@ Description: free, open-source BIM modeller
 CONTROL
 chmod 0644 "$stage/DEBIAN/control"
 
-cat > "$stage/usr/share/applications/creabim.desktop" <<'DESKTOP'
+cat > "$stage/usr/share/applications/modeldesk-bim.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
-Name=CreaBIM
+Name=ModelDesk BIM
 Comment=Free, open-source BIM modeller
-Exec=creabim
-TryExec=creabim
-Icon=creabim
+Exec=modeldesk-bim
+TryExec=modeldesk-bim
+Icon=modeldesk-bim
 Terminal=false
 Categories=Graphics;3DGraphics;Engineering;
 DESKTOP
-chmod 0644 "$stage/usr/share/applications/creabim.desktop"
+chmod 0644 "$stage/usr/share/applications/modeldesk-bim.desktop"
 
 mkdir -p "$(dirname "$output")"
 dpkg-deb --build --root-owner-group "$stage" "$output"
-echo "Created $output for CreaBIM $version (release date $date)"
+echo "Created $output for ModelDesk BIM $version (release date $date)"

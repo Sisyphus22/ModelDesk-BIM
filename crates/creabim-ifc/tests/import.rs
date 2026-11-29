@@ -468,9 +468,9 @@ fn an_import_says_how_faithfully_it_came_in() {
     assert_eq!(
         r.fidelity,
         [
-            "7 of 8 objects came in: 6 as CreaBIM elements, 1 as meshes; 1 left out (1 IfcAnnotation)",
-            "kept to go back out: 4 of 5 property sets (8 values), 4 of 4 classification references (the rest are on what did not come in, or CreaBIM's own)",
-            "kept to go back out: 16 relationships CreaBIM doesn't model, with 2 openings, 1 drawing, 7 documents that did not come in",
+            "7 of 8 objects came in: 6 as ModelDesk BIM elements, 1 as meshes; 1 left out (1 IfcAnnotation)",
+            "kept to go back out: 4 of 5 property sets (8 values), 4 of 4 classification references (the rest are on what did not come in, or ModelDesk BIM's own)",
+            "kept to go back out: 16 relationships ModelDesk BIM doesn't model, with 2 openings, 1 drawing, 7 documents that did not come in",
             "groups: 1 of 2 kept; 1 holds only what did not come in (drawings and the like)",
         ]
     );

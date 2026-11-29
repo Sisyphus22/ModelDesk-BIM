@@ -2,7 +2,7 @@
 //! project is on the map, and dusk with the project's own light fittings
 //! lit.
 //!
-//! `cargo run --profile fast -p creabim-app --example showcase_render -- <model.creabim> <out-dir> [WxH] [spp]`
+//! `cargo run --profile fast -p creabim-app --example showcase_render -- <model.modeldesk> <out-dir> [WxH] [spp]`
 
 use creabim_core::{ElementKind, Model};
 use creabim_render::path::Accum;

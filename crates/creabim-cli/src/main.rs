@@ -1,7 +1,7 @@
 //! `creabim` command-line tool: build the sample model and export it.
 //!
-//! Every command that reads a project takes either a `.creabim` database or
-//! a legacy `.creabim.json` file, chosen by extension.
+//! Every command that reads a project takes either a `.modeldesk` database or
+//! a legacy `.modeldesk.json` file, chosen by extension.
 
 use creabim_core::{sample::sample_house, starter::starter_house, Document, Model};
 use creabim_geom::sheet::{sheet_svg, sheets, sheets_pdf, SheetInfo};
@@ -9,81 +9,81 @@ use creabim_ifc::{export_ifc4, export_ifcx, import_ifc, import_ifcx, ExportOptio
 use std::process::ExitCode;
 
 const USAGE: &str = "\
-usage: (<model> is a .creabim project or a legacy .creabim.json file)
-  creabim sample <out.creabim|out.creabim.json>
+usage: (<model> is a .modeldesk project or a legacy .modeldesk.json file)
+  modeldesk sample <out.modeldesk|out.modeldesk.json>
                                        write the starter house, with its sheets
-  creabim sample-simple <out.creabim.json>
+  modeldesk sample-simple <out.modeldesk.json>
                                        the simple box house the tests use
-  creabim sample-layered <out.creabim.json>
+  modeldesk sample-layered <out.modeldesk.json>
                                        the sample house built of layered assemblies
-  creabim sample-typed <out.creabim.json>
+  modeldesk sample-typed <out.modeldesk.json>
                                        the sample house built of element types,
                                        with a curtain wall, openings and a shaft
-  creabim sample-furnished <out.creabim.json>
+  modeldesk sample-furnished <out.modeldesk.json>
                                        the sample house furnished from the
                                        starter catalogue
-  creabim sample-garden <out.creabim.json>
+  modeldesk sample-garden <out.modeldesk.json>
                                        the sample house in its garden: a
                                        chimney, a screen wall, terrain,
                                        paving, planting and a car
-  creabim catalogue [out-dir]          list the starter catalogue, or write
+  modeldesk catalogue [out-dir]          list the starter catalogue, or write
                                        each object as a catalogue file
-  creabim catalogue-import <file> <dir>
+  modeldesk catalogue-import <file> <dir>
                                        read a .blend, .FCStd, .gltf or .glb
                                        file as one catalogue object into dir
-  creabim build <spec.json> <out>      build a model from a JSON description
+  modeldesk build <spec.json> <out>      build a model from a JSON description
                                        (docs/json-format.md)
-  creabim build --check <spec.json>    check a JSON description, reporting each
+  modeldesk build --check <spec.json>    check a JSON description, reporting each
                                        problem at its path, without saving
-  creabim export-json <model> <out.json>
+  modeldesk export-json <model> <out.json>
                                        describe a model in that JSON format
-  creabim json-schema [out.json]       print or save the format's JSON Schema
-  creabim save-db <in.creabim.json> <out.creabim>
+  modeldesk json-schema [out.json]       print or save the format's JSON Schema
+  modeldesk save-db <in.modeldesk.json> <out.modeldesk>
                                        convert a JSON model to a project file
-  creabim xlsx <model> <out.xlsx>      export the schedules to Excel
-  creabim ifc <model> <out.ifc>        export a model to IFC4
-  creabim import-ifc <in.ifc> <out>    import an IFC2X3, IFC4 or IFC4X3 file
-  creabim ifc-check <in.ifc>... [--table out.md]
+  modeldesk xlsx <model> <out.xlsx>      export the schedules to Excel
+  modeldesk ifc <model> <out.ifc>        export a model to IFC4
+  modeldesk import-ifc <in.ifc> <out>    import an IFC2X3, IFC4 or IFC4X3 file
+  modeldesk ifc-check <in.ifc>... [--table out.md]
                                        the IFC bench: import, save and open as
-                                       .creabim, export, and report what was
+                                       .modeldesk, export, and report what was
                                        kept and lost, per file
-  creabim ifcx <model> <out.ifcx>      export to IFC5 IFCX JSON (experimental)
-  creabim import-ifcx <in.ifcx> <out>  import an IFC5 IFCX file (experimental)
-  creabim plan <model> <level-name> <out.svg>
+  modeldesk ifcx <model> <out.ifcx>      export to IFC5 IFCX JSON (experimental)
+  modeldesk import-ifcx <in.ifcx> <out>  import an IFC5 IFCX file (experimental)
+  modeldesk plan <model> <level-name> <out.svg>
                                        draw a level's plan at 1:100
-  creabim view <model> <view-name> <out.svg>
+  modeldesk view <model> <view-name> <out.svg>
                                        draw any view (plan, section, elevation)
-  creabim styled <model> <view-name> <out.svg>
+  modeldesk styled <model> <view-name> <out.svg>
                                        draw a view as the app and its sheets
                                        draw it: its pens, styles and phase
-  creabim views <model>                list the model's views
-  creabim label-clashes <model>        list labels, tags and notes that still
+  modeldesk views <model>                list the model's views
+  modeldesk label-clashes <model>        list labels, tags and notes that still
                                        overlap in each plan
-  creabim sheets <model>               list the model's sheets
-  creabim sheet <model> <number> <out.svg>
+  modeldesk sheets <model>               list the model's sheets
+  modeldesk sheet <model> <number> <out.svg>
                                        draw one sheet
-  creabim pdf <model> <out.pdf>        export every sheet to one PDF
-  creabim apply-style <model> <pack> [--out <model>] [--pdf <out.pdf>]
+  modeldesk pdf <model> <out.pdf>        export every sheet to one PDF
+  modeldesk apply-style <model> <pack> [--out <model>] [--pdf <out.pdf>]
                                        load a style pack (a .json file, or a
                                        shipped one by name: Standard, Light
                                        linework) into the project and make it
                                        the default; saved in place unless
                                        --out names another file
-  creabim style-packs [out-dir]        list the shipped style packs, or write
+  modeldesk style-packs [out-dir]        list the shipped style packs, or write
                                        each as a .json file to start one from
-  creabim schedule <model> <doors|windows|walls|slabs|rooms> [out.csv]
+  modeldesk schedule <model> <doors|windows|walls|slabs|rooms> [out.csv]
                                        print or save a schedule as CSV
-  creabim stats <model>                count elements by IFC class
-  creabim check <model>                list objects standing in doorways or in
+  modeldesk stats <model>                count elements by IFC class
+  modeldesk check <model>                list objects standing in doorways or in
                                        a door's swing, and wall layers moved
                                        by hand into a gap or an overlap at a
                                        join; fails if there are any
-  creabim rooms-from-notes <model> <out>
+  modeldesk rooms-from-notes <model> <out>
                                        turn room labels written as notes
                                        (a name over an area) into rooms
-  creabim glb <model> <out.glb>        export glTF for Blender, with element ids
-  creabim fcstd <model> <out.FCStd>    export a FreeCAD document
-  creabim link <model> <file.blend|file.FCStd> <out-model>
+  modeldesk glb <model> <out.glb>        export glTF for Blender, with element ids
+  modeldesk fcstd <model> <out.FCStd>    export a FreeCAD document
+  modeldesk link <model> <file.blend|file.FCStd> <out-model>
                                        bring in (or reload) a linked file's objects";
 
 mod ifccheck;
@@ -202,7 +202,7 @@ fn main() -> ExitCode {
             let project = std::path::Path::new(input)
                 .file_stem()
                 .and_then(|s| s.to_str())
-                .map(|s| s.trim_end_matches(".creabim").to_string())
+                .map(project_name)
                 .unwrap_or_default();
             creabim_geom::xlsx::schedules_xlsx(&m, &project)
                 .and_then(|b| std::fs::write(out, b).map_err(|e| format!("{out}: {e}")))
@@ -249,7 +249,7 @@ fn main() -> ExitCode {
             let name = std::path::Path::new(out)
                 .file_stem()
                 .map(|s| s.to_string_lossy().into_owned())
-                .unwrap_or_else(|| "CreaBIM Project".into());
+                .unwrap_or_else(|| "ModelDesk BIM Project".into());
             let opts = ExportOptions::for_model(&m, &name);
             std::fs::write(out, export_ifc4(&m, &opts)).map_err(|e| e.to_string())
         }),
@@ -448,7 +448,7 @@ fn info(path: &str) -> SheetInfo {
         .unwrap_or_default();
     SheetInfo {
         // the name without its ending: one with dots of its own keeps
-        // them (`House-1.1.1.creabim` was `House-1` on its sheets)
+        // them (`House-1.1.1.modeldesk` was `House-1` on its sheets)
         project: project_name(&name),
         date: creabim_geom::sheet::today(),
         ..Default::default()
@@ -626,11 +626,11 @@ fn load(path: &str) -> Result<Model, String> {
         .map_err(|e| format!("{path}: {e}"))
 }
 
-/// A project file's name without its ending (`.creabim`, `.creabim.json`
+/// A project file's name without its ending (`.modeldesk`, `.modeldesk.json`
 /// or any other one ending).
 fn project_name(file: &str) -> String {
     let lower = file.to_ascii_lowercase();
-    let cut = [".creabim.json", ".creabim"]
+    let cut = [".modeldesk.json", ".modeldesk", ".creabim.json", ".creabim"]
         .iter()
         .find(|e| lower.ends_with(**e))
         .map(|e| file.len() - e.len())
@@ -638,7 +638,7 @@ fn project_name(file: &str) -> String {
         .filter(|at| *at > 0)
         .unwrap_or(file.len());
     match &file[..cut] {
-        "" => "CreaBIM project".to_string(),
+        "" => "ModelDesk BIM project".to_string(),
         name => name.to_string(),
     }
 }
@@ -647,11 +647,12 @@ fn project_name(file: &str) -> String {
 mod project_name_tests {
     #[test]
     fn a_projects_name_keeps_its_own_dots() {
-        assert_eq!(super::project_name("House-1.1.1.creabim"), "House-1.1.1");
+        assert_eq!(super::project_name("House-1.1.1.modeldesk"), "House-1.1.1");
+        assert_eq!(super::project_name("house.modeldesk.json"), "house");
         assert_eq!(super::project_name("house.creabim.json"), "house");
         assert_eq!(super::project_name("house.ifc"), "house");
         assert_eq!(super::project_name("house"), "house");
-        assert_eq!(super::project_name(""), "CreaBIM project");
+        assert_eq!(super::project_name(""), "ModelDesk BIM project");
     }
 }
 
@@ -662,8 +663,8 @@ mod usage_tests {
     #[test]
     fn the_help_lists_the_styled_command() {
         assert!(
-            super::USAGE.contains("creabim styled <model> <view-name> <out.svg>"),
-            "creabim-cli --help lists styled"
+            super::USAGE.contains("modeldesk styled <model> <view-name> <out.svg>"),
+            "modeldesk --help lists styled"
         );
     }
 }

@@ -240,6 +240,12 @@ fn main() {
                     Look::LineWash,
                     Look::Watercolour,
                     Look::Sketch,
+                    Look::Illustration,
+                    Look::Ink,
+                    Look::Marker,
+                    Look::Comic,
+                    Look::Blueprint,
+                    Look::Balsa,
                 ]
             };
             let settings = Settings::default();

@@ -7,7 +7,7 @@
 //! unequal pair, a section looking at the front wall from inside and the
 //! door schedule.
 //!
-//! `cargo run -p creabim-store --example door_demo -- doors.creabim`
+//! `cargo run -p creabim-store --example door_demo -- doors.modeldesk`
 
 use creabim_core::{
     Document, Element, ElementKind, Level, Opening, OpeningFrame, OpeningKind, Operation,
@@ -21,7 +21,7 @@ fn v(x: f64, y: f64) -> DVec2 {
 }
 
 fn main() {
-    let out = std::env::args().nth(1).unwrap_or("doors.creabim".into());
+    let out = std::env::args().nth(1).unwrap_or("doors.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

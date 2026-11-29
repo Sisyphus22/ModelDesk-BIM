@@ -48,7 +48,7 @@ fn synthetic() -> FcExport {
     let mut slab = creabim_freecad::IDENTITY;
     slab[3][2] = 2800.0;
     FcExport {
-        label: "CreaBIM sample".into(),
+        label: "ModelDesk BIM sample".into(),
         groups: vec![FcExportGroup {
             label: "Ground floor".into(),
             parent: None,

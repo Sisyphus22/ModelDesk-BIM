@@ -133,9 +133,9 @@ pub fn export_glb_with(model: &Model, tick: creabim_core::progress::Tick) -> Vec
     }
 
     let doc = json!({
-        "asset": { "version": "2.0", "generator": "CreaBIM" },
+        "asset": { "version": "2.0", "generator": "ModelDesk BIM" },
         "scene": 0,
-        "scenes": [{ "name": "CreaBIM", "nodes": (0..nodes.len()).collect::<Vec<_>>() }],
+        "scenes": [{ "name": "ModelDesk BIM", "nodes": (0..nodes.len()).collect::<Vec<_>>() }],
         "nodes": nodes, "meshes": meshes, "materials": materials,
         "accessors": accessors, "bufferViews": views,
         "buffers": [{ "byteLength": bin.len() }],

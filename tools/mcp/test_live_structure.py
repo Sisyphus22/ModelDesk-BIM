@@ -38,8 +38,8 @@ class LiveStructureTest(unittest.IsolatedAsyncioTestCase):
             params = StdioServerParameters(
                 command=sys.executable,
                 args=[str(SERVER)],
-                env={**os.environ, 'CREABIM_MCP_PORT': str(bridge.sockets[0].getsockname()[1]),
-                     'CREABIM_MCP_TOKEN': TOKEN},
+                env={**os.environ, 'MODELDESK_MCP_PORT': str(bridge.sockets[0].getsockname()[1]),
+                     'MODELDESK_MCP_TOKEN': TOKEN},
             )
             async with stdio_client(params) as (reader, writer):
                 async with ClientSession(reader, writer) as client:

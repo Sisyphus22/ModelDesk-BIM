@@ -1,6 +1,6 @@
 # Performance
 
-CreaBIM should feel instant: no frame waits for a drawing, the app uses no CPU when left alone, and the download stays
+ModelDesk BIM should feel instant: no frame waits for a drawing, the app uses no CPU when left alone, and the download stays
 small. This page records what was measured, what changed, and what is still to do (Brief 02, Addendum A6).
 
 All figures are from the owner's Windows machine (16 cores) and the starter house: 640 elements, about 57,000
@@ -184,8 +184,8 @@ slow: frame of 161 ms: snaps_3d 80 + rest of show_3d 41 + show_plan ×2 20 + res
 
 Steps nest: "rest of show_3d" is the 3D area's time without the steps timed inside it. A wait of over 50 ms
 between two frames while a mouse button is held is logged as `between frames`: time lost outside the frame
-(painting, the graphics card). Start the app with `CREABIM_PERF=1` to print every step over 8 ms to stderr as well
-(`CREABIM_PERF_MS=4` lowers that). To time a new step, put `let _p = Perf::new("name");` at its start.
+(painting, the graphics card). Start the app with `MODELDESK_PERF=1` to print every step over 8 ms to stderr as well
+(`MODELDESK_PERF_MS=4` lowers that). To time a new step, put `let _p = Perf::new("name");` at its start.
 
 To check idle CPU, start the release build, leave it alone for 10 seconds, and read Task Manager's CPU column for
 `creabim-app.exe` (or use `top` on Linux and macOS).

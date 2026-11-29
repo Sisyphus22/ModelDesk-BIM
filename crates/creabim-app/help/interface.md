@@ -1,6 +1,6 @@
 # The window at a glance
 
-![The CreaBIM window on the starter house, its parts numbered 1 to 9](img/interface.jpg)
+![The ModelDesk BIM window on the starter house, its parts numbered 1 to 9](img/interface.jpg)
 
 1. **The top bar**: the menus, the quick buttons, the file name and the workspace.
 2. **The tool tabs**: *Model*, *Annotate*, *View* and *Manage*.
@@ -14,7 +14,7 @@
 
 ## The top bar
 
-- **The CreaBIM menu** (the logo): About, updates, settings, the activity log and Exit.
+- **The ModelDesk BIM menu** (the logo): About, updates, settings, the activity log and Exit.
 - **Menus**: *File*, *Edit*, *View*, *Create*, *Materials* and *Help*. While one is open, slide to the next to switch.
 - **Quick buttons**: Undo, Redo, Move, Rotate, Scale, Duplicate, Split, Mirror, Copy, Cut, Paste, Delete, Hide, Show only selected, Show everything. They do the same as the keys, so everything can be done with the mouse alone.
 - **The file name**. A dot beside it means there are unsaved changes; the window's title shows a • too.
@@ -119,20 +119,20 @@ This panel. It opens at the right of the window, beside your work. Drag its left
 
 ## Settings
 
-*CreaBIM menu › Settings…* (`Ctrl+,`) holds what is yours alone: it never changes anyone's drawings, and goes with you, not with the project. Its categories:
+*ModelDesk BIM menu › Settings…* (`Ctrl+,`) holds what is yours alone: it never changes anyone's drawings, and goes with you, not with the project. Its categories:
 
 | Category | What is in it |
 | --- | --- |
 | **Interface** | The theme; the **Interface scale**, from 80 % to 150 % (100 % is the default), to make every panel, menu and button larger or smaller; the **drawing paper** (follow the theme, always light or always dark; prints and PDFs are always on white); **Colour hints**, which tint the *Properties* tabs by subject; whether the **Splash** shows at start; which side the window **Buttons** sit on; and where the **Move, Rotate and Scale bar** sits: over the view, or by the pointer |
 | **Viewport** | The **selection and grips colour** (*Orange*, or *Follow the theme*'s own accent), how grips look, Edit mode's edge width and vertex size, and the X and Y axes on the grid |
-| **Navigation** | The mouse: *CreaBIM* (middle orbits, left boxes) or *Classic* (left drag orbits). **Wheel**: what a roll does in a view. *Automatic* zooms with a mouse wheel and pans with two fingers on a touchpad (a pinch zooms); if your mouse wheel pans instead, choose *Always zooms*. Or *Always pans* |
+| **Navigation** | The mouse: *ModelDesk BIM* (middle orbits, left boxes) or *Classic* (left drag orbits). **Wheel**: what a roll does in a view. *Automatic* zooms with a mouse wheel and pans with two fingers on a touchpad (a pinch zooms); if your mouse wheel pans instead, choose *Always zooms*. Or *Always pans* |
 | **Snapping** | Grid snap spacing, and distance marks while dragging |
 | **Project** | The project's units, saved with the project for everyone who opens it |
 | **Keymap** | Every key, by what it does. `Ctrl+/` opens the list any time |
 
 ## Themes and the command palette
 
-- *View › Theme* picks a colour theme: Graphite, Paper, Blueprint, Sage, Ink (high contrast), Solarized, Dark or Light. `Ctrl+Shift+T` goes to the next one. The choice is remembered.
+- *View › Theme* picks a colour theme: Dusty blue, Dusk blue, Graphite, Paper, Blueprint, Sage, Ink (high contrast), Solarized, Dark or Light. `Ctrl+Shift+T` goes to the next one. The choice is remembered.
 - `Ctrl+K` opens the **command palette**: type part of any command, tool, view, help page or element name, then `Enter`. An element is selected and zoomed to.
 
 ![The command palette](img/palette.jpg)

@@ -3,7 +3,7 @@
 //! as a CSV (to bring in with Import survey) and a project with the same
 //! survey already brought in, with a section through it.
 //!
-//! `cargo run -p creabim-store --example site_demo -- out.creabim survey.csv`
+//! `cargo run -p creabim-store --example site_demo -- out.modeldesk survey.csv`
 //!
 //! With `works` as a third word the survey is of the slope before anyone
 //! built on it, and the design does the rest: a pad for the house, a

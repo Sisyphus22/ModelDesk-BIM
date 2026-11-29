@@ -63,7 +63,7 @@ impl CreaBimApp {
             Item::Separator,
             Item::new("app.report", "Report a problem…")
                 .icon("file-text")
-                .hint("Save one file to attach to a bug report: what CreaBIM did lately, your settings and, if you like, the project. Nothing is sent anywhere"),
+                .hint("Save one file to attach to a bug report: what ModelDesk BIM did lately, your settings and, if you like, the project. Nothing is sent anywhere"),
             Item::new("area.show:log", "Show the log")
                 .icon("log")
                 .hint("The activity log in a view of its own, problems in red"),
@@ -71,7 +71,7 @@ impl CreaBimApp {
             Item::new("app.splash", "Splash screen")
                 .icon("image")
                 .hint("The start screen: new, open, recent projects, and your setup"),
-            Item::new("help:about", "About CreaBIM").icon("info"),
+            Item::new("help:about", "About ModelDesk BIM").icon("info"),
         ]
     }
 
@@ -79,7 +79,7 @@ impl CreaBimApp {
     /// shortcuts page.
     pub(crate) fn help_menus(&self) -> Vec<(&'static str, Vec<Item>)> {
         vec![
-            ("CreaBIM", self.app_menu()),
+            ("ModelDesk BIM", self.app_menu()),
             ("File", self.menu_items("menu:File")),
             ("Edit", self.menu_items("menu:Edit")),
             ("View", self.menu_items("menu:View")),

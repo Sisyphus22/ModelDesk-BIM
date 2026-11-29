@@ -1972,7 +1972,7 @@ pub(super) fn symbols_page(ui: &mut egui::Ui, pack: &mut StylePack, st: &mut Pag
     let mut rows: Vec<(Option<String>, String)> = vec![];
     let mut ids: Vec<Option<&str>> = vec![];
     for (title, kinds) in [
-        ("Marks CreaBIM draws", &MARK_KINDS[..]),
+        ("Marks ModelDesk BIM draws", &MARK_KINDS[..]),
         ("With the Symbol tool", &TOOL_KINDS[..]),
     ] {
         rows.push((None, title.into()));
@@ -1983,7 +1983,7 @@ pub(super) fn symbols_page(ui: &mut egui::Ui, pack: &mut StylePack, st: &mut Pag
                 .symbols
                 .get(*k)
                 .and_then(|id| creabim_core::symbols::style(id))
-                .map_or("CreaBIM's own".to_string(), |s| s.name.clone());
+                .map_or("ModelDesk BIM's own".to_string(), |s| s.name.clone());
             rows.push((Some(style), kd.name.clone()));
             ids.push(Some(k));
         }
@@ -2067,7 +2067,7 @@ pub(super) fn symbols_page(ui: &mut egui::Ui, pack: &mut StylePack, st: &mut Pag
                                     egui::FontId::proportional(11.0),
                                     v.weak_text_color(),
                                 );
-                                ("CreaBIM's own".to_string(), "DEFAULT".to_string())
+                                ("ModelDesk BIM's own".to_string(), "DEFAULT".to_string())
                             }
                         };
                         let galley = p.layout(
@@ -2253,9 +2253,9 @@ pub(super) fn mark_style_ui(
     let name = match style.as_deref() {
         None => match project {
             Some(p) => format!("Project's pick \u{b7} {}", p.name),
-            None => "Project's pick \u{b7} CreaBIM's".to_string(),
+            None => "Project's pick \u{b7} ModelDesk BIM's".to_string(),
         },
-        Some("creabim") => "CreaBIM's own".to_string(),
+        Some("creabim") => "ModelDesk BIM's own".to_string(),
         Some(_) => shown.map_or("?".to_string(), |s| s.name.clone()),
     };
     let ink = ui.visuals().strong_text_color();
@@ -2324,7 +2324,7 @@ pub(super) fn mark_style_ui(
                             ),
                             (
                                 Some("creabim".into()),
-                                "CreaBIM's own".into(),
+                                "ModelDesk BIM's own".into(),
                                 None,
                                 "Built in".into(),
                             ),

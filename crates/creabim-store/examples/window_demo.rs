@@ -6,7 +6,7 @@
 //! elevation from outside and from inside, a section through the
 //! awning, the window schedule and a 3D view.
 //!
-//! `cargo run -p creabim-store --example window_demo -- windows.creabim`
+//! `cargo run -p creabim-store --example window_demo -- windows.modeldesk`
 
 use creabim_core::cells::{Cell, Grid, Mechanism, Track, WindowStyle};
 use creabim_core::{
@@ -21,7 +21,9 @@ fn v(x: f64, y: f64) -> DVec2 {
 }
 
 fn main() {
-    let out = std::env::args().nth(1).unwrap_or("windows.creabim".into());
+    let out = std::env::args()
+        .nth(1)
+        .unwrap_or("windows.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

@@ -1,28 +1,14 @@
-# The CreaBIM logo
+# The ModelDesk BIM logo
 
-The weaver and its nest (Brief 02, addendum A2). The weaver, native to Cameroon and much of Africa, is nature's architect. It perches on a branch beside the woven nest it built: maker and made, the designer and the model.
+A house model on a desk: the model, and where it is made. It replaces CreaBIM's weaver and nest.
 
 | File | Use |
 | --- | --- |
-| `svg/creabim-mark.svg`, `-small.svg` | The mark on a transparent background (sage), full and small cut |
-| `svg/creabim-mark-ink.svg`, `-white.svg` (and `-small-…`) | One-colour versions |
-| `svg/creabim-app-icon*.svg` | App tiles: sage, and dark |
-| `svg/creabim-lockup.svg`, `-white.svg` | Mark plus the "creabim" wordmark (Nunito ExtraBold, SIL OFL) |
+| `svg/modeldesk-mark.svg`, `-small.svg` | The mark on a transparent background, full and small cut |
+| `svg/modeldesk-mark-ink.svg`, `-white.svg` (and `-small-…`) | One-colour versions |
+| `svg/modeldesk-app-icon*.svg` | App tiles: blue, and dark |
+| `svg/modeldesk-lockup.svg`, `-white.svg` | Mark plus the name (Jost, SIL OFL) |
 | `png/…` | Ready-made sizes. 32 px and below use the small cut |
-| `creabim.ico` | Windows: 16 to 256 |
-| `creabim.icns` | macOS: 16 to 1024 |
+| `modeldesk.ico`, `modeldesk.icns` | Windows and macOS icons |
 
-Where the app uses it:
-
-- the top bar's brand and the CreaBIM menu: the small cut, 20 px (`ui/icons.js`, `creabim-mark`);
-- the New project window: the full mark, 48 px (`creabim-mark-full`);
-- About CreaBIM: the lockup (white on dark themes);
-- the window and taskbar: `png/creabim-app-icon-256.png`;
-- the Windows .exe: `creabim.ico`, embedded by `build.rs`.
-
-**Rules:**
-
-- Use the full mark only at 48 px and above, and the small cut below that.
-- Leave clear space of at least a third of the nest's width all round.
-- Never stretch, outline or shadow the mark.
-- Use only these colours: sage `#4F6B4C`, deep sage `#3E5A3B`, dark `#1C211B`, light sage `#8FB08A`, ink `#22261F` and white.
+Colours: dusty blue `#4A6A8C`, deep blue `#2F4660`, dark `#18212C`, soft blue `#A9BFD4`, ink `#1E2A37` and white. In the app the mark takes the theme's own logo colour.

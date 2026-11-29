@@ -31,6 +31,19 @@ pub enum Look {
     /// highlights, a light grey studio background. Render its G-buffer
     /// with [`Look::TOON_LIGHT`] as the sun and a short occlusion radius.
     Toon,
+    // ModelDesk BIM's own (see [`crate::styles`])
+    /// Flat colour, one crisp shadow and fine ink lines: a printed plate.
+    Illustration,
+    /// Black ink on white paper.
+    Ink,
+    /// Felt marker strokes on layout paper.
+    Marker,
+    /// Strong colour, halftone dots and heavy lines.
+    Comic,
+    /// White lines on blue.
+    Blueprint,
+    /// A model cut from balsa on a cork base.
+    Balsa,
 }
 
 impl Look {
@@ -48,6 +61,12 @@ impl Look {
             Look::Watercolour => "watercolour",
             Look::Sketch => "sketch",
             Look::Toon => "toon",
+            Look::Illustration => "illustration",
+            Look::Ink => "ink",
+            Look::Marker => "marker",
+            Look::Comic => "comic",
+            Look::Blueprint => "blueprint",
+            Look::Balsa => "balsa",
         }
     }
 }
@@ -588,6 +607,11 @@ pub fn shade(
         Look::Today | Look::Realtime { .. } => vec![],
         _ => edges(scene, g, gw, gh, 0.8),
     };
+    let edge = match crate::styles::line_weight(look, gh) {
+        0 => edge,
+        by => crate::styles::thicken(&edge, gw, gh, by),
+    };
+    let ours = crate::styles::is_ours(look);
     let ss = s.ss as f32;
     let px = par_rows(gw, gh, Vec3::ZERO, |y, row| {
         for (x, out) in row.iter_mut().enumerate() {
@@ -596,6 +620,20 @@ pub fn shade(
             let mut rng = Rng::new(x as u32, y as u32, 99);
             // final-image pixel coordinates, for paper and strokes
             let q = Vec2::new(x as f32 / ss, y as f32 / ss);
+            if ours {
+                *out = crate::styles::draw(
+                    look,
+                    &crate::styles::Spot {
+                        scene,
+                        sky,
+                        g: gs,
+                        edge: edge[i],
+                        q: q * (1000.0 / h as f32),
+                        uv: Vec2::new(q.x / w as f32, q.y / h as f32),
+                    },
+                );
+                continue;
+            }
             *out = match look {
                 Look::Today => today(scene, gs),
                 Look::Realtime { traced } => {
@@ -607,6 +645,13 @@ pub fn shade(
                 Look::Watercolour => watercolour_wash(scene, sky, gs, q),
                 Look::Sketch => sketch(scene, sky, gs, edge[i], q),
                 Look::Toon => toon(scene, sky, gs, edge[i]),
+                // drawn above
+                Look::Illustration
+                | Look::Ink
+                | Look::Marker
+                | Look::Comic
+                | Look::Blueprint
+                | Look::Balsa => Vec3::ZERO,
             };
         }
     });

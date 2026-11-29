@@ -16,14 +16,18 @@ pub enum Theme {
     Paper,
     /// Deep blue, like a blueprint.
     Blueprint,
-    /// Pale green-grey: the first-run look, as the settings' default and
+    /// Pale green-grey: CreaBIM's first-run look, as in
     /// the guide's pictures (MU39).
-    #[default]
     Sage,
     /// Near black with a gold accent, for high contrast.
     Ink,
     /// Warm cream with slate ink and blue: Solarized Light (MU39).
     Solarized,
+    /// Soft dusty blue: the first-run look, as the settings' default.
+    #[default]
+    Dusty,
+    /// Dark dusty blue.
+    Dusk,
 }
 
 /// The colours egui needs.
@@ -65,9 +69,11 @@ const fn hex(v: u32) -> Color32 {
 }
 
 impl Theme {
-    pub const ALL: [Theme; 8] = [
+    pub const ALL: [Theme; 10] = [
         Theme::Dark,
         Theme::Light,
+        Theme::Dusty,
+        Theme::Dusk,
         Theme::Graphite,
         Theme::Paper,
         Theme::Blueprint,
@@ -87,6 +93,8 @@ impl Theme {
             Theme::Sage => "sage",
             Theme::Ink => "ink",
             Theme::Solarized => "solarized",
+            Theme::Dusty => "dusty",
+            Theme::Dusk => "dusk",
         }
     }
 
@@ -100,6 +108,8 @@ impl Theme {
             Theme::Sage => "Sage",
             Theme::Ink => "Ink (high contrast)",
             Theme::Solarized => "Solarized",
+            Theme::Dusty => "Dusty blue",
+            Theme::Dusk => "Dusk blue",
         }
     }
 
@@ -174,6 +184,14 @@ impl Theme {
                 // the approved mockup's palette (brief 02)
                 false, 0xF6F7F4, 0xFFFFFF, 0xF6F7F4, 0xE3E6DF, 0xD3D8CE, 0x22261F, 0x5D6558,
                 0x4F6B4C,
+            ),
+            Theme::Dusty => t(
+                false, 0xEDF1F6, 0xF9FBFD, 0xE9EFF5, 0xD9E2EB, 0xB9C8D7, 0x1E2A37, 0x5A6C80,
+                0x4A6A8C,
+            ),
+            Theme::Dusk => t(
+                true, 0x18212C, 0x1F2A37, 0x263342, 0x314153, 0x465B73, 0xE6EDF4, 0x8B9DB1,
+                0x9CB8D4,
             ),
             Theme::Solarized => t(
                 // Solarized Light: base3 paper, base2 panels, base01 ink
@@ -274,12 +292,13 @@ impl Theme {
     /// The logo's colour in this theme, as app.css's --logo (MU39).
     pub fn logo(self) -> Color32 {
         match self {
-            Theme::Light | Theme::Sage => Color32::from_rgb(0x4F, 0x6B, 0x4C),
+            Theme::Light | Theme::Dusty => Color32::from_rgb(0x4A, 0x6A, 0x8C),
+            Theme::Sage => Color32::from_rgb(0x4F, 0x6B, 0x4C),
             Theme::Paper => Color32::from_rgb(0x6F, 0x7A, 0x4E),
             Theme::Graphite => Color32::from_rgb(0xC9, 0xA8, 0x67),
             Theme::Blueprint => Color32::from_rgb(0x9F, 0xD3, 0xEA),
             Theme::Ink => Color32::from_rgb(0xF0, 0xC3, 0x6B),
-            Theme::Dark => Color32::from_rgb(0x8F, 0xB0, 0x8A),
+            Theme::Dark | Theme::Dusk => Color32::from_rgb(0xA9, 0xBF, 0xD4),
             Theme::Solarized => Color32::from_rgb(0x85, 0x99, 0x00),
         }
     }
@@ -294,6 +313,8 @@ impl Theme {
             Theme::Paper => Color32::from_rgb(0xC0, 0x55, 0x2E),
             Theme::Blueprint => Color32::from_rgb(0x5F, 0xD0, 0xFF),
             Theme::Sage => Color32::from_rgb(0x3F, 0xA3, 0x4D),
+            Theme::Dusty => Color32::from_rgb(0x2F, 0x78, 0xC4),
+            Theme::Dusk => Color32::from_rgb(0x8F, 0xC7, 0xF5),
             Theme::Ink => Color32::from_rgb(0xF0, 0xC3, 0x6B),
             Theme::Solarized => Color32::from_rgb(0xCB, 0x4B, 0x16),
         }

@@ -1247,11 +1247,11 @@ impl CreaBimApp {
                 let d = StylePack::standard();
                 let tags = match &pack.marker_style {
                     Some(n) => n.clone(),
-                    None if pack.markers == d.markers && pack.room_tags == d.room_tags => "CreaBIM's own".into(),
+                    None if pack.markers == d.markers && pack.room_tags == d.room_tags => "ModelDesk BIM's own".into(),
                     None => "The pack's own".into(),
                 };
                 let symbols = match pack.symbols.len() {
-                    0 => "CreaBIM's own".to_string(),
+                    0 => "ModelDesk BIM's own".to_string(),
                     1 => "1 kind picked".to_string(),
                     n => format!("{n} kinds picked"),
                 };

@@ -2,7 +2,7 @@
 //! linked leaders on (MU135): one reading the wall its arrow points at
 //! ({Name}, {Type}, {Material}, {Size}), one with its own text.
 //!
-//! `cargo run -p creabim-store --example notes_demo -- out.creabim`
+//! `cargo run -p creabim-store --example notes_demo -- out.modeldesk`
 
 use creabim_core::element::HostPoint;
 use creabim_core::{Document, Element, ElementKind, Note, NoteReads, Transaction, ViewKind};

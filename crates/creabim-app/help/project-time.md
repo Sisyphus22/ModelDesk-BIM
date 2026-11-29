@@ -6,10 +6,10 @@ It is **off** until you switch it on for a project: *Project* tab › **Time and
 
 ## What is counted
 
-- **Working time**: the project is open, CreaBIM is in front and you are using it. This is the time that bills.
+- **Working time**: the project is open, ModelDesk BIM is in front and you are using it. This is the time that bills.
 - **Open time**: the project is open but another program is in front (reading a brief, an email). Shown, not billed. After 30 minutes away it stops.
 - **Idle**: no mouse or key for the *Idle after* time (5 minutes at first) stops the count until you come back. The pill says *Idle*.
-- **Manual entries**, for work outside CreaBIM: a site visit, a meeting, a call. **Manual entry** in the Time area's header adds an hour ending now; set its day, times, stage and note in *Entries*.
+- **Manual entries**, for work outside ModelDesk BIM: a site visit, a meeting, a call. **Manual entry** in the Time area's header adds an hour ending now; set its day, times, stage and note in *Entries*.
 
 *Tracking* **Auto** counts by itself. **Manual** counts only after you press **Start** in the pill's panel, as a stopwatch does.
 
@@ -36,4 +36,4 @@ Pick **Time** in an area's view-type menu.
 
 ## Private by default
 
-The time and fees are kept **beside** the project, in a file of the same name ending `.creabim-time`, never inside the `.creabim`. Sending the project to a client or contractor never sends your hours and rates, and an IFC export never carries them. Keep the two files together when you move a project.
+The time and fees are kept **beside** the project, in a file of the same name ending `.modeldesk-time`, never inside the `.modeldesk`. Sending the project to a client or contractor never sends your hours and rates, and an IFC export never carries them. Keep the two files together when you move a project.

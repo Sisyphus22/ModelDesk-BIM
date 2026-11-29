@@ -254,7 +254,7 @@ pub fn hero_views_sheet(m: &Model, pictures: [HeroPicture; 3]) -> Option<Transac
     t.items.push(text(
         DVec2::new(-884.0, 190.0),
         3.2,
-        "Traced by CreaBIM's own path tracer from the model: the sun where Duluth's latitude puts it, the lamps the project's light fittings.",
+        "Traced by ModelDesk BIM's own path tracer from the model: the sun where Duluth's latitude puts it, the lamps the project's light fittings.",
     ));
     let master = Element::new("Ridgeline hero views", ElementKind::SheetTemplate(t));
     let mut sheet = crate::Sheet {

@@ -12,7 +12,7 @@ import project
 class ProjectTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.path = Path(self.temp.name) / 'project #1.creabim'
+        self.path = Path(self.temp.name) / 'project #1.modeldesk'
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('PRAGMA application_id = 1129464393')
             db.execute('PRAGMA user_version = 1')
@@ -55,7 +55,7 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             project.get_element(self.path, 'missing')
         with self.assertRaises(FileNotFoundError):
-            project.inspect_project(self.path.with_name('missing.creabim'))
+            project.inspect_project(self.path.with_name('missing.modeldesk'))
 
     def test_rejects_non_project_and_unknown_version(self):
         with closing(sqlite3.connect(self.path)) as db, db:

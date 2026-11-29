@@ -1,6 +1,6 @@
 # Step 1: start a project
 
-*File › New project…* (`Ctrl+N`) opens the **New project** window. The splash CreaBIM shows when it opens has the same starts.
+*File › New project…* (`Ctrl+N`) opens the **New project** window. The splash ModelDesk BIM shows when it opens has the same starts.
 
 ![The File menu with New project… and Ctrl+N ringed, beside the splash's own New project list: Blank project, Open project…, Starter house](img/start-where.jpg)
 
@@ -22,28 +22,28 @@
 | `Enter` | Create |
 | `Esc` | close |
 
-Down the left, **Open a file…** opens a project, and **More templates to download** opens CreaBIM's website.
+Down the left, **Open a file…** opens a project, and **More templates to download** opens ModelDesk BIM's website.
 
 ## Start
 
 | Tile | What you get |
 | --- | --- |
 | **Empty project** | Two levels and nothing else, in your units. The everyday start |
-| **Ridgeline House** (*Starter house*, v1.2) | A timber house on a sloping lot, from the site survey to a permit set. CreaBIM opens on it the first time. See [The starter house](starter-house) |
+| **Ridgeline House** (*Starter house*, v1.2) | A timber house on a sloping lot, from the site survey to a permit set. ModelDesk BIM opens on it the first time. See [The starter house](starter-house) |
 | **Earlier starter houses** | The starter of each earlier version, its version on its tile. *Maple Lane House* came with 1.1 |
 
 On the splash, **Blank project** starts an empty project at once, in the standard you work in.
 
 ## Templates
 
-![Templates with Studio picked: 1 Look closer, 2 Sizes, 3 Starts as, 4 CreaBIM's mark on the sheets](img/start-templates.jpg)
+![Templates with Studio picked: 1 Look closer, 2 Sizes, 3 Starts as, 4 ModelDesk BIM's mark on the sheets](img/start-templates.jpg)
 
-CreaBIM's ten **template sets** give a new project a look for its sheets: title blocks for every paper, colours, a font and pens. *Find one* searches them by name.
+ModelDesk BIM's ten **template sets** give a new project a look for its sheets: title blocks for every paper, colours, a font and pens. *Find one* searches them by name.
 
 1. **Look closer** (`Space`) shows the sheet at the window's size (below).
 2. **Sizes**: *Metric* or *US*, the project's units and paper sizes.
 3. **Starts as**: *Empty*, or with a starter house in it, *Ridgeline* or *Maple Lane*.
-4. **CreaBIM's mark on the sheets**: the mark, faint behind the drawings, and "Drawn in CreaBIM" in the title block. Untick to leave them off.
+4. **ModelDesk BIM's mark on the sheets**: the mark, faint behind the drawings, and "Drawn in ModelDesk BIM" in the title block. Untick to leave them off.
 
 ![Look closer at Blueprint: Back, 5 of 10 · A3, the sheet at the window's size, with the Sizes and Starts as choices above it](img/start-look-closer.jpg)
 
@@ -56,7 +56,7 @@ In **Look closer**, the arrows at its sides (or `←` `→`) step through the se
 | **Field Book** | Hand lettering on warm paper, frame lines that run past their corners |
 | **Monograph** | No border: one hairline and a very large sheet title, like a page of a book |
 | **Blueprint** | White line on blue paper, a double frame with zone letters and numbers |
-| **Workshop** | CreaBIM's own set: paper, sage, and the app's design lines at the corners |
+| **Workshop** | ModelDesk BIM's own set: paper, sage, and the app's design lines at the corners |
 | **Gallery** | The dark presentation set, for screens, projectors and exhibition boards |
 | **Interior** | Warm paper, wide-spaced capitals, and finish samples in the title block |
 | **Sketchbook** | Handwriting, a frame drawn twice as a pen would, soft colour washes |
@@ -88,7 +88,7 @@ Open a project that looks the way you like and choose *File › Save as template
 2. **Choose the parts** opens the list, each with how many this project has: *Sheets and masters*, *Graphic styles*, *Annotation styles*, *Types and materials*, *Grids and views* (levels are always kept), *The building* and *Project details* (the job's name and number, client, address and issue date).
 3. **Save to**: *My templates*, or *A file…* to send to someone.
 
-**Save template** (or `Enter`) saves it. Templates are `.creabim-template` files in `Documents\CreaBIM\Templates`; one you were sent goes in the same folder.
+**Save template** (or `Enter`) saves it. Templates are `.modeldesk-template` files in `Documents\ModelDesk BIM\Templates`; one you were sent goes in the same folder.
 
 **Apply a template's look…** (in the *File* menu) brings a template's graphic styles, annotation styles and masters into the project you have open, as one step that can be undone. Styles of the same name take the template's version, so everything using them follows; the others are added. Sheets, views, types and the building are not touched.
 

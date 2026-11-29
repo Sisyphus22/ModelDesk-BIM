@@ -157,7 +157,7 @@ fn a_wall_with_layers_moved_by_hand_goes_out_with_its_layers_as_parts() {
     let meshes = |m: &Model| count_free_meshes(m);
     assert_eq!(meshes(&back), meshes(&plain));
     assert_eq!(layered(&back), layered(&layered_house()));
-    if let Some(dir) = std::env::var_os("CREABIM_IFC_OUT") {
+    if let Some(dir) = std::env::var_os("MODELDESK_IFC_OUT") {
         std::fs::write(std::path::Path::new(&dir).join("layer-parts.ifc"), &ifc).unwrap();
     }
 }

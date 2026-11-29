@@ -1,6 +1,6 @@
 # Views
 
-In CreaBIM a **view** is a way of looking at the model, kept in the project: a floor plan, a section, an elevation, a 3D view or a schedule. Views are drawn from the model each time, so they never go out of date. They save, undo and update with it.
+In ModelDesk BIM a **view** is a way of looking at the model, kept in the project: a floor plan, a section, an elevation, a 3D view or a schedule. Views are drawn from the model each time, so they never go out of date. They save, undo and update with it.
 
 ## Kinds of views
 
@@ -51,7 +51,7 @@ Plans follow the usual conventions of permit drawings:
 - **Joins**: cut walls and footings of the same material that touch or overlap merge into one outline, with no lines inside.
 - **Stairs**: on its own level, a stair is drawn up to a break line where the plan cuts it. On the level above, the stair is seen through its well, with *DN*, and the well is not crossed over it. A void's cross runs corner to corner in each part of the opening, so an L-shaped well gets a cross in each leg. On the stair's own level the well above is a dashed outline.
 - **Roof plans** show an arrow down each sloping face with its pitch (*35°*, or *1:60* for shallow slopes).
-- **Labels**: room names, notes, tags and plain labels are moved off grid lines, section lines, walls and each other to the nearest clear spot. A label moved far gets a leader back to where it was. Grid and section bubbles and dimension text stay where they are. On the command line, `creabim label-clashes <model>` lists any labels that still overlap.
+- **Labels**: room names, notes, tags and plain labels are moved off grid lines, section lines, walls and each other to the nearest clear spot. A label moved far gets a leader back to where it was. Grid and section bubbles and dimension text stay where they are. On the command line, `modeldesk label-clashes <model>` lists any labels that still overlap.
 
 ### Plan graphics
 

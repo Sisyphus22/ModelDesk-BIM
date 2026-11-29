@@ -1,11 +1,11 @@
-//! An open way into CreaBIM: a documented, versioned JSON format that
+//! An open way into ModelDesk BIM: a documented, versioned JSON format that
 //! describes a model (levels, grids, walls with their types and layers,
 //! doors and windows by wall and offset, slabs, roofs, columns, beams,
 //! stairs, railings, parts, site, furniture, rooms, views and sheets),
 //! so any script can make a full model without compiling against
 //! creabim-core. [`build`] turns a file into a model, [`export`] turns a
 //! model back into a file. Elements refer to each other by ids the
-//! file's author chooses, never by CreaBIM's internal ids.
+//! file's author chooses, never by ModelDesk BIM's internal ids.
 //!
 //! The format is declared once, in [`format`]; the reader, the writer,
 //! the JSON Schema ([`schema`]) and the reference in the docs
@@ -37,8 +37,8 @@ pub fn parse(text: &str) -> Result<format::Model, Vec<Problem>> {
         if o.contains_key("elements") && !o.contains_key("version") {
             return Err(vec![Problem {
                 path: "$".into(),
-                message: "this looks like a saved .creabim.json project, not a model \
-                          description; open it in CreaBIM or convert it with `creabim save-db`"
+                message: "this looks like a saved .modeldesk.json project, not a model \
+                          description; open it in ModelDesk BIM or convert it with `modeldesk save-db`"
                     .into(),
             }]);
         }
@@ -49,7 +49,7 @@ pub fn parse(text: &str) -> Result<format::Model, Vec<Problem>> {
                 return Err(vec![Problem {
                     path: "$.version".into(),
                     message: format!(
-                        "the file is format version {v}; this CreaBIM reads up to version {}",
+                        "the file is format version {v}; this ModelDesk BIM reads up to version {}",
                         format::VERSION
                     ),
                 }]);
@@ -90,11 +90,11 @@ pub fn schema() -> J {
                 "https://github.com/chopinregis/CreaBIM/blob/main/docs/creabim-model.schema.json",
             ),
         ),
-        ("title", J::str("CreaBIM model")),
+        ("title", J::str("ModelDesk BIM model")),
         (
             "description",
             J::Str(format!(
-                "A CreaBIM model described in JSON, format version {}. Lengths are in metres \
+                "A ModelDesk BIM model described in JSON, format version {}. Lengths are in metres \
                  unless `units` says otherwise. See docs/json-format.md.",
                 format::VERSION
             )),

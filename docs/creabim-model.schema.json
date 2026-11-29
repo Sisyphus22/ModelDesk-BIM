@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/chopinregis/CreaBIM/blob/main/docs/creabim-model.schema.json",
-  "title": "CreaBIM model",
-  "description": "A CreaBIM model described in JSON, format version 1. Lengths are in metres unless `units` says otherwise. See docs/json-format.md.",
+  "title": "ModelDesk BIM model",
+  "description": "A ModelDesk BIM model described in JSON, format version 1. Lengths are in metres unless `units` says otherwise. See docs/json-format.md.",
   "$ref": "#/$defs/Model",
   "$defs": {
     "Model": {
@@ -11,12 +11,12 @@
       "properties": {
         "$schema": {
           "type": "string",
-          "description": "Where an editor finds this schema; ignored by CreaBIM."
+          "description": "Where an editor finds this schema; ignored by ModelDesk BIM."
         },
         "version": {
           "type": "integer",
           "minimum": 0,
-          "description": "The format version the file is written to. This CreaBIM reads 1."
+          "description": "The format version the file is written to. This ModelDesk BIM reads 1."
         },
         "units": {
           "$ref": "#/$defs/LengthIn",
@@ -167,7 +167,7 @@
         },
         "library": {
           "type": "string",
-          "description": "A material of CreaBIM's library, by name (\"Concrete, cast in place\"), to start from."
+          "description": "A material of ModelDesk BIM's library, by name (\"Concrete, cast in place\"), to start from."
         },
         "hatch": { "$ref": "#/$defs/Hatch" },
         "colour": {
@@ -2126,7 +2126,7 @@
     },
     "Object": {
       "type": "object",
-      "description": "Furniture or a fixture from CreaBIM's catalogue.",
+      "description": "Furniture or a fixture from ModelDesk BIM's catalogue.",
       "properties": {
         "id": { "type": "string" },
         "name": { "type": "string" },
@@ -2134,7 +2134,7 @@
         "level": { "type": "string" },
         "catalogue": {
           "type": "string",
-          "description": "The catalogue object's key: \"starter/sofa-3\" (`creabim catalogue` lists them; \"starter/\" may be left out)."
+          "description": "The catalogue object's key: \"starter/sofa-3\" (`modeldesk catalogue` lists them; \"starter/\" may be left out)."
         },
         "at": {
           "type": "array",
@@ -2551,7 +2551,7 @@
         },
         "symbol": {
           "$ref": "#/$defs/NoteSymbol",
-          "description": "Drawn as a CreaBIM symbol instead of as text, `text` going in the symbol's slot when it has one."
+          "description": "Drawn as a ModelDesk BIM symbol instead of as text, `text` going in the symbol's slot when it has one."
         }
       },
       "required": ["view", "at", "text"],

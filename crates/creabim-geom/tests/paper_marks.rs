@@ -1,5 +1,5 @@
 //! North arrows and scale bars on a sheet (MU22): they draw on the sheet,
-//! in its SVG and PDF. `CREABIM_SHOW` writes the SVG to look at.
+//! in its SVG and PDF. `MODELDESK_SHOW` writes the SVG to look at.
 
 use creabim_core::{Element, ElementKind, PaperMark, Transaction};
 use glam::DVec2;
@@ -37,7 +37,7 @@ fn a_sheet_draws_its_north_arrow_and_scale_bar() {
     assert!(after.contains(">N<"), "the north arrow's N");
     assert!(after.contains("5 m"), "the scale bar's last number");
     assert!(after.contains("1:100"));
-    if let Some(dir) = std::env::var_os("CREABIM_SHOW") {
+    if let Some(dir) = std::env::var_os("MODELDESK_SHOW") {
         std::fs::write(std::path::Path::new(&dir).join("paper_marks.svg"), after).unwrap();
     }
 }

@@ -1,6 +1,6 @@
 # Graphic styles
 
-How every drawing looks is data in the project, not built into CreaBIM: pen widths for each scale, how each category of element draws (its **object style**), the palette, and **view templates**. All of it is kept together as a **style pack**, a `.json` file an office can keep its drawing standard in, with the tags, symbols and patterns it uses. Load another pack and every view and sheet is restyled.
+How every drawing looks is data in the project, not built into ModelDesk BIM: pen widths for each scale, how each category of element draws (its **object style**), the palette, and **view templates**. All of it is kept together as a **style pack**, a `.json` file an office can keep its drawing standard in, with the tags, symbols and patterns it uses. Load another pack and every view and sheet is restyled.
 
 The *Graphic styles* window has four pages: *Object styles*, *Pens*, *Palette* and *Templates*. Under the pack, one row each shows its **tag style**, **symbol set** and **patterns**, with a link to where they are picked and made: *Libraries › Tags*, *Libraries › Symbols* and the *Patterns* area.
 
@@ -13,13 +13,13 @@ Open *File › Graphic styles…*.
 - The *Style pack* list shows the packs in the project. The one ticked is the default: the project draws with it.
 The pack buttons sit beside the list: **+** adds a shipped pack, the folder loads one from a file, the disk saves this one.
 
-- *Add a shipped pack*: CreaBIM comes with two, *Standard* (its usual look: black linework, grey poché, the usual hatches) and *Light linework* (fine pens, pale blue-grey poché, furniture in grey, sections fading with depth, sun shadows on plans from above).
+- *Add a shipped pack*: ModelDesk BIM comes with two, *Standard* (its usual look: black linework, grey poché, the usual hatches) and *Light linework* (fine pens, pale blue-grey poché, furniture in grey, sections fading with depth, sun shadows on plans from above).
 - *Load pack…* reads a `.json` pack and makes it the default. A pack of the same name is replaced. The pack's text styles, title blocks and mark numbering replace the project's of the same names.
 - *Save pack as…* writes the pack to a file, to use in another project or to share.
 
 A project without a pack draws with the *Standard* pack. Loading a pack is one undo step.
 
-On the command line, `creabim apply-style <project> <pack> --pdf sheets.pdf` loads a pack (a file, or *Standard* or *Light linework*) into a project and exports its sheets. `creabim style-packs <folder>` writes the shipped packs as files to start your own from.
+On the command line, `modeldesk apply-style <project> <pack> --pdf sheets.pdf` loads a pack (a file, or *Standard* or *Light linework*) into a project and exports its sheets. `modeldesk style-packs <folder>` writes the shipped packs as files to start your own from.
 
 ## Drawing styles
 
@@ -77,13 +77,13 @@ A hand-styled sheet's PDF or SVG is a few times larger than a ruled one, because
 
 ## Symbols
 
-*Manage › Libraries › Symbols* picks the symbol each kind of mark draws with, from CreaBIM's library of 150: 15 kinds with ten styles each, from Technical to Hand. The picks are kept in the style pack, so changing one changes every drawing in the project, and an office's pack carries its own.
+*Manage › Libraries › Symbols* picks the symbol each kind of mark draws with, from ModelDesk BIM's library of 150: 15 kinds with ten styles each, from Technical to Hand. The picks are kept in the style pack, so changing one changes every drawing in the project, and an office's pack carries its own.
 
 **How to pick.** The list on the left groups the kinds:
-- **Marks CreaBIM draws:** leader ends, section and elevation marks, north arrows, detail callouts, grid bubbles, level marks, door and window tags, revision marks and scale bars.
+- **Marks ModelDesk BIM draws:** leader ends, section and elevation marks, north arrows, detail callouts, grid bubbles, level marks, door and window tags, revision marks and scale bars.
 - **With the Symbol tool:** point markers, slope arrows, centre and break lines, material keys, and fixtures and services.
 
-Click a kind, then a tile. *CreaBIM's own* keeps the mark as it has always drawn. Symbols draw with the view's pens, and their text slot carries the mark's own text: a grid's letter, a level's height, a tag's number.
+Click a kind, then a tile. *ModelDesk BIM's own* keeps the mark as it has always drawn. Symbols draw with the view's pens, and their text slot carries the mark's own text: a grid's letter, a level's height, a tag's number.
 
 **Follow the line style** (one tick per kind): when a view draws in the Hand or Loose line style, that kind takes its Hand-family symbol.
 
@@ -110,7 +110,7 @@ All of these show on screen, on sheets, and in PDF and SVG exports.
 
 The *Object styles* page is one table: a row for each category, grouped (*Structure*, *Openings*, *Circulation*, *Interiors*, *Site*, *Annotation*), each row with a small sample of how it is cut. *Find* narrows the rows. A sample plan beside the table redraws with every change; *Seen at* shows it with the pens of 1:50, 1:100 or 1:200.
 
-- *Cut*: the weight of its outline where the view cuts it. *Projection*: the weight of its lines seen below the cut or in elevation. Each is *As drawn* (CreaBIM's pen), one of the pens by its name (your own pens too, so it follows the scale and the pen set), or a width in millimetres.
+- *Cut*: the weight of its outline where the view cuts it. *Projection*: the weight of its lines seen below the cut or in elevation. Each is *As drawn* (ModelDesk BIM's pen), one of the pens by its name (your own pens too, so it follows the scale and the pen set), or a width in millimetres.
 - *Line*: *Solid*, *Dashed*, *Dotted*, *Centre* or *Dash dot*.
 - *Colour*: a line colour of its own. Unset, it reads *As drawn*: click to choose one, and *Clear* in the picker to go back.
 - *Cut fill*: the colour behind its cut hatch. *Cut pattern*: a pattern for its cut faces. *Surface fill*: the fill of its surfaces seen from above. Unset, they read *Material's*: each material keeps its own.
@@ -124,7 +124,7 @@ A hard landscape area keeps the paving pattern set on it. The Site style's surfa
 
 ![The same part of the plan in each shipped palette: Ink, Sepia, Olive, Terracotta, Blueprint, Lavender and coral, and Material](img/gs-palettes.jpg)
 
-The **palette** recolours every drawing at once: the paper, the ink, the fill of what is cut, and the furniture and planting. Pick one in the *Project* tab (**Palette**), beside the line style. Seven ship with CreaBIM: **Ink** (black on white, as drawings have always printed), **Sepia**, **Olive**, **Terracotta**, **Blueprint** (light lines on deep paper), **Lavender and coral**, and **Material** (the materials' own colours, lines in ink).
+The **palette** recolours every drawing at once: the paper, the ink, the fill of what is cut, and the furniture and planting. Pick one in the *Project* tab (**Palette**), beside the line style. Seven ship with ModelDesk BIM: **Ink** (black on white, as drawings have always printed), **Sepia**, **Olive**, **Terracotta**, **Blueprint** (light lines on deep paper), **Lavender and coral**, and **Material** (the materials' own colours, lines in ink).
 
 The *Palette* page of the Graphic styles window makes your own from a few settings:
 
@@ -138,11 +138,11 @@ The *Palette* page of the Graphic styles window makes your own from a few settin
 
 ## Pens
 
-A **pen set** is a whole pen table under one name. Four ship with CreaBIM:
+A **pen set** is a whole pen table under one name. Four ship with ModelDesk BIM:
 
 | Set | For |
 | --- | --- |
-| **Technical** (the default) | Permit and construction drawings: a clear hierarchy. These are the widths CreaBIM has always drawn with |
+| **Technical** (the default) | Permit and construction drawings: a clear hierarchy. These are the widths ModelDesk BIM has always drawn with |
 | **Sketch** | Ideation: bold, reads from across the room |
 | **Presentation** | Client boards: a strong cut over hairlines |
 | **Fine line** | Details and small prints: light and precise (the *Light linework* pack draws with it) |

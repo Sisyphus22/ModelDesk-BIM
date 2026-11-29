@@ -137,7 +137,7 @@ fn data_dir() -> Option<std::path::PathBuf> {
     } else {
         var("XDG_DATA_HOME").or_else(|| var("HOME").map(|h| h.join(".local").join("share")))
     }?;
-    Some(base.join("CreaBIM").join("WebView"))
+    Some(base.join("ModelDesk BIM").join("WebView"))
 }
 
 impl WebUi {

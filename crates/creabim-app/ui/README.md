@@ -17,5 +17,5 @@ python3 make_icons.py package/icons > icons.js
 ```
 
 There is no build step: the files are compiled into the app as they are.
-Set `CREABIM_CLASSIC_UI=1` (or pick View > Classic panels) for the plain
+Set `MODELDESK_CLASSIC_UI=1` (or pick View > Classic panels) for the plain
 egui panels.

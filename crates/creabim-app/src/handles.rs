@@ -6230,7 +6230,7 @@ fn distance_marks(
     let k = held.unwrap_or(0.0) / every;
     let held = held.is_some();
     let side = (b - a).normalized().rot90();
-    let quiet = Stroke::new(1.0, Color32::from_rgb(79, 107, 76).gamma_multiply(0.75));
+    let quiet = Stroke::new(1.0, Color32::from_rgb(74, 106, 140).gamma_multiply(0.75));
     let hot = Stroke::new(2.0, crate::planview::accent_selected());
     let n = ((len / every).ceil() as i64 + 1).min(400);
     for i in 1..=n {

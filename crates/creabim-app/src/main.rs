@@ -77,9 +77,9 @@ mod units;
 mod viewcube;
 mod webui;
 
-/// The window's and the taskbar's icon: the app tile, sage.
+/// The window's and the taskbar's icon: the app tile, dusty blue.
 fn app_icon() -> std::sync::Arc<eframe::egui::IconData> {
-    let png = include_bytes!("../assets/logo/png/creabim-app-icon-256.png");
+    let png = include_bytes!("../assets/logo/png/modeldesk-app-icon-256.png");
     std::sync::Arc::new(eframe::icon_data::from_png_bytes(png).unwrap_or_default())
 }
 
@@ -108,7 +108,7 @@ fn main() -> eframe::Result {
     #[cfg(target_os = "linux")]
     linux_setup();
     let viewport = eframe::egui::ViewportBuilder::default()
-        .with_title("CreaBIM")
+        .with_title("ModelDesk BIM")
         // The size the window returns to after leaving its initial maximized state.
         .with_inner_size([1200.0, 760.0])
         .with_icon(app_icon());
@@ -138,7 +138,7 @@ fn main() -> eframe::Result {
         });
     }
     let started = eframe::run_native(
-        "CreaBIM",
+        "ModelDesk BIM",
         options,
         Box::new(|cc| Ok(Box::new(app::CreaBimApp::new(cc)))),
     );
@@ -150,14 +150,14 @@ fn main() -> eframe::Result {
 
 /// A start that failed says why: in the activity log, and in a message
 /// box, since a released app has no console to print it to (#31). The
-/// box is left out when `CREABIM_NO_DIALOG` is set, for tests.
+/// box is left out when `MODELDESK_NO_DIALOG` is set, for tests.
 fn start_failed(error: &str) {
     actlog::line(format!("START FAILED: {error}"));
     actlog::line(format!("system: {}", app::reportui::os_version()));
-    if std::env::var_os("CREABIM_NO_DIALOG").is_none() {
+    if std::env::var_os("MODELDESK_NO_DIALOG").is_none() {
         let _ = rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Error)
-            .set_title("CreaBIM couldn't start")
+            .set_title("ModelDesk BIM couldn't start")
             .set_description(start_failed_text(error, actlog::path().as_deref()))
             .set_buttons(rfd::MessageButtons::Ok)
             .show();
@@ -172,7 +172,7 @@ fn start_failed_text(error: &str, log: Option<&std::path::Path>) -> String {
         .iter()
         .any(|w| lower.contains(w));
     let what = if graphics {
-        "Its graphics couldn't start. CreaBIM draws through your graphics card with DirectX 12, Vulkan or OpenGL, and none of them answered. Updating the graphics card's driver often fixes this."
+        "Its graphics couldn't start. ModelDesk BIM draws through your graphics card with DirectX 12, Vulkan or OpenGL, and none of them answered. Updating the graphics card's driver often fixes this."
     } else {
         "Its window couldn't be opened."
     };
@@ -184,7 +184,7 @@ fn start_failed_text(error: &str, log: Option<&std::path::Path>) -> String {
         );
     }
     text
-        + "\n\nTo report it, attach that file to an issue at github.com/chopinregis/CreaBIM/issues."
+        + "\n\nTo report it, send that file to whoever gave you this copy of ModelDesk BIM. It is modified from CreaBIM, so please report a problem to CreaBIM only if it happens there too."
 }
 
 /// The web panes are GTK child windows of an X11 window, so on Wayland the
@@ -198,7 +198,7 @@ fn linux_setup() {
     std::env::set_var("GDK_BACKEND", "x11");
     if gtk::init().is_err() {
         // The app still runs, with the classic panels.
-        std::env::set_var("CREABIM_CLASSIC_UI", "1");
+        std::env::set_var("MODELDESK_CLASSIC_UI", "1");
     }
 }
 
@@ -212,16 +212,16 @@ mod start_tests {
     #[test]
     fn a_graphics_failure_says_so_with_the_error_and_the_log() {
         let error = "wgpu error: Failed to create wgpu adapter, no suitable adapter found.";
-        let log = Path::new(r"C:\Users\someone\AppData\Local\CreaBIM\activity.log");
+        let log = Path::new(r"C:\Users\someone\AppData\Local\ModelDesk BIM\activity.log");
         let text = start_failed_text(error, Some(log));
         assert!(text.starts_with("Its graphics couldn't start."), "{text}");
         assert!(text.contains(error), "{text}");
         assert!(
-            text.contains(r"AppData\Local\CreaBIM\activity.log"),
+            text.contains(r"AppData\Local\ModelDesk BIM\activity.log"),
             "{text}"
         );
         assert!(
-            text.contains("github.com/chopinregis/CreaBIM/issues"),
+            text.contains("whoever gave you this copy of ModelDesk BIM"),
             "{text}"
         );
     }

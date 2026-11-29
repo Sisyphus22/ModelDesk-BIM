@@ -978,7 +978,7 @@ impl CreaBimApp {
                     act = Some("render.pipette");
                 }
                 if picked.is_empty() {
-                    crate::props::note(ui, "Colours you pick are listed here until CreaBIM closes.");
+                    crate::props::note(ui, "Colours you pick are listed here until ModelDesk BIM closes.");
                 }
             });
         });
@@ -1578,7 +1578,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("creabim-renders-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let project = dir.join("house.creabim");
+        let project = dir.join("house.modeldesk");
         std::fs::write(&project, b"x").unwrap();
         let mut app = super::super::test_app();
         app.path = project.to_string_lossy().to_string();
@@ -1634,7 +1634,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("creabim-final-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let project = dir.join("house.creabim");
+        let project = dir.join("house.modeldesk");
         std::fs::write(&project, b"x").unwrap();
         let mut app = super::super::test_app();
         app.path = project.to_string_lossy().to_string();
@@ -1726,7 +1726,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("creabim-made-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let project = dir.join("house.creabim");
+        let project = dir.join("house.modeldesk");
         std::fs::write(&project, b"x").unwrap();
         let mut app = super::super::test_app();
         app.path = project.to_string_lossy().to_string();
@@ -1757,7 +1757,7 @@ mod tests {
             std::env::temp_dir().join(format!("creabim-addimage-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let project = dir.join("house.creabim");
+        let project = dir.join("house.modeldesk");
         std::fs::write(&project, b"x").unwrap();
         let photo = dir.join("site photo.jpg");
         image::RgbImage::from_pixel(6, 4, image::Rgb([200, 120, 40]))
@@ -1805,7 +1805,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("creabim-madecam-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let project = dir.join("house.creabim");
+        let project = dir.join("house.modeldesk");
         std::fs::write(&project, b"x").unwrap();
         let mut app = super::super::test_app();
         app.path = project.to_string_lossy().to_string();
@@ -1855,7 +1855,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("creabim-crop-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let project = dir.join("house.creabim");
+        let project = dir.join("house.modeldesk");
         std::fs::write(&project, b"x").unwrap();
         let mut app = super::super::test_app();
         app.path = project.to_string_lossy().to_string();

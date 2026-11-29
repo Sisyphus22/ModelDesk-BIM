@@ -255,7 +255,7 @@ Under *Construction* in *Properties*:
 
 0 leaves a piece out. The room side is the wall's inside: flip the wall to change it. 3D always shows the trim. Sections and elevations show it at 1:20 and larger only, so drawings at 1:50 and 1:100 stay clean.
 
-Under *Declared ratings* you can record what is declared for the door or window: *Fire* (such as FD30), *Acoustic* (Rw 32 dB), *Security* (RC2), *U-value* and *Accessible*. They are information only: CreaBIM carries them as given and never checks them. The schedule gains a column for each one that any door or window has. In IFC they go in *Pset_DoorCommon* or *Pset_WindowCommon*, where other programs look for them.
+Under *Declared ratings* you can record what is declared for the door or window: *Fire* (such as FD30), *Acoustic* (Rw 32 dB), *Security* (RC2), *U-value* and *Accessible*. They are information only: ModelDesk BIM carries them as given and never checks them. The schedule gains a column for each one that any door or window has. In IFC they go in *Pset_DoorCommon* or *Pset_WindowCommon*, where other programs look for them.
 
 ## Flip, hand and swing
 

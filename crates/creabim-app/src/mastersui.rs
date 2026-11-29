@@ -649,7 +649,7 @@ impl CreaBimApp {
         v.push(
             Item::new("master.import", "Bring in an SVG, DXF or project…")
                 .icon("download")
-                .hint("A frame drawn in Inkscape, AutoCAD or any drawing program, or another CreaBIM project's masters"),
+                .hint("A frame drawn in Inkscape, AutoCAD or any drawing program, or another ModelDesk BIM project's masters"),
         );
         v
     }
@@ -743,7 +743,10 @@ impl CreaBimApp {
             "master.import" => {
                 let Some(p) = rfd::FileDialog::new()
                     .set_title("Bring in a frame or title block")
-                    .add_filter("Drawings and projects", &["svg", "dxf", "creabim"])
+                    .add_filter(
+                        "Drawings and projects",
+                        &["svg", "dxf", "modeldesk", "creabim"],
+                    )
                     .pick_file()
                 else {
                     return true;
@@ -751,7 +754,7 @@ impl CreaBimApp {
                 let path = p.to_string_lossy().to_string();
                 // another project: its masters and text styles, as the old
                 // Sheet templates window brought them
-                if path.to_lowercase().ends_with(".creabim") {
+                if crate::files::is_native(&path) {
                     self.drafting.path = path;
                     self.import_templates();
                     return true;

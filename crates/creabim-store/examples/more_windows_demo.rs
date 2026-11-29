@@ -5,7 +5,7 @@
 //! through the double hung window and the horizontal pivot, the window
 //! schedule and a 3D view.
 //!
-//! `cargo run -p creabim-store --example more_windows_demo -- more_windows.creabim`
+//! `cargo run -p creabim-store --example more_windows_demo -- more_windows.modeldesk`
 
 use creabim_core::cells::WindowStyle;
 use creabim_core::{
@@ -22,7 +22,7 @@ fn v(x: f64, y: f64) -> DVec2 {
 fn main() {
     let out = std::env::args()
         .nth(1)
-        .unwrap_or("more_windows.creabim".into());
+        .unwrap_or("more_windows.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

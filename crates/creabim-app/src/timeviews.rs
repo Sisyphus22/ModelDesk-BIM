@@ -520,7 +520,7 @@ impl CreaBimApp {
         let mut order: Vec<usize> = (0..self.time.book.entries.len()).collect();
         order.sort_by_key(|&i| std::cmp::Reverse(self.time.book.entries[i].start));
         if order.is_empty() {
-            crate::props::empty(ui, "Nothing counted yet. Work in the project and it appears here; or add a manual entry for work outside CreaBIM.");
+            crate::props::empty(ui, "Nothing counted yet. Work in the project and it appears here; or add a manual entry for work outside ModelDesk BIM.");
             return;
         }
         let today = pt::local_day(pt::now_s() as i64, self.time.tz);

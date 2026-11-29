@@ -121,11 +121,11 @@ pub struct StepFile {
 }
 
 impl StepFile {
-    /// Written by CreaBIM itself.
+    /// Written by ModelDesk BIM itself, or by CreaBIM, which it comes from.
     pub fn from_creabim(&self) -> bool {
         self.system
             .as_deref()
-            .is_some_and(|s| s.starts_with("CreaBIM"))
+            .is_some_and(|s| s.starts_with("ModelDesk BIM") || s.starts_with("CreaBIM"))
     }
 
     pub fn get(&self, id: u64) -> Option<&Entity> {

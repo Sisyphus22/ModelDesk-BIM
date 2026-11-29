@@ -1,4 +1,4 @@
-/* CreaBIM interface. One stylesheet for every pane; html[data-pane] picks
+/* ModelDesk BIM interface. One stylesheet for every pane; html[data-pane] picks
    the layout and html[data-theme] the colours. */
 
 :root, html[data-theme="dark"] {
@@ -44,7 +44,7 @@ html[data-theme="light"] {
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
 }
 
-/* Themes from the CreaBIM UI template: warm graphite, paper, blueprint,
+/* Themes from the ModelDesk BIM UI template: warm graphite, paper, blueprint,
    sage and ink. Gilt marks the selection, the accent marks actions. */
 
 html[data-theme="graphite"] {
@@ -192,6 +192,56 @@ html[data-theme="ink"] {
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
 }
 
+html[data-theme="dusty"] {
+  /* ModelDesk BIM's own: soft dusty blue, the first-run look */
+  --bg: #EDF1F6;
+  --panel: #F9FBFD;
+  --panel-2: #F0F4F8;
+  --raise: #E5ECF3;
+  --raise-2: #D8E2EC;
+  --border: #D9E2EB;
+  --border-2: #C2CFDC;
+  --text: #1E2A37;
+  --text-2: #344456;
+  --muted: #5A6C80;
+  --faint: rgba(90, 108, 128, 0.75);
+  --accent: #4A6A8C;
+  --accent-2: #385470;
+  --accent-text: #385470;
+  --accent-soft: #DBE5EF;
+  --accent-ring: rgba(74, 106, 140, 0.5);
+  --select: #E07A2E;
+  --anno: #2F4F7F;
+  --on-accent: #ffffff;
+  --good: #3F7A5F;
+  --warn: #96681E;
+  --shadow: 0 1px 2px rgba(30, 48, 70, 0.07);
+}
+
+html[data-theme="dusk"] {
+  /* ModelDesk BIM's own: dark dusty blue */
+  --bg: #18212C;
+  --panel: #1F2A37;
+  --panel-2: #263342;
+  --raise: #314153;
+  --raise-2: #3D5066;
+  --border: #314153;
+  --border-2: #3D5066;
+  --text: #E6EDF4;
+  --text-2: #B9C7D6;
+  --muted: #8B9DB1;
+  --faint: rgba(139, 157, 177, 0.75);
+  --accent: #9CB8D4;
+  --accent-2: #D9B27C;
+  --accent-text: #A9C2DB;
+  --accent-soft: #2E4257;
+  --accent-ring: rgba(156, 184, 212, 0.5);
+  --on-accent: #18212C;
+  --good: #7FBFA0;
+  --warn: #E3B56C;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -291,26 +341,26 @@ html[data-pane="top"] body {
   height: 22px;
   display: grid;
   place-items: center;
-  /* the weaver and its nest: sage in light themes, light sage in dark ones */
-  color: #8FB08A;
+  /* the house on its desk: dusty blue, lighter in dark themes */
+  color: #A9BFD4;
 }
 
-html[data-theme="light"] .logo, html[data-theme="paper"] .logo, html[data-theme="sage"] .logo { color: #4F6B4C; }
+html[data-theme="light"] .logo, html[data-theme="paper"] .logo, html[data-theme="dusty"] .logo, html[data-theme="sage"] .logo { color: #4A6A8C; }
 
-/* the full mark, white on a rounded sage tile that fits the bar, as small
+/* the full mark, white on a rounded blue tile that fits the bar, as small
    app logos do (MU20, MU21: it no longer spills out of its button) */
 .logo svg.mark { width: 22px; height: 22px; display: block; }
 .bar1 .brand .logo {
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: #4F6B4C;
+  background: #4A6A8C;
   color: #FFFFFF;
   overflow: hidden;
 }
 .bar1 .brand .logo svg.mark { width: 21px; height: 21px; }
-/* the branch is drawn in sage: white on the sage tile */
-.bar1 .brand .logo svg.mark path[stroke="#4F6B4C"] { stroke: #FFFFFF; }
+/* the desk is drawn in the tile's colour in some cuts: white on the tile */
+.bar1 .brand .logo svg.mark path[stroke="#4A6A8C"] { stroke: #FFFFFF; }
 
 .menubtn {
   height: 28px;
@@ -1427,8 +1477,9 @@ kbd {
 .group > .n { margin-left: auto; }
 
 /* The woven mark (MU39): in each theme's logo colour, woven once */
-html { --logo: #8FB08A; }
-html[data-theme="light"], html[data-theme="sage"] { --logo: #4F6B4C; }
+html { --logo: #A9BFD4; }
+html[data-theme="light"], html[data-theme="dusty"] { --logo: #4A6A8C; }
+html[data-theme="sage"] { --logo: #4F6B4C; }
 html[data-theme="paper"] { --logo: #6F7A4E; }
 html[data-theme="graphite"] { --logo: #C9A867; }
 html[data-theme="blueprint"] { --logo: #9FD3EA; }
@@ -1473,14 +1524,14 @@ html[data-theme="ink"] { --logo: #F0C36B; }
 @keyframes st-slide { 0%, 10% { transform: translateX(0); } 90%, 100% { transform: translateX(var(--slide, 0px)); } }
 /* the app button's tile, theme by theme (MU39): a tile in the theme's
    logo colour, the mark in a colour that reads on it */
-html { --logo-tile: #4F6B4C; --logo-ink: #FFFFFF; }
+html { --logo-tile: #4A6A8C; --logo-ink: #FFFFFF; }
 html[data-theme="paper"] { --logo-tile: #6F7A4E; }
 html[data-theme="graphite"] { --logo-tile: #C9A867; --logo-ink: #1C2127; }
 html[data-theme="blueprint"] { --logo-tile: #9FD3EA; --logo-ink: #0F1E29; }
 html[data-theme="ink"] { --logo-tile: #F0C36B; --logo-ink: #0B0C0E; }
 html[data-theme="solarized"] { --logo-tile: #859900; --logo-ink: #FDF6E3; }
 .bar1 .brand .logo { background: var(--logo-tile) !important; color: var(--logo-ink) !important; }
-.bar1 .brand .logo svg.mark path[stroke="#4F6B4C"] { stroke: var(--logo-ink) !important; }
+.bar1 .brand .logo svg.mark path[stroke="#4A6A8C"] { stroke: var(--logo-ink) !important; }
 
 
 /* the splash's shade, over the web bands as over the rest (MU79) */
@@ -1502,6 +1553,8 @@ html[data-theme="graphite"] { --danger: #E08A74; --danger-soft: #3A2925; --cs-ti
 html[data-theme="paper"] { --danger: #A4432F; --danger-soft: #F3E3DA; --cs-tile: var(--accent-soft); }
 html[data-theme="blueprint"] { --danger: #F29B8A; --danger-soft: #3A2A2E; --cs-tile: var(--accent-soft); }
 html[data-theme="sage"] { --danger: #A4432F; --danger-soft: #F6E6E1; --cs-tile: var(--accent-soft); }
+html[data-theme="dusty"] { --danger: #A8453A; --danger-soft: #F5E4E3; --cs-tile: var(--accent-soft); }
+html[data-theme="dusk"] { --danger: #E58B7E; --danger-soft: #45303A; --cs-tile: var(--accent-soft); }
 html[data-theme="solarized"] { --danger: #CB2F2C; --danger-soft: #F5E1D3; --cs-tile: var(--accent-soft); }
 html[data-theme="ink"] { --danger: #FF8A7A; --danger-soft: #3A1E1A; --cs-tile: var(--accent-soft); }
 
@@ -1567,7 +1620,7 @@ html[data-theme="blueprint"] .cs h2 .fn, html[data-theme="ink"] .cs h2 .fn { col
 .cs .wm-rim { fill: none; stroke: currentColor; stroke-width: 4; stroke-dasharray: 10 9; }
 .cs .unsaved .wm-bird { animation: cs-hover 1.6s ease-in-out infinite; }
 .cs .unsaved .wm-shadow { animation: cs-shadow 1.6s ease-in-out infinite; }
-.cs .unsaved .wm-nest { opacity: .42; transform-origin: 130px 120px; animation: cs-breathe 2.6s ease-in-out infinite; }
+.cs .unsaved .wm-nest { opacity: .42; transform-origin: 91px 146px; animation: cs-breathe 2.6s ease-in-out infinite; }
 .cs .unsaved .wm-strand { stroke-dasharray: 80; animation: cs-weave 2.4s ease-in-out infinite; }
 .cs .unsaved .wm-strand.s2 { animation-delay: -1.2s; }
 .cs .unsaved .wm-rim { animation: cs-march 3s linear infinite; }
@@ -1712,13 +1765,13 @@ html[data-theme="blueprint"] .mk h2 .fn, html[data-theme="ink"] .mk h2 .fn { col
 .mkn.iAB .wm-twig.t2 { animation-delay: -.37s; }
 .mkn.iAB .wm-twig.t3 { animation-delay: -.74s; }
 .mkn.iAB .wm-bird { transform: translate(4px, -6px); }
-.mkn.iAB .wm-rim { opacity: 1; stroke-dasharray: 470; stroke-dashoffset: 470; stroke-width: 5; animation: mk-trace 1.4s ease-in-out infinite; }
+.mkn.iAB .wm-rim { opacity: 1; stroke-dasharray: 272; stroke-dashoffset: 272; stroke-width: 5; animation: mk-trace 1.4s ease-in-out infinite; }
 @keyframes mk-hover { 0%, 100% { transform: translate(4px, -22px) rotate(-6deg); } 50% { transform: translate(4px, -30px) rotate(-3deg); } }
 @keyframes mk-shadow { 0%, 100% { transform: scaleX(.8); } 50% { transform: scaleX(.6); } }
 @keyframes mk-weave { 0%, 100% { stroke-dashoffset: 80; } 50% { stroke-dashoffset: 20; } }
 @keyframes mk-march { to { stroke-dashoffset: -38; } }
 @keyframes mk-flyin { 0% { transform: translate(-120px, -70px) rotate(-30deg); opacity: 0; } 25% { opacity: 1; } 80% { transform: none; opacity: 1; } 100% { transform: translate(0, 4px); opacity: 0; } }
-@keyframes mk-trace { 0% { stroke-dashoffset: 470; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes mk-trace { 0% { stroke-dashoffset: 272; } 70%, 100% { stroke-dashoffset: 0; } }
 @keyframes mk-land { 0% { transform: translate(4px, -26px) rotate(-5deg); } 70% { transform: translate(0, 2px) scale(1.04, .94); } 100% { transform: none; } }
 @keyframes mk-okpop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 @media (max-width: 400px) {

@@ -1,4 +1,4 @@
-// CreaBIM interface pages. The app sends each pane its state with
+// ModelDesk BIM interface pages. The app sends each pane its state with
 // CB.state({...}); the page draws it and posts what the user does back as
 // JSON with window.ipc.postMessage.
 (function () {
@@ -18,14 +18,14 @@
     return `<svg class="i ${cls || ""}" viewBox="0 0 24 24">${body}</svg>`;
   }
 
-  // the CreaBIM mark: filled, in the brand colour of the theme
+  // the ModelDesk BIM mark: filled, in the brand colour of the theme
   // (the small cut below 48 px, the full mark from 48 px up)
   function mark(full) {
-    const name = full ? "creabim-mark-full" : "creabim-mark";
-    return `<svg class="mark" viewBox="0 0 200 200" aria-label="CreaBIM">${window.ICONS[name]}</svg>`;
+    const name = full ? "modeldesk-mark-full" : "modeldesk-mark";
+    return `<svg class="mark" viewBox="0 0 200 200" aria-label="ModelDesk BIM">${window.ICONS[name]}</svg>`;
   }
 
-  // The weaver and its nest, woven once where the logo lives (MU39, the
+  // The house on its desk, built once where the logo lives (MU39, the
   // "Woven precise" motion): the branch draws, two strands weave the
   // nest, the nest fills, the bird lands; then a line or two of where it
   // is: a settings slider, a guide's page, a new plan. In the theme's
@@ -37,12 +37,12 @@
       new: `<path class="wm-ctx" d="M222 62 H318 V160 H222 Z M270 62 V112 H318"/>`,
     }[kind] || "";
     const w = ctxArt ? 330 : 200;
-    return `<svg class="woven ${play ? "play" : "still"}" viewBox="0 0 ${w} 200" aria-label="CreaBIM">` +
+    return `<svg class="woven ${play ? "play" : "still"}" viewBox="0 0 ${w} 200" aria-label="ModelDesk BIM">` +
       `<g transform="translate(9 4)">` +
-      `<path class="wm-branch" d="M26 52 H174"/>` +
-      `<path class="wm-nest" d="M130 52 C162 64 172 100 166 128 C160 156 146 166 142 190 L118 190 C114 166 98 156 94 128 C88 100 98 64 130 52 Z"/>` +
-      `<path class="wm-strand" d="M98 98 L164 124"/><path class="wm-strand s2" d="M96 132 L160 156"/>` +
-      `<g class="wm-bird"><path d="M44.5 8.0 C51.2 2.1 63.8 3.0 67.2 12.2 C69.7 18.9 66.4 24.8 63.0 29.0 C61.3 39.9 52.9 50.0 38.6 50.8 C32.8 51.3 27.7 50.0 23.5 48.3 L8.4 56.7 L16.8 43.3 C14.3 35.7 16.0 27.3 21.8 22.3 C27.7 17.2 37.8 14.7 44.5 8.0 Z"/><path d="M65.5 10.5 L80.6 16.4 L65.5 21.4 Z"/><circle class="wm-eye" cx="61.5" cy="11.4" r="2.8"/></g>` +
+      `<path class="wm-branch" d="M15 152 H167 M33 152 V186 M149 152 V186"/>` +
+      `<path class="wm-nest" d="M52 88 H130 V146 H52 Z"/>` +
+      `<path class="wm-strand" d="M52 107 H130"/><path class="wm-strand s2" d="M52 127 H130"/>` +
+      `<g class="wm-bird"><path d="M36 80 L91 28 L146 80 Z"/><path d="M112 40 V26 H126 V58 Z"/><circle class="wm-eye" cx="91" cy="62" r="7"/></g>` +
       `</g>${ctxArt}</svg>`;
   }
 
@@ -594,7 +594,7 @@
     return { src, items };
   }
   // A set's sheet as the choices on the right make it: A3 or ARCH B, with
-  // or without CreaBIM's mark (MU102: unticking the mark changed nothing)
+  // or without ModelDesk BIM's mark (MU102: unticking the mark changed nothing)
   function picOf(c) {
     if (!c || !c.pics || !local.set) return c && c.pic;
     return c.pics[(local.set.us ? "us" : "metric") + "|" + (local.set.mark ? "mark" : "plain")] || c.pic;
@@ -633,13 +633,13 @@
     // an empty project takes its units from a drawing standard, picked here
     const std = picked && picked.id === "new.empty" ? `<div class="np-row"><span>Standard</span><span class="np-seg">` +
       d.standards.map(([k, n]) => `<button class="${local.std === k ? "on" : ""}" data-std="${esc(k)}">${esc(n)}</button>`).join("") + `</span></div>` : "";
-    // one of CreaBIM's sets: its sizes, what it starts with, and the mark
+    // one of ModelDesk BIM's sets: its sizes, what it starts with, and the mark
     const seg = (what, v, label, on) => `<button class="${on ? "on" : ""}" data-set="${what}" data-v="${v}">${esc(label)}</button>`;
     const setRows = (c) => !c.set ? "" :
       `<div class="np-row"><span>Sizes</span><span class="np-seg">${seg("us", "", "Metric", !local.set.us)}${seg("us", "1", "US", local.set.us)}</span></div>` +
       `<div class="np-row stack"><span>Starts as</span><span class="np-seg">${seg("start", "empty", "Empty", local.set.start === "empty")}${seg("start", "starter", "Ridgeline", local.set.start === "starter")}${seg("start", "maple", "Maple Lane", local.set.start === "maple")}</span></div>` +
-      `<button class="np-tick ${local.set.mark ? "on" : ""}" data-set="mark" role="checkbox" aria-checked="${local.set.mark}" title="CreaBIM's mark, faint behind the drawings, and “Drawn in CreaBIM” in the title block. Untick to leave them off.">` +
-      `<span class="tp-box">${local.set.mark ? icon("check") : ""}</span><span>CreaBIM's mark on the sheets</span></button>`;
+      `<button class="np-tick ${local.set.mark ? "on" : ""}" data-set="mark" role="checkbox" aria-checked="${local.set.mark}" title="ModelDesk BIM's mark, faint behind the drawings, and “Drawn in ModelDesk BIM” in the title block. Untick to leave them off.">` +
+      `<span class="tp-box">${local.set.mark ? icon("check") : ""}</span><span>ModelDesk BIM's mark on the sheets</span></button>`;
     const prev = picked ? `<span class="np-pic${picked.pic ? " zoomable" : ""}"${picked.pic ? ` data-np="zoom" title="Look closer (Space)"` : ""}>${picked.pic ? `<img ${picked.set ? 'class="fit" ' : ""}decoding="sync" src="${esc(picOf(picked))}" alt="">` : icon(picked.icon)}</span><b>${esc(picked.title)}</b><span class="np-line">${esc(picked.line)}</span>` +
       (picked.pic ? `<button class="np-zoomhint" data-np="zoom" title="Look closer (Space)">${icon("zoom-in")}<span>Look closer</span><span class="np-key">Space</span></button>` : "") +
       std + setRows(picked) + `<div class="np-row"><span>Holds</span><span>${esc(picked.holds || "")}</span></div>` :
@@ -651,7 +651,7 @@
     const top = was && !fresh ? was.scrollTop : 0;
     const sideHtml = `${side}<span class="spacer"></span>` +
       `<button class="np-link" data-np="open">${icon("folder-open")}<span>Open a file…</span></button>` +
-      `<button class="np-link np-more" data-np="more"><span>More templates to download</span></button>`;
+      `<button class="np-link np-more" data-np="more"><span>More templates on CreaBIM's site</span></button>`;
     const bodyHtml =
       (src.items.length > 4 || local.find ? `<label class="np-find">${icon("search")}<input type="text" data-find placeholder="Find one" value="${esc(local.find || "")}"><i>${items.length} of ${src.items.length}</i></label>` : "") +
       `<div class="np-sub">${esc(src.sub || "")}</div>` +
@@ -829,16 +829,16 @@
   // outline marches, two strands weave, an orange dot pulses. Saved, the
   // weave closes, the nest fills, the dot turns green and the bird lands.
   function unsavedNest() {
-    const nest = "M130 52 C162 64 172 100 166 128 C160 156 146 166 142 190 L118 190 C114 166 98 156 94 128 C88 100 98 64 130 52 Z";
+    const nest = "M52 88 H130 V146 H52 Z";
     return `<svg class="nest" width="46" height="49" viewBox="0 -14 212 224" aria-hidden="true"><g transform="translate(9 4)">` +
-      `<path class="wm-branch" d="M26 52 H174"/><ellipse class="wm-shadow" cx="40" cy="46" rx="22" ry="3.5"/>` +
-      `<path class="wm-nest" d="${nest}"/><path class="wm-strand" d="M98 98 L164 124"/><path class="wm-strand s2" d="M96 132 L160 156"/>` +
+      `<path class="wm-branch" d="M15 152 H167 M33 152 V186 M149 152 V186"/><ellipse class="wm-shadow" cx="91" cy="84" rx="40" ry="3.5"/>` +
+      `<path class="wm-nest" d="${nest}"/><path class="wm-strand" d="M52 107 H130"/><path class="wm-strand s2" d="M52 127 H130"/>` +
       `<path class="wm-rim" d="${nest}"/><circle class="wm-dot" cx="184" cy="20" r="12"/>` +
-      `<g class="wm-bird"><path d="M44.5 8.0 C51.2 2.1 63.8 3.0 67.2 12.2 C69.7 18.9 66.4 24.8 63.0 29.0 C61.3 39.9 52.9 50.0 38.6 50.8 C32.8 51.3 27.7 50.0 23.5 48.3 L8.4 56.7 L16.8 43.3 C14.3 35.7 16.0 27.3 21.8 22.3 C27.7 17.2 37.8 14.7 44.5 8.0 Z"/><path d="M65.5 10.5 L80.6 16.4 L65.5 21.4 Z"/><circle class="wm-eye" cx="61.5" cy="11.4" r="2.8"/></g></g></svg>`;
+      `<g class="wm-bird"><path d="M36 80 L91 28 L146 80 Z"/><path d="M112 40 V26 H126 V58 Z"/><circle class="wm-eye" cx="91" cy="62" r="7"/></g></g></svg>`;
   }
 
   // A long file name in a card's title, shortened in the middle so its
-  // start and its extension stay: "Maple Lane House for…studio).creabim".
+  // start and its extension stay: "Maple Lane House for…studio).modeldesk".
   // The whole name is the title's hover text.
   function shortName(name, max = 44) {
     if (!name || name.length <= max) return name || "";
@@ -887,7 +887,7 @@
         dlg.classList.remove("unsaved");
         dlg.classList.add("saved", "closing");
         dlg.querySelector("h2").textContent = "Saved.";
-        dlg.querySelector(".cs-sub").innerHTML = `Everything is in <b>${esc(c.file)}</b>. Closing CreaBIM…`;
+        dlg.querySelector(".cs-sub").innerHTML = `Everything is in <b>${esc(c.file)}</b>. Closing ModelDesk BIM…`;
         const err = dlg.querySelector(".cs-err");
         if (err) err.remove();
       }
@@ -949,11 +949,11 @@
   // it asks; its lines are written in while the report is saved; its dot
   // turns green once saved.
   function reportTag() {
-    const nest = "M110 52 C142 64 152 100 146 128 C140 156 126 166 122 190 L98 190 C94 166 78 156 74 128 C68 100 78 64 110 52 Z";
+    const nest = "M32 88 H110 V146 H32 Z";
     return `<svg class="rpn" width="46" height="49" viewBox="0 -14 224 224" aria-hidden="true"><g transform="translate(9 4)">` +
-      `<path class="wm-branch" d="M26 52 H196"/>` +
-      `<path class="wm-nest" d="${nest}"/><path class="wm-strand" d="M78 98 L144 124"/><path class="wm-strand s2" d="M76 132 L140 156"/>` +
-      `<g class="wm-bird"><path d="M44.5 8.0 C51.2 2.1 63.8 3.0 67.2 12.2 C69.7 18.9 66.4 24.8 63.0 29.0 C61.3 39.9 52.9 50.0 38.6 50.8 C32.8 51.3 27.7 50.0 23.5 48.3 L8.4 56.7 L16.8 43.3 C14.3 35.7 16.0 27.3 21.8 22.3 C27.7 17.2 37.8 14.7 44.5 8.0 Z"/><path d="M65.5 10.5 L80.6 16.4 L65.5 21.4 Z"/><circle class="wm-eye" cx="61.5" cy="11.4" r="2.8"/></g>` +
+      `<path class="wm-branch" d="M0 152 H167 M16 152 V186 M148 152 V186 M148 152 V52 H182"/>` +
+      `<path class="wm-nest" d="${nest}"/><path class="wm-strand" d="M32 107 H110"/><path class="wm-strand s2" d="M32 127 H110"/>` +
+      `<g transform="translate(-20 0)"><g class="wm-bird"><path d="M36 80 L91 28 L146 80 Z"/><path d="M112 40 V26 H126 V58 Z"/><circle class="wm-eye" cx="91" cy="62" r="7"/></g></g>` +
       `<g class="rp-tag"><path class="rp-ink" d="M182 52 L182 66"/><path class="rp-paper" d="M160 66 L204 66 L204 130 L160 130 Z"/>` +
       `<path class="rp-ink rp-ln l1" d="M168 82 L196 82"/><path class="rp-ink rp-ln l2" d="M168 98 L192 98"/><path class="rp-ink rp-ln l3" d="M168 114 L188 114"/>` +
       `<circle class="rp-dot" cx="200" cy="66" r="9"/></g></g></svg>`;
@@ -964,7 +964,7 @@
     if (!dlg) {
       root.innerHTML = `<div class="cs rp asking" role="dialog" aria-modal="true" aria-labelledby="rp-t">` +
         `<div class="cs-body"><div class="cs-tile">${reportTag()}</div>` +
-        `<div><h2 id="rp-t">Report a problem</h2><div class="cs-sub">CreaBIM saves one file to attach to a GitHub issue or an email: what it did lately, the steps that were slow, any crash, your settings, your system and graphics card. Nothing is sent anywhere.</div>` +
+        `<div><h2 id="rp-t">Report a problem</h2><div class="cs-sub">ModelDesk BIM saves one file to attach to a bug report or an email: what it did lately, the steps that were slow, any crash, your settings, your system and graphics card. Nothing is sent anywhere.</div>` +
         `<button class="rp-tick" data-rp="tick" title="It helps rebuild the problem exactly, but it is your work: leave it off if it is private"><span class="rp-box"></span>Include the project as it is now</button></div></div>` +
         `<div class="cs-foot"><div class="bs">` +
         `<button class="cs-btn primary focus" data-rp="save" title="Pick where to save it (Enter)"><span class="spin"></span>${icon("save", "ic")}<span class="lbl tx">Save the report…</span></button>` +
@@ -982,7 +982,7 @@
     let err = dlg.querySelector(".cs-err");
     if (r.phase === "saved") {
       dlg.querySelector("h2").textContent = "Report saved.";
-      sub.innerHTML = `In <b>${esc(r.line)}</b>. Attach it to a GitHub issue or an email.`;
+      sub.innerHTML = `In <b>${esc(r.line)}</b>. Attach it to a bug report or an email.`;
     }
     if (r.phase === "failed") {
       if (!err) { err = document.createElement("div"); err.className = "cs-err"; dlg.querySelector(".cs-body").appendChild(err); }
@@ -1018,19 +1018,19 @@
 
   // ---- Mark moments (REV02): the export and import cards ----
 
-  const NEST_D = "M130 52 C162 64 172 100 166 128 C160 156 146 166 142 190 L118 190 C114 166 98 156 94 128 C88 100 98 64 130 52 Z";
-  const BIRD_D = `<path d="M44.5 8.0 C51.2 2.1 63.8 3.0 67.2 12.2 C69.7 18.9 66.4 24.8 63.0 29.0 C61.3 39.9 52.9 50.0 38.6 50.8 C32.8 51.3 27.7 50.0 23.5 48.3 L8.4 56.7 L16.8 43.3 C14.3 35.7 16.0 27.3 21.8 22.3 C27.7 17.2 37.8 14.7 44.5 8.0 Z" pathLength="1"/><path d="M65.5 10.5 L80.6 16.4 L65.5 21.4 Z" pathLength="1"/><circle class="wm-eye" cx="61.5" cy="11.4" r="2.8"/>`;
+  const NEST_D = "M52 88 H130 V146 H52 Z";
+  const BIRD_D = `<path d="M36 80 L91 28 L146 80 Z" pathLength="1"/><path d="M112 40 V26 H126 V58 Z" pathLength="1"/><circle class="wm-eye" cx="91" cy="62" r="7"/>`;
 
   // The woven mark of the cards (and the About lockup and the empty lists):
   // its parts move only by the classes it is given.
   function markSvg(cls, w) {
     const h = Math.round(w * 224 / 212);
     const twigs = /iAB/.test(cls)
-      ? `<path class="wm-twig t1" d="M112 120 L146 108"/><path class="wm-twig t2" d="M108 150 L150 140"/><path class="wm-twig t3" d="M116 88 L144 80"/>`
+      ? `<path class="wm-twig t1" d="M60 117 H104"/><path class="wm-twig t2" d="M72 137 H122"/><path class="wm-twig t3" d="M64 97 H112"/>`
       : "";
     return `<svg class="nest mkn ${cls}" width="${w}" height="${h}" viewBox="0 -14 212 224" aria-hidden="true"><g transform="translate(9 4)">` +
-      `<path class="wm-branch" d="M26 52 H174" pathLength="1"/><ellipse class="wm-shadow" cx="40" cy="46" rx="22" ry="3.5"/>` +
-      `<path class="wm-nest" d="${NEST_D}" pathLength="1"/><path class="wm-strand" d="M98 98 L164 124"/><path class="wm-strand s2" d="M96 132 L160 156"/>` +
+      `<path class="wm-branch" d="M15 152 H167 M33 152 V186 M149 152 V186" pathLength="1"/><ellipse class="wm-shadow" cx="91" cy="84" rx="40" ry="3.5"/>` +
+      `<path class="wm-nest" d="${NEST_D}" pathLength="1"/><path class="wm-strand" d="M52 107 H130"/><path class="wm-strand s2" d="M52 127 H130"/>` +
       `<path class="wm-rim" d="${NEST_D}"/>${twigs}<circle class="wm-dot" cx="184" cy="20" r="12"/><g class="wm-bird">${BIRD_D}</g></g></svg>`;
   }
 
@@ -1046,7 +1046,7 @@
   function markSub(m) {
     const exp = m.kind === "export";
     if (m.phase === "choose") return m.choices ? "Choose how it goes out, then where it is written." : "";
-    if (m.phase === "working") return exp ? "CreaBIM stays open while it works." : "Reading the file. Nothing in your project changes yet.";
+    if (m.phase === "working") return exp ? "ModelDesk BIM stays open while it works." : "Reading the file. Nothing in your project changes yet.";
     if (m.phase === "failed") return exp ? "Your project is as it was. Nothing was lost." : "Your project is as it was.";
     if (exp) {
       const what = m.files > 1 ? `${m.files} PDFs` : `<b title="${esc(m.file)}">${esc(shortName(m.file, 40))}</b>`;
@@ -1586,8 +1586,8 @@
     // About: the mark drawn as a pen sketch, then filled, the word fading
     // in beside it (Mark Moments REV02, C with A's word); once, as the page
     // opens. The word is the lockup's own, in the theme's logo colour.
-    if (src === "img/creabim-lockup.png" && url) {
-      return `<div class="about-lock" role="img" aria-label="CreaBIM">${markSvg(local.aboutPlay ? "aCA" : "still", 64)}` +
+    if (src === "img/modeldesk-lockup.png" && url) {
+      return `<div class="about-lock" role="img" aria-label="ModelDesk BIM">${markSvg(local.aboutPlay ? "aCA" : "still", 64)}` +
         `<span class="about-word" style="--word:url('${url}')"></span></div><div class="about-ver">${alt}</div>`;
     }
     // click a picture to see it as wide as the panel lets it, again to go back
@@ -1826,7 +1826,7 @@
       // the splash's shade over this band too (MU79)
       document.documentElement.classList.toggle("cb-dim", !!s.dim);
       if (s.theme) document.documentElement.dataset.theme = s.theme;
-      // which side the buttons sit in CreaBIM's own windows
+      // which side the buttons sit in ModelDesk BIM's own windows
       if (s.dir) document.documentElement.dataset.dir = s.dir;
       // the bands are drawn again as their state comes (the status bar's
       // clock, every second); one drawn between a press and its release

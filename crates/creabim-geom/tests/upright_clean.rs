@@ -196,10 +196,10 @@ fn the_pits_corners_meet_in_single_creases() {
 }
 
 /// Writes the terrain's mesh near the pit, and its 3D edges, for a
-/// picture of it (CREABIM_DUMP=path).
+/// picture of it (MODELDESK_DUMP=path).
 #[test]
 fn dump_for_a_picture() {
-    let Some(path) = std::env::var_os("CREABIM_DUMP") else {
+    let Some(path) = std::env::var_os("MODELDESK_DUMP") else {
         return;
     };
     let (m, ground) = model();
@@ -232,7 +232,7 @@ fn dump_for_a_picture() {
 
 #[test]
 fn print_the_bank_near_a_corner() {
-    if std::env::var_os("CREABIM_DUMP_BANK").is_none() {
+    if std::env::var_os("MODELDESK_DUMP_BANK").is_none() {
         return;
     }
     let (m, ground) = model();
@@ -248,12 +248,12 @@ fn print_the_bank_near_a_corner() {
 }
 
 /// The audit file's pit, its south edge upright, on the file's own
-/// surveyed ground (CREABIM_AUDIT=model.json, CREABIM_DUMP=out.json).
+/// surveyed ground (MODELDESK_AUDIT=model.json, MODELDESK_DUMP=out.json).
 #[test]
 fn dump_the_audit_pit() {
     let (Some(src), Some(out)) = (
-        std::env::var_os("CREABIM_AUDIT"),
-        std::env::var_os("CREABIM_DUMP"),
+        std::env::var_os("MODELDESK_AUDIT"),
+        std::env::var_os("MODELDESK_DUMP"),
     ) else {
         return;
     };
@@ -369,16 +369,16 @@ fn contours_stay_off_an_upright_cut() {
     );
 }
 
-/// Every pad, pit and trench of a site (CREABIM_SITE=model.json): where
+/// Every pad, pit and trench of a site (MODELDESK_SITE=model.json): where
 /// the 3D lines round it turn sharply (zigzag teeth) and how much contour
 /// lies stacked on its upright edges. Writes each work's mesh beside it
-/// for a picture (CREABIM_DUMP=folder).
+/// for a picture (MODELDESK_DUMP=folder).
 #[test]
 fn check_every_work_of_a_site() {
-    let Some(src) = std::env::var_os("CREABIM_SITE") else {
+    let Some(src) = std::env::var_os("MODELDESK_SITE") else {
         return;
     };
-    let dump = std::env::var_os("CREABIM_DUMP");
+    let dump = std::env::var_os("MODELDESK_DUMP");
     let m = Model::from_json(&std::fs::read_to_string(src).unwrap()).unwrap();
     let ground = m
         .iter()
@@ -510,12 +510,12 @@ fn check_every_work_of_a_site() {
 }
 
 /// The site plan's lines round each work of a site, for a picture:
-/// CREABIM_SITE=model.json CREABIM_PLAN=folder writes `<letter>.plan.json`.
+/// MODELDESK_SITE=model.json MODELDESK_PLAN=folder writes `<letter>.plan.json`.
 #[test]
 fn plan_of_every_work() {
     let (Some(src), Some(dir)) = (
-        std::env::var_os("CREABIM_SITE"),
-        std::env::var_os("CREABIM_PLAN"),
+        std::env::var_os("MODELDESK_SITE"),
+        std::env::var_os("MODELDESK_PLAN"),
     ) else {
         return;
     };
@@ -588,13 +588,13 @@ fn plan_of_every_work() {
     }
 }
 
-/// A section across a site, its lines for a picture: CREABIM_SITE=model.json
-/// CREABIM_SECTION="x0,y0,x1,y1,depth,out.json".
+/// A section across a site, its lines for a picture: MODELDESK_SITE=model.json
+/// MODELDESK_SECTION="x0,y0,x1,y1,depth,out.json".
 #[test]
 fn section_of_a_site() {
     let (Some(src), Some(spec)) = (
-        std::env::var_os("CREABIM_SITE"),
-        std::env::var("CREABIM_SECTION").ok(),
+        std::env::var_os("MODELDESK_SITE"),
+        std::env::var("MODELDESK_SECTION").ok(),
     ) else {
         return;
     };
@@ -625,12 +625,12 @@ fn section_of_a_site() {
 }
 
 /// The drawn ground's heights near a point, for checking its rim:
-/// CREABIM_SITE=model.json CREABIM_RIM="x,y0,y1".
+/// MODELDESK_SITE=model.json MODELDESK_RIM="x,y0,y1".
 #[test]
 fn ground_heights_along() {
     let (Some(src), Some(spec)) = (
-        std::env::var_os("CREABIM_SITE"),
-        std::env::var("CREABIM_RIM").ok(),
+        std::env::var_os("MODELDESK_SITE"),
+        std::env::var("MODELDESK_RIM").ok(),
     ) else {
         return;
     };
@@ -671,7 +671,7 @@ fn ground_heights_along() {
 
 #[test]
 fn ground_rim_heights() {
-    let Some(src) = std::env::var_os("CREABIM_SITE") else {
+    let Some(src) = std::env::var_os("MODELDESK_SITE") else {
         return;
     };
     let m = Model::from_json(&std::fs::read_to_string(src).unwrap()).unwrap();

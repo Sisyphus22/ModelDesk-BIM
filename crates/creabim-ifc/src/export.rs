@@ -36,7 +36,7 @@ pub enum IfcBody {
 impl Default for ExportOptions {
     fn default() -> Self {
         Self {
-            project_name: "CreaBIM Project".into(),
+            project_name: "ModelDesk BIM Project".into(),
             site_name: "Site".into(),
             building_name: "Building".into(),
             timestamp: "2026-01-01T00:00:00".into(),
@@ -1873,8 +1873,8 @@ pub fn export_ifc4_with(
          FILE_SCHEMA(('IFC4'));\n",
         string(&format!("{}.ifc", opts.project_name)),
         string(&opts.timestamp),
-        string(concat!("CreaBIM ", env!("CARGO_PKG_VERSION"))),
-        string("CreaBIM"),
+        string(concat!("ModelDesk BIM ", env!("CARGO_PKG_VERSION"))),
+        string("ModelDesk BIM"),
     );
     c.w.finish(&header)
 }

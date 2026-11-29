@@ -72,7 +72,7 @@ pub fn path() -> Option<std::path::PathBuf> {
     } else {
         var("XDG_STATE_HOME").or_else(|| var("HOME").map(|h| h.join(".local").join("state")))
     }?;
-    Some(base.join("CreaBIM").join("activity.log"))
+    Some(base.join("ModelDesk BIM").join("activity.log"))
 }
 
 fn open() -> Option<std::fs::File> {
@@ -103,9 +103,9 @@ pub fn start() {
             .map_or(0, |d| d.as_secs());
         let _ = writeln!(
             f,
-            "\n=== CreaBIM {} (build {}) started, unix time {secs} ===",
+            "\n=== ModelDesk BIM {} (build {}) started, unix time {secs} ===",
             env!("CARGO_PKG_VERSION"),
-            env!("CREABIM_COMMIT"),
+            env!("MODELDESK_COMMIT"),
         );
     }
     *log = Some(Log {

@@ -1,8 +1,8 @@
 name: Release
 
 # Builds the downloads when a version tag is pushed (v1.0.0, v1.0.1, ...).
-# Release name: "CreaBIM 1.0.0 · 2026-11-09" (the version and the day it was
-# tagged); files: CreaBIM-1.0.0-2026-11-09-<platform>.<ext>.
+# Release name: "ModelDesk BIM 1.0.0 · 2026-11-09" (the version and the day it was
+# tagged); files: ModelDeskBIM-1.0.0-2026-11-09-<platform>.<ext>.
 
 on:
   push:
@@ -55,10 +55,10 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          $name = "CreaBIM-${{ needs.meta.outputs.version }}-${{ needs.meta.outputs.date }}-windows-x64"
+          $name = "ModelDeskBIM-${{ needs.meta.outputs.version }}-${{ needs.meta.outputs.date }}-windows-x64"
           New-Item -ItemType Directory -Force $name | Out-Null
-          Copy-Item target/release/creabim-app.exe "$name/CreaBIM.exe"
-          Copy-Item target/release/creabim.exe "$name/creabim-cli.exe"
+          Copy-Item target/release/modeldesk-bim.exe "$name/ModelDeskBIM.exe"
+          Copy-Item target/release/modeldesk.exe "$name/modeldesk-cli.exe"
           Copy-Item LICENSE, README.md "$name/"
           Copy-Item docs/RELEASE_README.txt "$name/READ ME FIRST.txt"
           Compress-Archive -Path $name -DestinationPath "$name.zip"
@@ -69,8 +69,8 @@ jobs:
         with:
           name: windows
           path: |
-            CreaBIM-*.zip
-            CreaBIM-*-setup.exe
+            ModelDeskBIM-*.zip
+            ModelDeskBIM-*-setup.exe
 
   linux:
     name: Linux
@@ -86,10 +86,10 @@ jobs:
       - run: cargo build --release -p creabim-app -p creabim-cli
       - name: Package
         run: |
-          name="CreaBIM-${{ needs.meta.outputs.version }}-${{ needs.meta.outputs.date }}-linux-x64"
+          name="ModelDeskBIM-${{ needs.meta.outputs.version }}-${{ needs.meta.outputs.date }}-linux-x64"
           mkdir -p "$name"
-          cp target/release/creabim-app "$name/creabim"
-          cp target/release/creabim "$name/creabim-cli"
+          cp target/release/modeldesk-bim "$name/modeldesk-bim"
+          cp target/release/modeldesk "$name/modeldesk-cli"
           cp LICENSE README.md "$name/"
           cp docs/RELEASE_README.txt "$name/READ ME FIRST.txt"
           tar czf "$name.tar.gz" "$name"
@@ -99,7 +99,7 @@ jobs:
           DATE: ${{ needs.meta.outputs.date }}
         run: |
           bash packaging/linux/make-deb.sh "$VERSION" "$DATE" target/release \
-            "CreaBIM-${VERSION}-${DATE}-linux-x64.deb"
+            "ModelDeskBIM-${VERSION}-${DATE}-linux-x64.deb"
       - name: RPM package
         env:
           VERSION: ${{ needs.meta.outputs.version }}
@@ -107,14 +107,14 @@ jobs:
         run: |
           sudo apt-get install -y rpm
           bash packaging/linux/make-rpm.sh "$VERSION" "$DATE" target/release \
-            "CreaBIM-${VERSION}-${DATE}-linux-x64.rpm"
+            "ModelDeskBIM-${VERSION}-${DATE}-linux-x64.rpm"
       - uses: actions/upload-artifact@v4
         with:
           name: linux
           path: |
-            CreaBIM-*.tar.gz
-            CreaBIM-*.deb
-            CreaBIM-*.rpm
+            ModelDeskBIM-*.tar.gz
+            ModelDeskBIM-*.deb
+            ModelDeskBIM-*.rpm
 
   macos:
     name: macOS (universal)
@@ -135,12 +135,12 @@ jobs:
           cargo build --release --target x86_64-apple-darwin -p creabim-app -p creabim-cli
           cargo build --release --target aarch64-apple-darwin -p creabim-app -p creabim-cli
           mkdir -p target/release-macos-universal
-          lipo -create target/x86_64-apple-darwin/release/creabim-app \
-            target/aarch64-apple-darwin/release/creabim-app \
-            -output target/release-macos-universal/creabim-app
-          lipo -create target/x86_64-apple-darwin/release/creabim \
-            target/aarch64-apple-darwin/release/creabim \
-            -output target/release-macos-universal/creabim
+          lipo -create target/x86_64-apple-darwin/release/modeldesk-bim \
+            target/aarch64-apple-darwin/release/modeldesk-bim \
+            -output target/release-macos-universal/modeldesk-bim
+          lipo -create target/x86_64-apple-darwin/release/modeldesk \
+            target/aarch64-apple-darwin/release/modeldesk \
+            -output target/release-macos-universal/modeldesk
       - name: Create disk image
         env:
           VERSION: ${{ needs.meta.outputs.version }}
@@ -148,11 +148,11 @@ jobs:
         run: |
           df -h . /tmp
           bash packaging/macos/make-dmg.sh "$VERSION" "$DATE" target/release-macos-universal \
-            "CreaBIM-${VERSION}-${DATE}-macos-universal.dmg"
+            "ModelDeskBIM-${VERSION}-${DATE}-macos-universal.dmg"
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: CreaBIM-*.dmg
+          path: ModelDeskBIM-*.dmg
 
   publish:
     name: Draft the release
@@ -171,16 +171,16 @@ jobs:
       - name: Release notes
         run: |
           cat > notes.md <<NOTES
-          CreaBIM ${{ needs.meta.outputs.version }}, released ${{ needs.meta.outputs.date }}.
+          ModelDesk BIM ${{ needs.meta.outputs.version }}, released ${{ needs.meta.outputs.date }}.
 
           Free and open-source BIM modeller: one model for 3D, plans, sections, sheets, schedules, quantities and IFC. Works offline, with no account.
 
           ## Downloads
-          - **Windows:** run the \`-setup.exe\` to install (no administrator rights needed; uninstall from Settings › Apps), or unzip the \`.zip\` and run \`CreaBIM.exe\`. If Windows warns about an unknown publisher, choose *More info*, then *Run anyway*.
-          - **Ubuntu:** install the \`.deb\` with \`sudo apt install ./CreaBIM-*-linux-x64.deb\`; launch CreaBIM from your applications menu.
-          - **Fedora and RHEL 10** (glibc 2.35 or later; not RHEL 9): install the \`.rpm\` with \`sudo dnf install ./CreaBIM-*-linux-x64.rpm\`; launch CreaBIM from your applications menu.
-          - **Other Linux distributions:** untar the \`.tar.gz\` and run \`./creabim\` (needs WebKitGTK 4.1 and GTK 3).
-          - **macOS:** open the universal \`.dmg\` and drag CreaBIM to Applications. The app isn't code-signed or notarized yet, so the first time macOS refuses to open it: open *System Settings › Privacy & Security* and choose *Open Anyway*.
+          - **Windows:** run the \`-setup.exe\` to install (no administrator rights needed; uninstall from Settings › Apps), or unzip the \`.zip\` and run \`ModelDeskBIM.exe\`. If Windows warns about an unknown publisher, choose *More info*, then *Run anyway*.
+          - **Ubuntu:** install the \`.deb\` with \`sudo apt install ./ModelDeskBIM-*-linux-x64.deb\`; launch ModelDesk BIM from your applications menu.
+          - **Fedora and RHEL 10** (glibc 2.35 or later; not RHEL 9): install the \`.rpm\` with \`sudo dnf install ./ModelDeskBIM-*-linux-x64.rpm\`; launch ModelDesk BIM from your applications menu.
+          - **Other Linux distributions:** untar the \`.tar.gz\` and run \`./modeldesk-bim\` (needs WebKitGTK 4.1 and GTK 3).
+          - **macOS:** open the universal \`.dmg\` and drag ModelDesk BIM to Applications. The app isn't code-signed or notarized yet, so the first time macOS refuses to open it: open *System Settings › Privacy & Security* and choose *Open Anyway*.
           - Check a download against \`SHA256SUMS.txt\`.
 
           ## Status
@@ -191,5 +191,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ needs.meta.outputs.tag }}" dist/* \
-            --title "CreaBIM ${{ needs.meta.outputs.version }} · ${{ needs.meta.outputs.date }}" \
+            --title "ModelDesk BIM ${{ needs.meta.outputs.version }} · ${{ needs.meta.outputs.date }}" \
             --notes-file notes.md --draft

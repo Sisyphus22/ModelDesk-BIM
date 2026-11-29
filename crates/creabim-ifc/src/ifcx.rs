@@ -256,7 +256,7 @@ pub fn export_ifcx_with(model: &Model, tick: creabim_core::progress::Tick) -> St
             "id": "creabim-export.ifcx",
             "ifcxVersion": "ifcx_alpha",
             "dataVersion": "1.0.0",
-            "author": concat!("CreaBIM ", env!("CARGO_PKG_VERSION")),
+            "author": concat!("ModelDesk BIM ", env!("CARGO_PKG_VERSION")),
             "timestamp": today(),
         },
         "imports": [
@@ -727,7 +727,7 @@ pub fn import_ifcx(json: &str) -> Result<ImportResult, ImportError> {
     };
     if schema != "ifcx_alpha" {
         r.warnings.add(format!(
-            "ifcxVersion {schema:?} is not the alpha CreaBIM reads; trying anyway"
+            "ifcxVersion {schema:?} is not the alpha ModelDesk BIM reads; trying anyway"
         ));
     }
     let names = |v: Option<&J>| -> IndexMap<String, Option<String>> {
@@ -1075,7 +1075,7 @@ impl Builder {
                     spaces += 1;
                 } else if !o.class.starts_with("IfcBuilding") {
                     self.warnings.add(format!(
-                        "{} {name:?} has no geometry CreaBIM can read",
+                        "{} {name:?} has no geometry ModelDesk BIM can read",
                         o.class
                     ));
                 }
@@ -1273,7 +1273,7 @@ impl Builder {
         }
         if spaces > 0 {
             self.warnings.add(format!(
-                "{spaces} spaces have no flat outline CreaBIM can read and were left out"
+                "{spaces} spaces have no flat outline ModelDesk BIM can read and were left out"
             ));
         }
     }

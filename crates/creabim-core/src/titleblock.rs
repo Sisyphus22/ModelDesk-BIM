@@ -581,7 +581,12 @@ pub fn standard_strip() -> SheetTemplate {
         text(DVec2::new(r - 3.0, 35.0), 2.0, "REV", End),
         text(DVec2::new(r - 3.0, 25.0), 4.0, "{rev}", End),
         rule(DVec2::new(l, 17.0), DVec2::new(r, 17.0)),
-        text(DVec2::new(l + 9.0, 13.5), 2.0, "Drawn in CreaBIM", Start),
+        text(
+            DVec2::new(l + 9.0, 13.5),
+            2.0,
+            "Drawn in ModelDesk BIM",
+            Start,
+        ),
     ];
     items.extend(woven_mark(DVec2::new(l + 5.0, 13.5), 4.6));
     SheetTemplate {

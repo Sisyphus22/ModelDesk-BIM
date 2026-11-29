@@ -13,7 +13,7 @@ The 3D view can show the model as lines, as shaded surfaces, in a drawing style,
 | 1 | **X-ray** | See through walls and slabs, in the Line and Solid looks |
 | 2 | **Line** | Edges only: *Hidden line* (white surfaces and their visible edges, like a drawing) or *Wireframe* (every edge, the hidden ones too) |
 | 3 | **Solid** | Shaded surfaces in their materials' colours: *Shaded* or *Shaded with edges* |
-| 4 | **Style** | A drawing style: *Toon*, *Clay*, *Line and wash*, *Watercolour* or *Sketch* |
+| 4 | **Style** | A drawing style: *Toon*, *Clay*, *Line and wash*, *Watercolour*, *Sketch*, *Illustration*, *Ink*, *Marker*, *Comic*, *Blueprint* or *Balsa model* |
 | 5 | **Rendered** | Lit by the sun and the sky: *Quick*, *Quick with reflections* or *Photoreal* |
 
 Each button shows the look of its kind you used last. The small arrow beside the lit button lists its looks, so *Hidden line* and *Wireframe* are one click apart.
@@ -36,7 +36,14 @@ Further down, **Output** keeps a render.
 
 - **Hidden** (Line): *Hide the back* gives hidden line; off, wireframe.
 - **Edges** (Solid): *Drawn over* draws every edge over the shaded surfaces.
-- **Style**: the drawing style the *Style* button shows.
+- **Style**: the drawing style the *Style* button shows:
+  - *Illustration*: flat colour, one crisp shadow and fine ink lines, like a printed plate;
+  - *Ink*: black ink on white paper, with solid shadows and hatching;
+  - *Marker*: felt marker strokes with a thin pen line;
+  - *Comic*: strong colour, halftone dots and heavy lines;
+  - *Blueprint*: white lines on blue, with hatched shade;
+  - *Balsa model*: a model cut from balsa on a cork base;
+  - and *Toon*, *Clay*, *Line and wash*, *Watercolour* and *Sketch*.
 - **Renderer**: *Quick* (sun and sky, soft shadows, darker corners) or *Photoreal* (real light, bounced). **Reflect** › *Glass, metal* makes them reflect the scene in Quick.
 - **Overlay** › *Grids, levels*: grid bubbles, levels and dimensions over a Style or Rendered look. Saved images leave them out.
 

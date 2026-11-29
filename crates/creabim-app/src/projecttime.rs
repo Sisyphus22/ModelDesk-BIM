@@ -2,8 +2,8 @@
 //! the work on a project took, by work stage and by what was being done,
 //! against each stage's fee and hours budget.
 //!
-//! Kept beside the project in a file of its own (`<name>.creabim-time`),
-//! never inside the `.creabim` and never in an IFC export, so sending the
+//! Kept beside the project in a file of its own (`<name>.modeldesk-time`),
+//! never inside the `.modeldesk` and never in an IFC export, so sending the
 //! project to a client never sends the hours and rates (decision 3). It is
 //! off until switched on for a project. Nothing here touches the network.
 //!
@@ -731,20 +731,23 @@ impl TimeBook {
     }
 }
 
-/// Where a project's time book is kept: beside it, `<name>.creabim-time`.
+/// Where a project's time book is kept: beside it, `<name>.modeldesk-time`.
 pub fn book_path(project: &str) -> Option<std::path::PathBuf> {
     if project.trim().is_empty() {
         return None;
     }
     let p = std::path::Path::new(project);
     let stem = p.file_stem()?.to_string_lossy().to_string();
-    Some(p.with_file_name(format!("{stem}.creabim-time")))
+    Some(p.with_file_name(format!("{stem}.modeldesk-time")))
 }
 
 /// Read a project's time book; none when it has none yet.
 pub fn load(project: &str) -> Option<TimeBook> {
     let path = book_path(project)?;
-    let text = std::fs::read_to_string(path).ok()?;
+    // a project from CreaBIM keeps its time in a .creabim-time
+    let text = std::fs::read_to_string(&path)
+        .or_else(|_| std::fs::read_to_string(path.with_extension("creabim-time")))
+        .ok()?;
     serde_json::from_str(&text).ok()
 }
 
@@ -762,7 +765,7 @@ pub fn store(project: &str, book: &TimeBook) -> Result<(), String> {
     }
     let text = serde_json::to_string_pretty(book).map_err(|e| e.to_string())?;
     // written aside then moved over, so a crash never leaves half a file
-    let tmp = path.with_extension("creabim-time.tmp");
+    let tmp = path.with_extension("modeldesk-time.tmp");
     std::fs::write(&tmp, text).map_err(|e| e.to_string())?;
     std::fs::rename(&tmp, &path).map_err(|e| e.to_string())
 }
@@ -1203,8 +1206,8 @@ mod tests {
 
     #[test]
     fn the_book_lives_beside_the_project_and_round_trips() {
-        let p = book_path("C:/jobs/Maple Lane.creabim").unwrap();
-        assert!(p.to_string_lossy().ends_with("Maple Lane.creabim-time"));
+        let p = book_path("C:/jobs/Maple Lane.modeldesk").unwrap();
+        assert!(p.to_string_lossy().ends_with("Maple Lane.modeldesk-time"));
         let mut b = TimeBook::new(Scheme::Aia);
         b.tracking = Tracking::Auto;
         b.entries.push(Entry::manual(10, 0, 1, "Ana"));

@@ -1,4 +1,4 @@
-"""Read saved CreaBIM projects without modifying them."""
+"""Read saved ModelDesk BIM projects without modifying them."""
 
 import json
 import sqlite3
@@ -7,17 +7,17 @@ from pathlib import Path
 
 def _open_project(path):
     path = Path(path).expanduser().resolve(strict=True)
-    if not path.is_file() or path.suffix.lower() != '.creabim':
-        raise ValueError('Expected an existing .creabim project file')
+    if not path.is_file() or path.suffix.lower() not in ('.modeldesk', '.creabim'):
+        raise ValueError('Expected an existing .modeldesk project file')
     db = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
     try:
         db.execute('BEGIN')
         app_id = db.execute('PRAGMA application_id').fetchone()[0]
         version = db.execute('PRAGMA user_version').fetchone()[0]
         if app_id != 0x43524249:
-            raise ValueError('Not a CreaBIM project')
+            raise ValueError('Not a ModelDesk BIM project')
         if version != 1:
-            raise ValueError(f'Unsupported CreaBIM project format version: {version}')
+            raise ValueError(f'Unsupported ModelDesk BIM project format version: {version}')
         return db
     except Exception:
         db.close()

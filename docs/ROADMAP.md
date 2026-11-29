@@ -1,10 +1,10 @@
-# CreaBIM roadmap
+# ModelDesk BIM roadmap
 
-What is planned for CreaBIM, in rough order. [KNOWN_GAPS.md](KNOWN_GAPS.md) lists what doesn't work yet; this page lists what is coming. Plans change with feedback: open a Discussion or an issue to argue for something.
+What is planned for ModelDesk BIM, in rough order. [KNOWN_GAPS.md](KNOWN_GAPS.md) lists what doesn't work yet; this page lists what is coming. Plans change with feedback: open a Discussion or an issue to argue for something.
 
 ## Principles
 
-- **Free, open source and offline:** CreaBIM runs on your computer, with no account, no subscription and no paid services.
+- **Free, open source and offline:** ModelDesk BIM runs on your computer, with no account, no subscription and no paid services.
 - **One model, every drawing:** plans, sections, elevations, sheets, schedules, quantities and IFC all come from the same model.
 - **Open formats first:** IFC in and out; DXF, glTF and FreeCAD exchange.
 

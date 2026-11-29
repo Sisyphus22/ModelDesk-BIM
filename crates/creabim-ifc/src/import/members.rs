@@ -97,8 +97,8 @@ impl Importer<'_> {
             Err(err) => {
                 self.note(
                     id,
-                    "members whose CreaBIM definition could not be read were read from their shape",
-                    format!("has a CreaBIM definition that could not be read ({err})"),
+                    "members whose ModelDesk BIM definition could not be read were read from their shape",
+                    format!("has a ModelDesk BIM definition that could not be read ({err})"),
                 );
                 return None;
             }

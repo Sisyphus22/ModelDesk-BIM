@@ -1,6 +1,6 @@
 //! Templates: a project kept as a start for new ones (Templates in the
 //! app, REV05). A template is an ordinary project file ending
-//! `.creabim-template`; it always opens as a new, unsaved project, so the
+//! `.modeldesk-template`; it always opens as a new, unsaved project, so the
 //! template itself is never changed. The user's own are kept in one
 //! folder, `Documents/CreaBIM/Templates`.
 
@@ -9,7 +9,7 @@ use creabim_core::{Document, ElementKind, Model, Transaction};
 use std::path::{Path, PathBuf};
 
 /// A template file's ending.
-pub(crate) const EXT: &str = "creabim-template";
+pub(crate) const EXT: &str = "modeldesk-template";
 
 /// One of the user's templates: its name (the file's, without its
 /// ending), its file, and when it was saved.
@@ -24,11 +24,11 @@ pub(crate) struct Template {
 /// (the Documents folder as this machine has it, in OneDrive when it has
 /// been moved there), else beside the app's settings.
 pub(crate) fn templates_dir() -> PathBuf {
-    if let Some(d) = std::env::var_os("CREABIM_TEMPLATES") {
+    if let Some(d) = std::env::var_os("MODELDESK_TEMPLATES") {
         return PathBuf::from(d);
     }
     match documents_dir().or_else(crate::files::settings_dir) {
-        Some(d) => d.join("CreaBIM").join("Templates"),
+        Some(d) => d.join("ModelDesk BIM").join("Templates"),
         None => PathBuf::from("Templates"),
     }
 }
@@ -100,7 +100,9 @@ pub(crate) fn list(dir: &Path) -> Vec<Template> {
         .filter_map(|f| {
             let path = f.path();
             path.extension()
-                .is_some_and(|x| x.eq_ignore_ascii_case(EXT))
+                .is_some_and(|x| {
+                    x.eq_ignore_ascii_case(EXT) || x.eq_ignore_ascii_case("creabim-template")
+                })
                 .then(|| Template {
                     name: path
                         .file_stem()
@@ -443,7 +445,7 @@ impl CreaBimApp {
         });
         let img = last?;
         let tmp = std::env::temp_dir().join(format!(
-            "creabim-template-picture-{}.png",
+            "modeldesk-template-picture-{}.png",
             std::process::id()
         ));
         img.save_png(&tmp).ok()?;
@@ -460,7 +462,7 @@ impl CreaBimApp {
         match creabim_store::load(path) {
             Ok(doc) => {
                 // a name of its own and no file yet: Save asks where
-                self.path = format!("{name}.creabim");
+                self.path = format!("{name}.modeldesk");
                 self.load_model(doc.model().clone());
                 self.status = format!(
                     "A new project from the template \"{name}\". The template itself is unchanged."
@@ -979,11 +981,11 @@ mod tests {
     #[test]
     fn a_template_keeps_the_project_without_the_jobs_details_and_opens_as_a_new_one() {
         let dir =
-            std::env::temp_dir().join(format!("creabim-template-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("modeldesk-template-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let mut app = super::super::test_app();
-        app.path = "Garden Lane house.creabim".into();
+        app.path = "Garden Lane house.modeldesk".into();
         // a job with a client and an address
         let details = |p: &mut creabim_core::project::ProjectInfo| {
             p.client = "Mrs Example".into();
@@ -1016,7 +1018,7 @@ mod tests {
         assert!(had > 0);
 
         app.save_template_to(&dir.join("Office standard"));
-        let file = dir.join("Office standard.creabim-template");
+        let file = dir.join("Office standard.modeldesk-template");
         assert!(file.exists(), "{}", app.status);
         assert_eq!(
             list(&dir)
@@ -1026,7 +1028,7 @@ mod tests {
             vec!["Office standard"]
         );
         // the project it was saved from is as it was
-        assert_eq!(app.path, "Garden Lane house.creabim");
+        assert_eq!(app.path, "Garden Lane house.modeldesk");
         assert_eq!(
             app.doc.model().project_info().unwrap().1.client,
             "Mrs Example"
@@ -1035,7 +1037,7 @@ mod tests {
         // opened, it is a new project with no file yet, the building and
         // its name kept, the job's client and address gone
         app.open_template(&file.to_string_lossy());
-        assert_eq!(app.path, "Office standard.creabim");
+        assert_eq!(app.path, "Office standard.modeldesk");
         assert!(!Path::new(&app.path).exists());
         assert_eq!(walls(app.doc.model()), had);
         let info = app.doc.model().project_info().unwrap().1.clone();
@@ -1050,9 +1052,9 @@ mod tests {
         assert!(!app.doc.can_undo(), "a template carries no history");
 
         // what is not a template says so and changes nothing
-        std::fs::write(dir.join("broken.creabim-template"), b"not a project").unwrap();
+        std::fs::write(dir.join("broken.modeldesk-template"), b"not a project").unwrap();
         let before = app.path.clone();
-        app.open_template(&dir.join("broken.creabim-template").to_string_lossy());
+        app.open_template(&dir.join("broken.modeldesk-template").to_string_lossy());
         assert!(
             app.status.starts_with("Could not open the template"),
             "{}",
@@ -1154,7 +1156,7 @@ mod tests {
             .filter(|e| matches!(e.kind, ElementKind::TextStyle(_)))
             .count();
         let had_walls = walls(job.doc.model());
-        job.apply_template_look(&dir.join("Office.creabim-template").to_string_lossy());
+        job.apply_template_look(&dir.join("Office.modeldesk-template").to_string_lossy());
         let after = job
             .doc
             .model()
@@ -1188,8 +1190,8 @@ mod tests {
             before
         );
         // applied twice, the second changes nothing
-        job.apply_template_look(&dir.join("Office.creabim-template").to_string_lossy());
-        job.apply_template_look(&dir.join("Office.creabim-template").to_string_lossy());
+        job.apply_template_look(&dir.join("Office.modeldesk-template").to_string_lossy());
+        job.apply_template_look(&dir.join("Office.modeldesk-template").to_string_lossy());
         assert!(job.status.contains("nothing changed"), "{}", job.status);
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -1205,7 +1207,7 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let mut app = super::super::test_app();
         app.save_template_to(&dir.join("With picture"));
-        let file = dir.join("With picture.creabim-template");
+        let file = dir.join("With picture.modeldesk-template");
         // none of its own until one is set; the file opens either way
         creabim_store::set_picture(&file, "data:image/png;base64,AAAA").unwrap();
         assert_eq!(

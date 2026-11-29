@@ -666,7 +666,7 @@ impl CreaBimApp {
         // on a thread of its own before the window, so it is ready by now
         app.load_model(appmenu::opening_house());
         app.status = STARTER_LOADED.into();
-        // `creabim-app house.creabim` opens that file instead
+        // `creabim-app house.modeldesk` opens that file instead
         let surveys = |a: &String| groundui::is_survey_file(a);
         if let Some(path) = launch_file(std::env::args().skip(1).filter(|a| !surveys(a))) {
             app.open_path(&path);
@@ -786,7 +786,7 @@ impl CreaBimApp {
             plane_pick: None,
             mod_focus: None,
             extrude_distance: 1.0,
-            path: "project.creabim".into(),
+            path: "project.modeldesk".into(),
             saved_revision: None,
             saved_mark: (0, None),
             title: String::new(),
@@ -1091,8 +1091,8 @@ impl CreaBimApp {
             self.mark_saved();
             return Ok(());
         }
-        if !self.path.to_ascii_lowercase().ends_with(".creabim") {
-            self.path = with_extension(&self.path, "creabim");
+        if !crate::files::is_native(&self.path) {
+            self.path = with_extension(&self.path, "modeldesk");
         }
         creabim_store::save(&self.path, &self.doc).map_err(|e| e.to_string())?;
         let path = self.path.clone();
@@ -1176,7 +1176,7 @@ impl CreaBimApp {
             let what = kind_word(&e.kind);
             crate::props::empty(
                 ui,
-                format!("A {what} stays in CreaBIM: IFC files hold the building, not its drawings and settings."),
+                format!("A {what} stays in ModelDesk BIM: IFC files hold the building, not its drawings and settings."),
             );
             return;
         }
@@ -1185,7 +1185,7 @@ impl CreaBimApp {
             .map_or_else(|| e.ifc_class().to_string(), |t| t.ifc.class.clone());
         let guid = e.id.ifc_guid();
         // where it sits: the names the export gives, and its storey
-        let names = creabim_ifc::ExportOptions::for_model(model, "CreaBIM Project");
+        let names = creabim_ifc::ExportOptions::for_model(model, "ModelDesk BIM Project");
         let level = match &e.kind {
             ElementKind::Opening(o) => model
                 .get(o.host)
@@ -1316,7 +1316,7 @@ impl CreaBimApp {
             crate::props::fold(ui, open, |ui| {
                 crate::props::plain_note(
                     ui,
-                    "As the file wrote them. CreaBIM doesn't use these; it carries them and writes them back on export.",
+                    "As the file wrote them. ModelDesk BIM doesn't use these; it carries them and writes them back on export.",
                 );
                 if !kept_rows.is_empty() {
                     crate::props::read_rows(ui, &kept_rows);
@@ -15788,7 +15788,7 @@ fn modifier_help(k: &creabim_core::ModifierKind) -> &'static str {
     }
 }
 
-/// With CREABIM_PERF set, how long a frame (or a part of one) took, on
+/// With MODELDESK_PERF set, how long a frame (or a part of one) took, on
 /// stderr, when it took more than 8 ms (MU37: the Profile view felt late).
 ///
 /// Steps nest: one timed inside another is taken off the outer one's own
@@ -15812,10 +15812,10 @@ impl Drop for Perf {
         crate::actlog::slow(self.1, ms);
         crate::actlog::step_close(self.2, self.1, ms);
         static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if *ON.get_or_init(|| std::env::var_os("CREABIM_PERF").is_some()) {
+        if *ON.get_or_init(|| std::env::var_os("MODELDESK_PERF").is_some()) {
             static MIN: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
             let min = *MIN.get_or_init(|| {
-                std::env::var("CREABIM_PERF_MS")
+                std::env::var("MODELDESK_PERF_MS")
                     .ok()
                     .and_then(|v| v.parse().ok())
                     .unwrap_or(8.0)
@@ -16589,7 +16589,7 @@ impl eframe::App for CreaBimApp {
             ctx.show_viewport_immediate(
                 egui::ViewportId::from_hash_of("creabim_plan"),
                 egui::ViewportBuilder::default()
-                    .with_title("CreaBIM · Plan")
+                    .with_title("ModelDesk BIM · Plan")
                     .with_inner_size([760.0, 560.0]),
                 |ui, _class| {
                     egui::CentralPanel::default().show(ui, |ui| {
@@ -16836,23 +16836,22 @@ fn face_triangles(mesh: &creabim_core::EditMesh, face: usize) -> std::ops::Range
 }
 
 /// The project's name without its ending, to name what is exported from
-/// it. Only the ending goes (and `.creabim` before `.json`): a name with
-/// dots of its own, as `House-1.1.1-test.creabim`, keeps them, where
+/// it. Only the ending goes (and `.modeldesk` before `.json`): a name with
+/// dots of its own, as `House-1.1.1-test.modeldesk`, keeps them, where
 /// cutting at the first dot suggested `House-1.ifc` (discussion 17).
 fn stem(path: &str) -> String {
     let name = std::path::Path::new(path)
         .file_stem()
         .map(|s| s.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let name = match name.len().checked_sub(".creabim".len()) {
-        Some(at)
-            if at > 0
-                && name.is_char_boundary(at)
-                && name[at..].eq_ignore_ascii_case(".creabim") =>
-        {
-            name[..at].to_string()
-        }
-        _ => name,
+    let ending = [".modeldesk", ".creabim"].iter().find_map(|ending| {
+        let at = name.len().checked_sub(ending.len())?;
+        (at > 0 && name.is_char_boundary(at) && name[at..].eq_ignore_ascii_case(ending))
+            .then_some(at)
+    });
+    let name = match ending {
+        Some(at) => name[..at].to_string(),
+        None => name,
     };
     if name.is_empty() {
         "project".to_string()
@@ -16983,17 +16982,23 @@ mod stem_tests {
 
     #[test]
     fn an_export_keeps_the_dots_of_the_projects_name() {
-        assert_eq!(stem("CreaBIM-1.1.1-test.creabim"), "CreaBIM-1.1.1-test");
+        assert_eq!(
+            stem("ModelDesk-BIM-1.1.1-test.modeldesk"),
+            "ModelDesk-BIM-1.1.1-test"
+        );
+        assert_eq!(stem("house.modeldesk"), "house");
+        assert_eq!(stem("house.modeldesk.json"), "house");
+        // a project from CreaBIM, which this program comes from
         assert_eq!(stem("house.creabim"), "house");
         assert_eq!(stem("house.creabim.json"), "house");
-        assert_eq!(stem("house v2.1.CREABIM.json"), "house v2.1");
+        assert_eq!(stem("house v2.1.MODELDESK.json"), "house v2.1");
         assert_eq!(stem("from revit 2.4.ifc"), "from revit 2.4");
         assert_eq!(stem("untitled"), "untitled");
         assert_eq!(stem(""), "project");
-        let out = with_extension("C:/work/CreaBIM-1.1.1-test.creabim", "ifc");
-        assert!(out.ends_with("CreaBIM-1.1.1-test.ifc"), "{out}");
+        let out = with_extension("C:/work/ModelDesk-BIM-1.1.1-test.modeldesk", "ifc");
+        assert!(out.ends_with("ModelDesk-BIM-1.1.1-test.ifc"), "{out}");
         // a sheet's or schedule's own name still goes after the project's
-        let out = with_extension("C:/work/a.b.creabim", "A-101.svg");
+        let out = with_extension("C:/work/a.b.modeldesk", "A-101.svg");
         assert!(out.ends_with("a.b.A-101.svg"), "{out}");
     }
 }
@@ -17148,10 +17153,10 @@ fn window_title(path: &str, unsaved: bool) -> String {
     // a build being worked on says so in full: which version it leads to
     // (MU39: 1.0 showed while 1.0.1 was out and the next one in hand)
     let app = match version.split('.').collect::<Vec<_>>().as_slice() {
-        _ if version.contains('-') => format!("CreaBIM {version}"),
-        ["0", minor, ..] => format!("CreaBIM 0.{minor} beta"),
-        [major, minor, ..] => format!("CreaBIM {major}.{minor}"),
-        _ => "CreaBIM".to_string(),
+        _ if version.contains('-') => format!("ModelDesk BIM {version}"),
+        ["0", minor, ..] => format!("ModelDesk BIM 0.{minor} beta"),
+        [major, minor, ..] => format!("ModelDesk BIM {major}.{minor}"),
+        _ => "ModelDesk BIM".to_string(),
     };
     format!("{}{name} — {app}", if unsaved { "• " } else { "" })
 }
@@ -17338,7 +17343,7 @@ fn ifc_sets(
     let unset = |names: &[&str]| -> Vec<ReadRow> {
         names
             .iter()
-            .map(|n| ReadRow::new(*n, Read::Unset, "Not tracked by CreaBIM yet"))
+            .map(|n| ReadRow::new(*n, Read::Unset, "Not tracked by ModelDesk BIM yet"))
             .collect()
     };
     let q = q.unwrap_or_default();
@@ -17365,9 +17370,9 @@ fn ifc_sets(
     };
     let text = |n: &str, v: &str| {
         if v.trim().is_empty() {
-            ReadRow::new(n, Read::Unset, "Empty in CreaBIM")
+            ReadRow::new(n, Read::Unset, "Empty in ModelDesk BIM")
         } else {
-            ReadRow::new(n, Read::Text(v.to_string()), "As CreaBIM writes it")
+            ReadRow::new(n, Read::Text(v.to_string()), "As ModelDesk BIM writes it")
         }
     };
     let planned = |name, about, rows| IfcSet {
@@ -17419,7 +17424,7 @@ fn ifc_sets(
                     n,
                     &d.u_value.map(|u| format!("{u} W/m²K")).unwrap_or_default(),
                 ),
-                other => ReadRow::new(other, Read::Unset, "Not tracked by CreaBIM yet"),
+                other => ReadRow::new(other, Read::Unset, "Not tracked by ModelDesk BIM yet"),
             })
             .collect();
         let any = rows.iter().any(|r| !matches!(r.value, Read::Unset));
@@ -17554,7 +17559,7 @@ fn ifc_sets(
                 ),
                 written(
                     "CreaBIM_Footing",
-                    "CreaBIM's own: its sizes and what it carries, so it comes back editable.",
+                    "ModelDesk BIM's own: its sizes and what it carries, so it comes back editable.",
                     vec![len("Thickness", q.thickness)],
                 ),
             ],
@@ -17617,7 +17622,7 @@ fn ifc_sets(
                 ),
                 written(
                     "CreaBIM_Ceiling",
-                    "CreaBIM's own: its height and the room it covers.",
+                    "ModelDesk BIM's own: its height and the room it covers.",
                     vec![len("Thickness", q.thickness)],
                 ),
             ],
@@ -17949,12 +17954,15 @@ mod title_tests {
     #[test]
     fn the_title_names_the_project_marks_unsaved_and_the_test_version() {
         let v = env!("CARGO_PKG_VERSION");
-        let saved = window_title("projects/Starter house.creabim", false);
-        assert!(saved.starts_with("Starter house — CreaBIM"), "{saved}");
+        let saved = window_title("projects/Starter house.modeldesk", false);
+        assert!(
+            saved.starts_with("Starter house — ModelDesk BIM"),
+            "{saved}"
+        );
         if v.starts_with("0.") {
             assert!(saved.ends_with(" beta"), "{saved}");
         }
-        let unsaved = window_title("Starter house.creabim", true);
+        let unsaved = window_title("Starter house.modeldesk", true);
         assert!(unsaved.starts_with("• Starter house — "), "{unsaved}");
     }
 }

@@ -1,6 +1,6 @@
-//! `creabim ifc-check`: the IFC bench (stage 1 of the exchange roadmap).
+//! `modeldesk ifc-check`: the IFC bench (stage 1 of the exchange roadmap).
 //!
-//! For each file: import it, save the model as a `.creabim` project, open
+//! For each file: import it, save the model as a `.modeldesk` project, open
 //! that again, export IFC4, and compare the source with what came out
 //! (see [`creabim_ifc::census`]). It also checks that two exports of the
 //! same model agree, counts what one edit changes in the file, compares
@@ -26,7 +26,7 @@ pub struct Run {
     pub meshes: usize,
     pub warnings: usize,
     pub measures: Vec<Measure>,
-    /// Elements that differ after the `.creabim` save and open.
+    /// Elements that differ after the `.modeldesk` save and open.
     pub store_changed: usize,
     pub store_missing: usize,
     /// Lines that differ between two exports of the same model.
@@ -137,7 +137,7 @@ fn reference_diff(path: &str, model: &Model) -> Option<RefDiff> {
         let Some((id, mesh)) = ours.get(guid) else {
             d.missing += 1;
             tally[3] += 1;
-            offs.push((0.0, format!("{class} ({guid}): no body in CreaBIM")));
+            offs.push((0.0, format!("{class} ({guid}): no body in ModelDesk BIM")));
             continue;
         };
         let name = model.get(*id).map(|e| e.name.clone()).unwrap_or_default();
@@ -228,10 +228,10 @@ pub fn run(args: &[&str]) -> Result<(), String> {
                 // one file, in this process: the report, then its row
                 let f = it.next().ok_or("--child needs a file")?;
                 // for testing the bench itself: die as a crash would
-                if std::env::var_os("CREABIM_IFC_CHECK_ABORT").is_some() {
+                if std::env::var_os("MODELDESK_IFC_CHECK_ABORT").is_some() {
                     std::process::abort();
                 }
-                if let Some(s) = std::env::var_os("CREABIM_IFC_CHECK_STALL") {
+                if let Some(s) = std::env::var_os("MODELDESK_IFC_CHECK_STALL") {
                     let s = s.to_string_lossy().parse().unwrap_or(5);
                     std::thread::sleep(std::time::Duration::from_secs(s));
                 }
@@ -245,7 +245,7 @@ pub fn run(args: &[&str]) -> Result<(), String> {
     }
     if files.is_empty() {
         return Err(
-            "usage: creabim ifc-check <file.ifc>... [--table out.md] [--timeout seconds]".into(),
+            "usage: modeldesk ifc-check <file.ifc>... [--table out.md] [--timeout seconds]".into(),
         );
     }
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -412,14 +412,14 @@ pub fn check(path: &str) -> Result<Run, String> {
     let t_import = t.elapsed().as_secs_f64();
     let m1 = imported.model;
 
-    // the .creabim round trip, in a folder of its own
+    // the .modeldesk round trip, in a folder of its own
     let dir = std::env::temp_dir().join(format!("creabim-ifc-check-{}", std::process::id()));
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let stem = Path::new(path)
         .file_stem()
         .map(|s| s.to_string_lossy().into_owned())
         .unwrap_or_else(|| "file".into());
-    let db = dir.join(format!("{stem}.creabim"));
+    let db = dir.join(format!("{stem}.modeldesk"));
     let t = Instant::now();
     creabim_store::save(&db, &Document::from_model(m1.clone())).map_err(|e| e.to_string())?;
     let t_save = t.elapsed().as_secs_f64();
@@ -646,7 +646,7 @@ pub fn report(r: &Run) -> String {
     let _ = writeln!(s);
     let _ = writeln!(
         s,
-        "- `.creabim` save and open: {} elements changed, {} missing",
+        "- `.modeldesk` save and open: {} elements changed, {} missing",
         r.store_changed, r.store_missing
     );
     let _ = writeln!(
@@ -687,7 +687,7 @@ pub fn report(r: &Run) -> String {
     if let Some(d) = &r.reference {
         let _ = writeln!(
             s,
-            "- **Against {} (Bonsai's engine):** {} of {} elements the same (box within {:.0} mm, volume within {:.0} %), {} with the box off, {} with the volume off, {} missing a body; {} bodies only in CreaBIM",
+            "- **Against {} (Bonsai's engine):** {} of {} elements the same (box within {:.0} mm, volume within {:.0} %), {} with the box off, {} with the volume off, {} missing a body; {} bodies only in ModelDesk BIM",
             d.engine, d.same, d.reference, REF_BOX * 1000.0, REF_VOLUME * 100.0, d.box_off, d.volume_off, d.missing, d.extra
         );
         let _ = writeln!(
@@ -743,7 +743,7 @@ fn header() -> String {
     let mut s = String::new();
     let _ = writeln!(
         s,
-        "| File | Schema | Objects | Imported (meshes) | GlobalIds kept | Psets kept | Props kept (same value) | Class. | Groups | Docs | Drawings | Sheets | Types | Storeys | Hosted D/W | .creabim | ids kept | Records same | Export noise | One edit | Shape | Import / export s |"
+        "| File | Schema | Objects | Imported (meshes) | GlobalIds kept | Psets kept | Props kept (same value) | Class. | Groups | Docs | Drawings | Sheets | Types | Storeys | Hosted D/W | .modeldesk | ids kept | Records same | Export noise | One edit | Shape | Import / export s |"
     );
     let _ = writeln!(s, "|---|---|{}", "---:|".repeat(20));
     s

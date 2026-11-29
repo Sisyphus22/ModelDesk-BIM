@@ -292,3 +292,94 @@ fn a_white_balance_makes_its_own_light_white() {
     let warm = sky.tinted(white_gain(2700.0));
     assert!(warm.sun_light.z / warm.sun_light.x > 1.5 * sky.sun_light.z / sky.sun_light.x);
 }
+
+/// ModelDesk BIM's own styles: each draws a lit box its own way, the same
+/// every time, with no pixel off the scale, and no two alike.
+#[test]
+fn each_of_the_new_styles_draws_the_model_its_own_way() {
+    use creabim_core::ElementId;
+    use creabim_geom::mesh::TriMesh;
+    use creabim_geom::scene::SceneItem;
+    use creabim_render::job::{self, Mode, Request};
+    use creabim_render::look::Look;
+    use creabim_render::scene::Scene;
+    use creabim_render::sky::{sun_direction, Sky};
+    use creabim_render::util::Camera;
+    use glam::DVec3;
+    use std::sync::atomic::AtomicBool;
+    use std::sync::Arc;
+    let mut mesh = TriMesh::default();
+    let (a, b) = (-1.0, 1.0);
+    let v = DVec3::new;
+    mesh.add_quad([v(a, a, b), v(b, a, b), v(b, b, b), v(a, b, b)], DVec3::Z);
+    mesh.add_quad([v(a, a, a), v(b, a, a), v(b, a, b), v(a, a, b)], -DVec3::Y);
+    mesh.add_quad([v(b, a, a), v(b, b, a), v(b, b, b), v(b, a, b)], DVec3::X);
+    let item = SceneItem {
+        id: ElementId::new(),
+        mesh,
+        color: [0.72, 0.45, 0.25],
+        surface: [0.8, 0.0, 1.0],
+        ghost: false,
+        layer: None,
+        finish: None,
+    };
+    let scene = Arc::new(Scene::from_items_on(&[item], None));
+    let eye = Vec3::new(5.0, -6.0, 4.0);
+    let vp = glam::Mat4::perspective_rh(0.7, 1.0, 0.1, 100.0)
+        * glam::Mat4::look_at_rh(eye, Vec3::ZERO, Vec3::Z);
+    let draw = |look: Look| {
+        let req = Request {
+            scene: scene.clone(),
+            camera: Camera::from_view_proj(vp, eye, Vec3::ZERO),
+            sky: Sky::new(sun_direction(48.85, 200.0, 10.0, 0.0)),
+            width: 72,
+            height: 72,
+            mode: Mode::Look(look),
+            exposure: 1.0,
+        };
+        let mut last = None;
+        job::run(&req, Arc::new(AtomicBool::new(false)), |p| {
+            last = Some(p.image)
+        });
+        last.expect("an image").px
+    };
+    let looks = [
+        Look::Illustration,
+        Look::Ink,
+        Look::Marker,
+        Look::Comic,
+        Look::Blueprint,
+        Look::Balsa,
+    ];
+    let made: Vec<_> = looks.iter().map(|l| draw(*l)).collect();
+    for (l, px) in looks.iter().zip(&made) {
+        assert!(
+            px.iter()
+                .all(|c| c.is_finite() && c.min_element() >= -0.05 && c.max_element() <= 1.15),
+            "{l:?} goes off the scale"
+        );
+        // the box stands out from what is behind it
+        let spread = px
+            .iter()
+            .map(|c| creabim_render::util::luminance(*c))
+            .fold((1f32, 0f32), |m, v| (m.0.min(v), m.1.max(v)));
+        assert!(spread.1 - spread.0 > 0.2, "{l:?} is flat: {spread:?}");
+        assert!(*px == draw(*l), "{l:?} draws differently the second time");
+    }
+    for i in 0..made.len() {
+        for j in i + 1..made.len() {
+            let d = made[i]
+                .iter()
+                .zip(&made[j])
+                .map(|(a, b)| (*a - *b).length())
+                .sum::<f32>()
+                / made[i].len() as f32;
+            assert!(
+                d > 0.03,
+                "{:?} and {:?} look alike: {d}",
+                looks[i],
+                looks[j]
+            );
+        }
+    }
+}

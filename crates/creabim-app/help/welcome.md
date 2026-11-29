@@ -1,8 +1,8 @@
-# Welcome to CreaBIM
+# Welcome to ModelDesk BIM
 
-CreaBIM is a free program for designing buildings. You draw walls, floors, doors and roofs, and CreaBIM keeps them as one 3D model of the building. Plans, sections, elevations, schedules and printed sheets are all made from that model, so they always agree with each other.
+ModelDesk BIM is a free program for designing buildings. You draw walls, floors, doors and roofs, and ModelDesk BIM keeps them as one 3D model of the building. Plans, sections, elevations, schedules and printed sheets are all made from that model, so they always agree with each other.
 
-CreaBIM is **modelled like Blender, made for architects**. You can design in it, not only document. Pick the points, edges and faces of a shape and move them, grow masses with modifiers, and cut walls and slabs into panels. It all stays one building model. [About CreaBIM](about) says more.
+ModelDesk BIM is **modelled like Blender, made for architects**. You can design in it, not only document. Pick the points, edges and faces of a shape and move them, grow masses with modifiers, and cut walls and slabs into panels. It all stays one building model. [About ModelDesk BIM](about) says more.
 
 ## New to BIM?
 
@@ -17,7 +17,7 @@ If a word here is new, the page [BIM words explained](glossary) has short defini
 
 ## Where to start
 
-- [The starter house](starter-house) is the project CreaBIM opens on: what is in it and things to try.
+- [The starter house](starter-house) is the project ModelDesk BIM opens on: what is in it and things to try.
 - [Getting started: a first house](start) walks you through a small project, one step at a time.
 - [The window at a glance](interface) names the parts of the screen.
 - [Moving around the views](navigate) shows how to orbit, pan and zoom.

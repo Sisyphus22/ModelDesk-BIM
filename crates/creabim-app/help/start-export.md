@@ -2,7 +2,7 @@
 
 ## Save
 
-Press `Ctrl+S` or pick *File › Save*. The first time, choose where to save it. A project is a `.creabim` file, which also keeps your undo history, so you can still undo after reopening it. See [Opening and saving](files).
+Press `Ctrl+S` or pick *File › Save*. The first time, choose where to save it. A project is a `.modeldesk` file, which also keeps your undo history, so you can still undo after reopening it. See [Opening and saving](files).
 
 ## Print: PDF
 

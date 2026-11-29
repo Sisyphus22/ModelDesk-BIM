@@ -15,7 +15,7 @@
 //! The straight flight is finished in limestone, the half-turn stair in
 //! oak treads with painted risers, and the winder stair in oak treads.
 //!
-//! `cargo run -p creabim-store --example stair_demo -- stairs.creabim`
+//! `cargo run -p creabim-store --example stair_demo -- stairs.modeldesk`
 
 use creabim_core::members::{self, RailExtend, StairFinish, StairLine};
 use creabim_core::{
@@ -33,7 +33,7 @@ fn rect(a: DVec2, b: DVec2) -> Vec<DVec2> {
 }
 
 fn main() {
-    let out = std::env::args().nth(1).unwrap_or("stairs.creabim".into());
+    let out = std::env::args().nth(1).unwrap_or("stairs.modeldesk".into());
     let mut doc = Document::new();
 
     let mut tx = Transaction::new("levels");

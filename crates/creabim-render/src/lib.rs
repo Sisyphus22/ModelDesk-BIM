@@ -14,4 +14,5 @@ pub mod look;
 pub mod path;
 pub mod scene;
 pub mod sky;
+pub mod styles;
 pub mod util;

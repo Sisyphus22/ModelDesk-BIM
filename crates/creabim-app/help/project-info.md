@@ -6,7 +6,7 @@ The project's information is edited in the **Project** tab of Properties (the ho
   - **ISO**: A0 to A4 sheets, scales written *1:50*.
   - **US**: ARCH A to E and ANSI A to E sheets, scales written *1/4" = 1'-0"* (1:48), *1/8" = 1'-0"* (1:96) and so on, and engineering scales up to *1" = 100'-0"*.
 
-  The size and scale lists show the standard's own, with the others under *Show all*. Sheets write each view's scale and the title block's the standard's way. A new project takes the standard picked when CreaBIM was first set up. Changing it later keeps every sheet and view as it is.
+  The size and scale lists show the standard's own, with the others under *Show all*. Sheets write each view's scale and the title block's the standard's way. A new project takes the standard picked when ModelDesk BIM was first set up. Changing it later keeps every sheet and view as it is.
 - **Site**: its name, the postal address, the latitude and longitude, the project's zero above sea level, how far true north turns from the drawings' up, the month 3D shows the trees in, and where the project sits on the map.
 - **Building**: its name and its use.
 

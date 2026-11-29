@@ -143,7 +143,7 @@ pub(super) fn palette_page(
                 if factory.is_some()
                     && ui
                         .add_enabled(changed_from_factory, egui::Button::new("Factory values"))
-                        .on_hover_text("This shipped palette as it comes with CreaBIM")
+                        .on_hover_text("This shipped palette as it comes with ModelDesk BIM")
                         .clicked()
                 {
                     reset = true;

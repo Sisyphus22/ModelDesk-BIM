@@ -6,7 +6,7 @@
 //! from inside, a section through the entrance, the door and window
 //! schedules and a 3D view.
 //!
-//! `cargo run -p creabim-store --example outline_demo -- outlines.creabim`
+//! `cargo run -p creabim-store --example outline_demo -- outlines.modeldesk`
 
 use creabim_core::cells::{Assembly, Cell, Mechanism, Outline, WindowStyle};
 use creabim_core::{
@@ -39,7 +39,9 @@ fn headed(
 }
 
 fn main() {
-    let out = std::env::args().nth(1).unwrap_or("outlines.creabim".into());
+    let out = std::env::args()
+        .nth(1)
+        .unwrap_or("outlines.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

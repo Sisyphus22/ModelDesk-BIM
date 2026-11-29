@@ -164,14 +164,14 @@ fn the_sample_houses_round_trip_for_what_the_format_covers() {
 fn the_schema_file_is_the_one_the_format_makes() {
     let made = creabim_spec::schema().pretty();
     let path = repo("docs/creabim-model.schema.json");
-    if std::env::var_os("CREABIM_BLESS").is_some() {
+    if std::env::var_os("MODELDESK_BLESS").is_some() {
         std::fs::write(&path, &made).unwrap();
     }
     let file = std::fs::read_to_string(&path).unwrap_or_default();
     assert!(
         file == made,
         "docs/creabim-model.schema.json is out of date: run \
-         `CREABIM_BLESS=1 cargo test -p creabim-spec` to rewrite it"
+         `MODELDESK_BLESS=1 cargo test -p creabim-spec` to rewrite it"
     );
     // and it is JSON that describes every list of the format
     let v: serde_json::Value = serde_json::from_str(&file).unwrap();
@@ -182,7 +182,7 @@ fn the_schema_file_is_the_one_the_format_makes() {
 }
 
 const START: &str =
-    "<!-- reference:start (made by `CREABIM_BLESS=1 cargo test -p creabim-spec`) -->";
+    "<!-- reference:start (made by `MODELDESK_BLESS=1 cargo test -p creabim-spec`) -->";
 const END: &str = "<!-- reference:end -->";
 
 #[test]
@@ -194,14 +194,14 @@ fn the_docs_reference_is_the_one_the_format_makes() {
     };
     let made = format!("{START}\n\n{}{END}", creabim_spec::reference());
     let now = &doc[a..b + END.len()];
-    if std::env::var_os("CREABIM_BLESS").is_some() && now != made {
+    if std::env::var_os("MODELDESK_BLESS").is_some() && now != made {
         std::fs::write(&path, doc.replace(now, &made)).unwrap();
         return;
     }
     assert!(
         now == made,
         "the reference in docs/json-format.md is out of date: run \
-         `CREABIM_BLESS=1 cargo test -p creabim-spec` to rewrite it"
+         `MODELDESK_BLESS=1 cargo test -p creabim-spec` to rewrite it"
     );
 }
 

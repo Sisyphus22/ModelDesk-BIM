@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 
 fn tmp() -> (tempfile::TempDir, PathBuf) {
     let dir = tempfile::tempdir().unwrap();
-    let path = dir.path().join("house.creabim");
+    let path = dir.path().join("house.modeldesk");
     (dir, path)
 }
 
@@ -260,7 +260,7 @@ fn a_file_from_a_newer_version_is_refused_clearly() {
         ),
         "{err:?}"
     );
-    assert!(err.to_string().contains("newer CreaBIM"));
+    assert!(err.to_string().contains("newer ModelDesk BIM"));
 }
 
 /// Run SQL against a file and close it again (Windows will not replace a
@@ -292,7 +292,7 @@ fn damaged_or_foreign_files_give_errors_not_panics() {
 
     save(&path, &edited_sample()).unwrap();
     let bytes = std::fs::read(&path).unwrap();
-    let cut = dir.path().join("cut.creabim");
+    let cut = dir.path().join("cut.modeldesk");
     std::fs::write(&cut, &bytes[..bytes.len() / 2]).unwrap();
     assert!(open(&cut).is_err());
 
@@ -315,10 +315,10 @@ fn damaged_or_foreign_files_give_errors_not_panics() {
     );
 
     assert!(matches!(
-        open(dir.path().join("missing.creabim")),
+        open(dir.path().join("missing.modeldesk")),
         Err(StoreError::Io(_))
     ));
-    assert!(!dir.path().join("missing.creabim").exists());
+    assert!(!dir.path().join("missing.modeldesk").exists());
 }
 
 #[test]
@@ -335,7 +335,7 @@ fn saving_over_a_project_that_is_open_is_refused() {
 #[test]
 fn json_projects_import_and_load_dispatches_by_extension() {
     let (dir, path) = tmp();
-    let json = dir.path().join("house.creabim.json");
+    let json = dir.path().join("house.modeldesk.json");
     let model = sample_house();
     std::fs::write(&json, model.to_json()).unwrap();
     let doc = import_json(&json).unwrap();

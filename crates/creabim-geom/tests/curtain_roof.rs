@@ -129,22 +129,22 @@ fn two_curtain_walls_at_a_corner_share_one_post() {
 }
 
 /// Writes both houses to look at in the app:
-/// `CREABIM_OUT=dir cargo test --test curtain_roof -- --ignored`.
+/// `MODELDESK_OUT=dir cargo test --test curtain_roof -- --ignored`.
 #[test]
 #[ignore]
 fn write_the_gable_houses() {
-    let dir = std::env::var("CREABIM_OUT").expect("CREABIM_OUT");
+    let dir = std::env::var("MODELDESK_OUT").expect("MODELDESK_OUT");
     for (attached, name) in [(true, "gable-attached"), (false, "gable-free")] {
         let (m, ..) = gable_with_curtain(attached);
-        std::fs::write(format!("{dir}/{name}.creabim.json"), m.to_json()).unwrap();
+        std::fs::write(format!("{dir}/{name}.modeldesk.json"), m.to_json()).unwrap();
     }
     for p in MullionProfile::ALL {
         let (m, ..) = gable_with(true, (0.25, 0.75), 0.0, p);
         let name = format!("gable-{}", p.label().to_lowercase());
-        std::fs::write(format!("{dir}/{name}.creabim.json"), m.to_json()).unwrap();
+        std::fs::write(format!("{dir}/{name}.modeldesk.json"), m.to_json()).unwrap();
     }
     let (m, ..) = gable_with(true, (0.2, 0.6), 0.6, MullionProfile::Stick);
-    std::fs::write(format!("{dir}/gable-curved.creabim.json"), m.to_json()).unwrap();
+    std::fs::write(format!("{dir}/gable-curved.modeldesk.json"), m.to_json()).unwrap();
 }
 
 /// Every vertex of `cw`'s parts lies under the roof it is attached to,

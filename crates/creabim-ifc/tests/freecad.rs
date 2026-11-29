@@ -4,7 +4,7 @@
 //! furniture as meshes (`fixtures/freecad-style-house.ifc`, written by
 //! `fixtures/make_freecad_style.py`). Also our own starter house, out to
 //! IFC4 and back, keeps every native element; and, when
-//! `CREABIM_OSA_M01` names it, the OSA-M01 FreeCAD export of the import
+//! `MODELDESK_OSA_M01` names it, the OSA-M01 FreeCAD export of the import
 //! flaw report (a private file, so not committed).
 
 use creabim_core::{starter::starter_house, ElementKind, Model, OpeningKind, ScheduleCategory};
@@ -178,8 +178,8 @@ fn the_starter_house_round_trips_natively_through_ifc4() {
 /// and none of its 11 windows came in native.
 #[test]
 fn osa_m01_freecad_export_when_given() {
-    let Ok(path) = std::env::var("CREABIM_OSA_M01") else {
-        eprintln!("set CREABIM_OSA_M01 to the OSA-M01 IFC file to run this");
+    let Ok(path) = std::env::var("MODELDESK_OSA_M01") else {
+        eprintln!("set MODELDESK_OSA_M01 to the OSA-M01 IFC file to run this");
         return;
     };
     let text = String::from_utf8_lossy(&std::fs::read(&path).unwrap()).into_owned();

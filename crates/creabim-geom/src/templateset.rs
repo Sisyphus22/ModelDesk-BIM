@@ -1,5 +1,5 @@
 //! CreaBIM's template sets put onto a project (Template sets REV01): what
-//! New project does with a set, and what `creabim template-set` writes to
+//! New project does with a set, and what `modeldesk template-set` writes to
 //! a file.
 //!
 //! A set comes as data: its masters, drawn for each paper size of the ISO

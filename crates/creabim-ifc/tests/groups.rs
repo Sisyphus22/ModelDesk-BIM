@@ -130,7 +130,7 @@ fn options_made_from_groups_write_the_groups_back_unchanged() {
     assert_eq!(
         membership(&m),
         before,
-        "in CreaBIM the groups still hold the same pieces"
+        "in ModelDesk BIM the groups still hold the same pieces"
     );
     let text = export_ifc4(&m, &ExportOptions::default());
     // the copy is not written: the second wall appears once

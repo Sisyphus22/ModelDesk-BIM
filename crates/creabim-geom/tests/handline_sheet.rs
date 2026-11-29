@@ -1,6 +1,6 @@
 //! The starter house's first sheet in a hand line style, written as SVG for
 //! a look by eye: `cargo test -p creabim-geom --test handline_sheet -- --ignored`
-//! with CREABIM_HAND_OUT set to a folder (and CREABIM_HAND_STYLE to a style
+//! with MODELDESK_HAND_OUT set to a folder (and MODELDESK_HAND_STYLE to a style
 //! name, Hand by default).
 
 use creabim_core::styles::{active_pack, apply_pack};
@@ -9,10 +9,10 @@ use creabim_core::Document;
 #[test]
 #[ignore]
 fn starter_sheet_in_a_hand_style() {
-    let Ok(out) = std::env::var("CREABIM_HAND_OUT") else {
+    let Ok(out) = std::env::var("MODELDESK_HAND_OUT") else {
         return;
     };
-    let style = std::env::var("CREABIM_HAND_STYLE").unwrap_or_else(|_| "Hand".into());
+    let style = std::env::var("MODELDESK_HAND_STYLE").unwrap_or_else(|_| "Hand".into());
     let mut doc = Document::from_model(creabim_core::starter::starter_house());
     let mut pack = active_pack(doc.model()).into_owned();
     pack.line_style = Some(style.clone());

@@ -2,7 +2,7 @@
 //! and, worked into it, every kind of corner a pad, a pit or a trench
 //! can have. Written fresh, nothing taken from the audit file.
 //!
-//! `cargo run -p creabim-store --example cut_test -- out.creabim`
+//! `cargo run -p creabim-store --example cut_test -- out.modeldesk`
 //!
 //! - A: a pit, one edge upright, on the slope.
 //! - B: a pit turned 30°, two edges side by side upright.

@@ -6,7 +6,7 @@
 //! section through a door at 1:20, the door schedule with its ratings,
 //! and a 3D view.
 //!
-//! `cargo run -p creabim-store --example construction_demo -- construction.creabim`
+//! `cargo run -p creabim-store --example construction_demo -- construction.modeldesk`
 
 use creabim_core::construction::{Construction, LeafStyle, Ratings, Trim};
 use creabim_core::{
@@ -36,7 +36,7 @@ fn made(leaf: LeafStyle, trim: Trim, ratings: Ratings) -> OpeningFrame {
 fn main() {
     let out = std::env::args()
         .nth(1)
-        .unwrap_or("construction.creabim".into());
+        .unwrap_or("construction.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

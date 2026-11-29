@@ -94,7 +94,7 @@ Duplicate the floor plan for each phase and stand each copy at one: *Existing*, 
 
 - A phased project's [schedules](schedules) end with their totals split by status: *Existing kept*, *Taken down* and *New*.
 - An IFC export writes each element's standard **Status** (EXISTING, DEMOLISH or NEW) in its common property set, and the phases by name, in order, in *CreaBIM_Phasing*.
-- An IFC import reads them back: CreaBIM's own phases first, then the phase names other programs write, then the standard Status, which comes in as *Existing*, *Demolition* and *Proposed*. A file that says nothing stays without phases.
+- An IFC import reads them back: ModelDesk BIM's own phases first, then the phase names other programs write, then the standard Status, which comes in as *Existing*, *Demolition* and *Proposed*. A file that says nothing stays without phases.
 
 ## Options
 

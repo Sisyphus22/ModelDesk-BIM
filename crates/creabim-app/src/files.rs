@@ -20,7 +20,13 @@ fn ext(path: &str) -> String {
 
 /// Is this a project file (opened in place of the current project)?
 pub fn is_project(path: &str) -> bool {
-    path.to_ascii_lowercase().ends_with(".creabim") || ext(path) == "json"
+    is_native(path) || ext(path) == "json"
+}
+
+/// Is this a project database: ModelDesk BIM's own `.modeldesk`, or the
+/// `.creabim` of CreaBIM, which is the same format?
+pub fn is_native(path: &str) -> bool {
+    matches!(ext(path).as_str(), "modeldesk" | "creabim")
 }
 
 pub fn is_linkable(path: &str) -> bool {
@@ -32,7 +38,7 @@ pub fn read_incoming(path: &str) -> Result<Vec<Incoming>, String> {
     match ext(path).as_str() {
         "blend" => creabim_exchange::blend::read_file(Path::new(path)).map_err(|e| e.to_string()),
         "fcstd" => creabim_exchange::freecad::read_file(Path::new(path)).map_err(|e| e.to_string()),
-        other => Err(format!("CreaBIM can't read .{other} files yet.")),
+        other => Err(format!("ModelDesk BIM can't read .{other} files yet.")),
     }
 }
 
@@ -326,7 +332,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             // the approved look (brief 02); anyone's saved theme stays theirs
-            theme: "sage".into(),
+            theme: "dusty".into(),
             interface_scale: 100,
             left_width: 264.0,
             right_width: 290.0,
@@ -431,7 +437,7 @@ pub fn settings_dir() -> Option<std::path::PathBuf> {
         .or_else(|| std::env::var_os("XDG_CONFIG_HOME"))
         .map(std::path::PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|h| Path::new(&h).join(".config")))?;
-    Some(base.join("CreaBIM"))
+    Some(base.join("ModelDesk BIM"))
 }
 
 /// Ask for a template file, starting where `start` is.
@@ -439,8 +445,13 @@ pub fn pick_template(start: &Path) -> Option<String> {
     let mut d = rfd::FileDialog::new()
         .set_title("Apply a template's look")
         .add_filter(
-            "CreaBIM templates and projects",
-            &["creabim-template", "creabim"],
+            "ModelDesk BIM templates and projects",
+            &[
+                "modeldesk-template",
+                "modeldesk",
+                "creabim-template",
+                "creabim",
+            ],
         );
     if let Some(dir) = start.parent().filter(|p| p.is_dir()) {
         d = d.set_directory(dir);
@@ -462,12 +473,23 @@ pub fn pick_open() -> Option<String> {
     rfd::FileDialog::new()
         .set_title("Open or link a file")
         .add_filter(
-            "Everything CreaBIM reads",
+            "Everything ModelDesk BIM reads",
             &[
-                "creabim", "json", "ifc", "ifcx", "blend", "FCStd", "fcstd", "FCMat", "fcmat",
-                "gltf", "glb",
+                "modeldesk",
+                "creabim",
+                "json",
+                "ifc",
+                "ifcx",
+                "blend",
+                "FCStd",
+                "fcstd",
+                "FCMat",
+                "fcmat",
+                "gltf",
+                "glb",
             ],
         )
+        .add_filter("ModelDesk BIM project", &["modeldesk"])
         .add_filter("CreaBIM project", &["creabim"])
         .add_filter("IFC", &["ifc", "ifcx"])
         .add_filter("Blender and FreeCAD (linked)", &["blend", "FCStd", "fcstd"])
@@ -587,7 +609,7 @@ pub fn project_save_dialog(
     let mut dialog = rfd::AsyncFileDialog::new()
         .set_parent(parent)
         .set_title("Save the project as")
-        .add_filter("CREABIM", &["creabim"]);
+        .add_filter("MODELDESK", &["modeldesk"]);
     if let Some(name) = path.file_name().and_then(|name| name.to_str()) {
         dialog = dialog.set_file_name(name);
     }
@@ -603,13 +625,22 @@ pub fn project_save_dialog(
     _parent: &eframe::Frame,
 ) -> impl std::future::Future<Output = Option<rfd::FileHandle>> + use<> {
     std::future::ready(
-        pick_save(current, "Save the project as", "creabim")
+        pick_save(current, "Save the project as", "modeldesk")
             .map(|path| std::path::PathBuf::from(path).into()),
     )
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_project_is_modeldesks_own_file_or_creabims() {
+        for p in ["a.modeldesk", "A.MODELDESK", "b.creabim", "v1.2.CREABIM"] {
+            assert!(super::is_native(p) && super::is_project(p), "{p}");
+        }
+        assert!(super::is_project("a.json") && !super::is_native("a.json"));
+        assert!(!super::is_project("a.ifc"));
+    }
+
     use super::*;
 
     #[test]
@@ -658,13 +689,13 @@ mod tests {
     #[test]
     fn recent_files_keep_the_newest_first_without_repeats() {
         let mut r = Recent::default();
-        for f in ["a.creabim", "b.creabim", "a.creabim"] {
+        for f in ["a.modeldesk", "b.modeldesk", "a.modeldesk"] {
             r.add(f);
         }
         assert_eq!(r.files.len(), 2);
-        assert!(r.files[0].ends_with("a.creabim"));
+        assert!(r.files[0].ends_with("a.modeldesk"));
         for i in 0..20 {
-            r.add(&format!("{i}.creabim"));
+            r.add(&format!("{i}.modeldesk"));
         }
         assert_eq!(r.files.len(), RECENT_MAX);
     }

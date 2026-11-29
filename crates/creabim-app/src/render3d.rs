@@ -50,6 +50,19 @@ pub enum RenderMode {
     Sketch,
     /// The path tracer, refining pass by pass.
     PathTraced,
+    // ModelDesk BIM's own styles
+    /// Flat colour, one crisp shadow and fine ink lines: a printed plate.
+    Illustration,
+    /// Black ink on white paper: solid shadows and hatching.
+    Ink,
+    /// Felt marker strokes on layout paper, with a thin pen line.
+    Marker,
+    /// Strong colour, halftone dots and heavy lines.
+    Comic,
+    /// White lines on blue, with a faint grid and hatched shade.
+    Blueprint,
+    /// A model cut from balsa on a cork base, with sponge trees.
+    Balsa,
 }
 
 /// The four display buttons of the 3D view's header, each a family of
@@ -60,7 +73,8 @@ pub enum Family {
     Line,
     /// Shaded, with or without its edges.
     Solid,
-    /// A drawing style: toon, clay, line and wash, watercolour, sketch.
+    /// A drawing style: toon, clay, line and wash, watercolour, sketch and
+    /// ModelDesk BIM's own.
     Style,
     /// Lit by the sun and sky: Quick or Photoreal.
     Rendered,
@@ -114,12 +128,18 @@ impl Family {
 
 impl RenderMode {
     /// The drawing styles, as Properties lists them.
-    pub const STYLES: [RenderMode; 5] = [
+    pub const STYLES: [RenderMode; 11] = [
         RenderMode::Toon,
         RenderMode::Clay,
         RenderMode::LineWash,
         RenderMode::Watercolour,
         RenderMode::Sketch,
+        RenderMode::Illustration,
+        RenderMode::Ink,
+        RenderMode::Marker,
+        RenderMode::Comic,
+        RenderMode::Blueprint,
+        RenderMode::Balsa,
     ];
 
     /// The display button it belongs to.
@@ -131,14 +151,20 @@ impl RenderMode {
             | RenderMode::Clay
             | RenderMode::LineWash
             | RenderMode::Watercolour
-            | RenderMode::Sketch => Family::Style,
+            | RenderMode::Sketch
+            | RenderMode::Illustration
+            | RenderMode::Ink
+            | RenderMode::Marker
+            | RenderMode::Comic
+            | RenderMode::Blueprint
+            | RenderMode::Balsa => Family::Style,
             RenderMode::Realtime | RenderMode::RealtimeReflections | RenderMode::PathTraced => {
                 Family::Rendered
             }
         }
     }
 
-    pub const ALL: [RenderMode; 12] = [
+    pub const ALL: [RenderMode; 18] = [
         RenderMode::Shaded,
         RenderMode::ShadedEdges,
         RenderMode::HiddenLine,
@@ -150,6 +176,12 @@ impl RenderMode {
         RenderMode::LineWash,
         RenderMode::Watercolour,
         RenderMode::Sketch,
+        RenderMode::Illustration,
+        RenderMode::Ink,
+        RenderMode::Marker,
+        RenderMode::Comic,
+        RenderMode::Blueprint,
+        RenderMode::Balsa,
         RenderMode::PathTraced,
     ];
 
@@ -167,6 +199,12 @@ impl RenderMode {
             RenderMode::Watercolour => "Watercolour",
             RenderMode::Sketch => "Sketch",
             RenderMode::PathTraced => "Photoreal",
+            RenderMode::Illustration => "Illustration",
+            RenderMode::Ink => "Ink",
+            RenderMode::Marker => "Marker",
+            RenderMode::Comic => "Comic",
+            RenderMode::Blueprint => "Blueprint",
+            RenderMode::Balsa => "Balsa model",
         }
     }
 
@@ -184,6 +222,12 @@ impl RenderMode {
             RenderMode::Watercolour => "palette",
             RenderMode::Sketch => "pencil",
             RenderMode::PathTraced => "scan-eye",
+            RenderMode::Illustration => "image",
+            RenderMode::Ink => "pen-tool",
+            RenderMode::Marker => "pencil",
+            RenderMode::Comic => "palette",
+            RenderMode::Blueprint => "grid-3x3",
+            RenderMode::Balsa => "box",
         }
     }
 
@@ -208,6 +252,12 @@ impl RenderMode {
             RenderMode::LineWash => "Outlines over pale washes of each material, with two-tone shadows",
             RenderMode::Watercolour => "Washes that bleed and pool, on paper, over faint pencil",
             RenderMode::Sketch => "Pencil outlines and hatching by tone",
+            RenderMode::Illustration => "Flat colour, one crisp shadow and fine ink lines: a printed plate",
+            RenderMode::Ink => "Black ink on white paper: solid shadows and hatching",
+            RenderMode::Marker => "Felt marker strokes on layout paper, with a thin pen line",
+            RenderMode::Comic => "Strong colour, halftone dots and heavy lines",
+            RenderMode::Blueprint => "White lines on blue, with a faint grid and hatched shade",
+            RenderMode::Balsa => "A model cut from balsa on a cork base, with sponge trees",
             RenderMode::PathTraced => {
                 "Real light, bounced: refines pass by pass while the view stays still"
             }
@@ -231,6 +281,12 @@ impl RenderMode {
             RenderMode::LineWash => Mode::Look(Look::LineWash),
             RenderMode::Watercolour => Mode::Look(Look::Watercolour),
             RenderMode::Sketch => Mode::Look(Look::Sketch),
+            RenderMode::Illustration => Mode::Look(Look::Illustration),
+            RenderMode::Ink => Mode::Look(Look::Ink),
+            RenderMode::Marker => Mode::Look(Look::Marker),
+            RenderMode::Comic => Mode::Look(Look::Comic),
+            RenderMode::Blueprint => Mode::Look(Look::Blueprint),
+            RenderMode::Balsa => Mode::Look(Look::Balsa),
             RenderMode::PathTraced => Mode::Path { samples: 256 },
         })
     }

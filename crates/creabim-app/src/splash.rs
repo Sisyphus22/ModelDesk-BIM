@@ -12,7 +12,7 @@ use super::*;
 /// The backgrounds people come from (first-run setup, decision 2): a
 /// background sets keys and the mouse to match, through the keymap.
 pub(crate) const BACKGROUNDS: [(&str, &str); 6] = [
-    ("creabim", "CreaBIM"),
+    ("creabim", "ModelDesk BIM"),
     ("revit", "Revit"),
     ("archicad", "ArchiCAD"),
     ("autocad", "AutoCAD"),
@@ -65,9 +65,9 @@ fn label_of(list: &[(&'static str, &'static str)], id: &str) -> &'static str {
         .map_or(list[0].1, |(_, l)| *l)
 }
 
-/// How far down the release's picture the bird on the roof and the roof's
-/// crest end, as a share of its height: a short strip of it keeps them.
-const BIRD_LINE: f32 = 0.42;
+/// How far down the release's picture the house's chimneys, roof and the
+/// top of its glass end, as a share of its height: a short strip keeps them.
+const BIRD_LINE: f32 = 0.55;
 
 /// The release's picture.
 fn picture(ctx: &egui::Context) -> egui::TextureHandle {
@@ -86,19 +86,19 @@ fn picture(ctx: &egui::Context) -> egui::TextureHandle {
     .clone()
 }
 
-/// The brand's lockup in white: the woven mark with its bird, and the
+/// The brand's lockup in white: the house on its desk, and the
 /// name as the brand writes it.
 fn lockup(ctx: &egui::Context) -> egui::TextureHandle {
     static TEX: std::sync::OnceLock<egui::TextureHandle> = std::sync::OnceLock::new();
     TEX.get_or_init(|| {
         let img = image::load_from_memory(include_bytes!(
-            "../assets/logo/png/creabim-lockup-white-640x200.png"
+            "../assets/logo/png/modeldesk-lockup-white-640x200.png"
         ))
         .map(|i| i.to_rgba8())
         .unwrap_or_default();
         let (w, h) = img.dimensions();
         ctx.load_texture(
-            "creabim-lockup",
+            "modeldesk-lockup",
             egui::ColorImage::from_rgba_unmultiplied([w as usize, h as usize], img.as_raw()),
             egui::TextureOptions::LINEAR,
         )
@@ -413,7 +413,7 @@ impl CreaBimApp {
             egui::Color32::from_black_alpha(150),
         );
         let white = egui::Color32::WHITE;
-        // the brand's own lockup, the bird and "creabim" (MU73: the name in
+        // the brand's own lockup, the house and the name (MU73: the name in
         // the interface font read wrong)
         let lockup = lockup(ui.ctx());
         let [lw, lh] = lockup.size();
@@ -510,7 +510,7 @@ impl CreaBimApp {
                     }
                 })
                 .response
-                .on_hover_text("The program your hands know: CreaBIM sets its keys and the mouse to match, and you can change any key later.");
+                .on_hover_text("The program your hands know: ModelDesk BIM sets its keys and the mouse to match, and you can change any key later.");
         });
         if bg != self.shell.settings.background {
             self.shell.settings.background = bg;
@@ -574,8 +574,10 @@ impl CreaBimApp {
                     out = Some("save");
                 }
                 if ui
-                    .add(egui::Button::new("Keep CreaBIM's").min_size(egui::vec2(0.0, 28.0)))
-                    .on_hover_text("CreaBIM's own keys and mouse; the standard and theme as picked")
+                    .add(egui::Button::new("Keep ModelDesk BIM's").min_size(egui::vec2(0.0, 28.0)))
+                    .on_hover_text(
+                        "ModelDesk BIM's own keys and mouse; the standard and theme as picked",
+                    )
                     .clicked()
                 {
                     out = Some("keep");
@@ -755,13 +757,13 @@ impl CreaBimApp {
                     "file-text",
                     "Release notes",
                     "releases",
-                    "What changed, release by release (opens the web page)",
+                    "What changed in CreaBIM, release by release (opens the web page)",
                 ),
                 (
                     "message-square-text",
                     "Community",
                     "community",
-                    "Questions, ideas and the source (opens the web page)",
+                    "The source of CreaBIM, which this is made from (opens the web page)",
                 ),
             ]
             .into_iter()
@@ -796,7 +798,7 @@ impl CreaBimApp {
             if !narrow {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.label(
-                        egui::RichText::new("Open Source Architecture Lab")
+                        egui::RichText::new("Based on CreaBIM")
                             .size(12.5)
                             .color(p.muted),
                     );

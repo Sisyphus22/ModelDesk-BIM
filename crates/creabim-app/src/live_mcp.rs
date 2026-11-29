@@ -44,18 +44,18 @@ pub(crate) struct Bridge {
 impl Bridge {
     /// Disabled unless both opt-in environment variables are set.
     pub(crate) fn start(ctx: egui::Context) -> Result<Option<Self>, String> {
-        let port = match std::env::var("CREABIM_MCP_PORT") {
+        let port = match std::env::var("MODELDESK_MCP_PORT") {
             Ok(port) => port,
             Err(std::env::VarError::NotPresent) => return Ok(None),
-            Err(_) => return Err("CREABIM_MCP_PORT is not valid Unicode".into()),
+            Err(_) => return Err("MODELDESK_MCP_PORT is not valid Unicode".into()),
         };
         let port = port
             .parse::<u16>()
             .ok()
             .filter(|p| *p != 0)
-            .ok_or("CREABIM_MCP_PORT must be a port from 1 to 65535")?;
-        let token =
-            std::env::var("CREABIM_MCP_TOKEN").map_err(|_| "MCP bridge token is not configured")?;
+            .ok_or("MODELDESK_MCP_PORT must be a port from 1 to 65535")?;
+        let token = std::env::var("MODELDESK_MCP_TOKEN")
+            .map_err(|_| "MCP bridge token is not configured")?;
         if !valid_token(&token) {
             return Err("MCP bridge token must contain 32 to 4096 printable ASCII characters without spaces".into());
         }

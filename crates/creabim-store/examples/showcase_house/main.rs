@@ -2,8 +2,8 @@
 //!
 //! `cargo run -p creabim-store --example showcase_house -- <folder>`
 //!
-//! writes `01_site.creabim` … `06_sheets.creabim` and
-//! `Ridgeline House.creabim` into the folder. A stage's name as a second
+//! writes `01_site.modeldesk` … `06_sheets.modeldesk` and
+//! `Ridgeline House.modeldesk` into the folder. A stage's name as a second
 //! word stops after it (`site`, `structure`, `envelope`, `interiors`,
 //! `details`). The house itself is `creabim_core::ridgeline`, the same
 //! code *New project* opens the starter house with.
@@ -15,7 +15,7 @@ fn main() {
     let until = std::env::args().nth(2).unwrap_or_default();
     std::fs::create_dir_all(&dir).unwrap();
     let save = |b: &Builder, name: &str| {
-        let path = format!("{dir}/{name}.creabim");
+        let path = format!("{dir}/{name}.modeldesk");
         let _ = std::fs::remove_file(&path);
         creabim_store::save(&path, &b.doc).unwrap();
         println!("saved {path}  ({} elements)", b.doc.model().len());

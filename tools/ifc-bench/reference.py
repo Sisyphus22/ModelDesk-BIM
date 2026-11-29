@@ -4,12 +4,12 @@ IfcOpenShell is the engine Bonsai draws with, so its meshes are how Bonsai
 sees a file: every element with its booleans, clips and mapped items
 applied. For each element with a body this writes its GlobalId, class,
 world box (metres), volume (cubic metres) and triangle count as JSON, for
-`creabim ifc-check <file.ifc> --reference <file.ref.json>` to compare
-CreaBIM's own geometry with, element by element.
+`modeldesk ifc-check <file.ifc> --reference <file.ref.json>` to compare
+ModelDesk BIM's own geometry with, element by element.
 
     python reference.py Highland_Haven.ifc Highland_Haven.ref.json
 
-IfcOpenShell is not part of CreaBIM; it is only needed to make this file.
+IfcOpenShell is not part of ModelDesk BIM; it is only needed to make this file.
 """
 import json
 import multiprocessing

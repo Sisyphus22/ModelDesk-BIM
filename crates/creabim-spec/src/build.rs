@@ -2215,7 +2215,7 @@ fn object(c: &mut Ctx, o: &f::Object, catalogue: &[CatalogueObject], at: &Path) 
             .collect();
         let hint = suggest(o.catalogue.trim_start_matches("starter/"), &short)
             .map(|s| format!("; did you mean \"starter/{s}\"?"))
-            .unwrap_or_else(|| "; `creabim catalogue` lists them".into());
+            .unwrap_or_else(|| "; `modeldesk catalogue` lists them".into());
         c.err(
             &at.key("catalogue"),
             format!("no catalogue object \"{}\"{hint}", o.catalogue),

@@ -696,7 +696,7 @@ pub fn draw_builtin_frame(
     c.text(
         DVec2::new(tb_hi.x - 3.0, row(40.5)),
         small,
-        "CreaBIM",
+        "ModelDesk BIM",
         Anchor::End,
     );
 }

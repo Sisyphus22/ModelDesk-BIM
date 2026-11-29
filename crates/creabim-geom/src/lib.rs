@@ -15,6 +15,7 @@ pub mod declutter;
 pub mod detail;
 pub mod earth;
 pub mod fonts;
+pub mod fullshape;
 pub mod ground;
 pub mod handline;
 pub mod investigation;

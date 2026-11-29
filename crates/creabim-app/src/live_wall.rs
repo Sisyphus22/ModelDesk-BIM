@@ -63,7 +63,7 @@ impl CreaBimApp {
         };
         let view = view
             .filter(|id| self.view(*id).is_some())
-            .ok_or("Activate a model view in CreaBIM to choose the editing phase")?;
+            .ok_or("Activate a model view in ModelDesk BIM to choose the editing phase")?;
         // A docked area can show the same drawing at a phase of its own.
         if self.placement == PlanPlacement::Docked {
             crate::phaselens::set_lens(self.area_phase(focus).map(|p| (view, p)));
@@ -104,7 +104,7 @@ impl CreaBimApp {
             || self.split.is_some()
             || self.crop_pick.is_some()
         {
-            return Err("Finish the current operation in CreaBIM before editing".into());
+            return Err("Finish the current operation in ModelDesk BIM before editing".into());
         }
         Ok(())
     }
@@ -126,7 +126,7 @@ impl CreaBimApp {
         };
         let read_only = matches!(request.command.as_str(), "inspect_document" | "get_element");
         let result = if !read_only && interacting() {
-            Err("Finish the current interaction in CreaBIM before editing".into())
+            Err("Finish the current interaction in ModelDesk BIM before editing".into())
         } else {
             self.live_command(
                 &request.command,

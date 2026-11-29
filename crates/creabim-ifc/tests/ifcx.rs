@@ -51,7 +51,7 @@ fn sample_house_is_recognised_from_geometry_alone() {
     let r = import_ifcx(&json.to_string()).unwrap();
     let m = &r.model;
     let mut expected = building_counts(&model);
-    expected.remove("IfcGrid"); // grids are only read back from CreaBIM's own data
+    expected.remove("IfcGrid"); // grids are only read back from ModelDesk BIM's own data
     assert_eq!(building_counts(m), expected, "{:?}", r.warnings);
     for e in model.iter() {
         match &e.kind {

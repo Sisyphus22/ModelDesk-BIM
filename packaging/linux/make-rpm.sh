@@ -32,32 +32,32 @@ install -d "$topdir"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 
 stage="$topdir/SOURCES/root"
 install -d "$stage/usr/bin" "$stage/usr/share/applications" \
-    "$stage/usr/share/icons/hicolor/512x512/apps" "$stage/usr/share/doc/creabim"
+    "$stage/usr/share/icons/hicolor/512x512/apps" "$stage/usr/share/doc/modeldesk-bim"
 
-install -m 0755 "$target_dir/creabim-app" "$stage/usr/bin/creabim"
-install -m 0755 "$target_dir/creabim" "$stage/usr/bin/creabim-cli"
-install -m 0644 crates/creabim-app/assets/logo/png/creabim-app-icon-512.png \
-    "$stage/usr/share/icons/hicolor/512x512/apps/creabim.png"
-install -m 0644 LICENSE "$stage/usr/share/doc/creabim/copyright"
-install -m 0644 README.md "$stage/usr/share/doc/creabim/README.md"
-install -m 0644 docs/RELEASE_README.txt "$stage/usr/share/doc/creabim/README.txt"
+install -m 0755 "$target_dir/modeldesk-bim" "$stage/usr/bin/modeldesk-bim"
+install -m 0755 "$target_dir/modeldesk" "$stage/usr/bin/modeldesk-cli"
+install -m 0644 crates/creabim-app/assets/logo/png/modeldesk-app-icon-512.png \
+    "$stage/usr/share/icons/hicolor/512x512/apps/modeldesk-bim.png"
+install -m 0644 LICENSE "$stage/usr/share/doc/modeldesk-bim/copyright"
+install -m 0644 README.md "$stage/usr/share/doc/modeldesk-bim/README.md"
+install -m 0644 docs/RELEASE_README.txt "$stage/usr/share/doc/modeldesk-bim/README.txt"
 
-cat > "$stage/usr/share/applications/creabim.desktop" <<'DESKTOP'
+cat > "$stage/usr/share/applications/modeldesk-bim.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
-Name=CreaBIM
+Name=ModelDesk BIM
 Comment=Free, open-source BIM modeller
-Exec=creabim
-TryExec=creabim
-Icon=creabim
+Exec=modeldesk-bim
+TryExec=modeldesk-bim
+Icon=modeldesk-bim
 Terminal=false
 Categories=Graphics;3DGraphics;Engineering;
 DESKTOP
 
 rpm_separator='~'
 rpm_version=${version//-/$rpm_separator}
-cat > "$topdir/SPECS/creabim.spec" <<SPEC
-Name:           creabim
+cat > "$topdir/SPECS/modeldesk-bim.spec" <<SPEC
+Name:           modeldesk-bim
 Version:        $rpm_version
 Release:        1%{?dist}
 Summary:        Free, open-source BIM modeller
@@ -82,22 +82,22 @@ mkdir -p "%{buildroot}"
 cp -a "%{_sourcedir}/root/." "%{buildroot}/"
 
 %files
-%{_bindir}/creabim
-%{_bindir}/creabim-cli
-%{_datadir}/applications/creabim.desktop
-%{_datadir}/icons/hicolor/512x512/apps/creabim.png
-%dir %{_datadir}/doc/creabim
-%license %{_datadir}/doc/creabim/copyright
-%{_datadir}/doc/creabim/README.md
-%{_datadir}/doc/creabim/README.txt
+%{_bindir}/modeldesk-bim
+%{_bindir}/modeldesk-cli
+%{_datadir}/applications/modeldesk-bim.desktop
+%{_datadir}/icons/hicolor/512x512/apps/modeldesk-bim.png
+%dir %{_datadir}/doc/modeldesk-bim
+%license %{_datadir}/doc/modeldesk-bim/copyright
+%{_datadir}/doc/modeldesk-bim/README.md
+%{_datadir}/doc/modeldesk-bim/README.txt
 SPEC
 
 mkdir -p "$(dirname "$output")"
-rpmbuild -bb --define "_topdir $topdir" "$topdir/SPECS/creabim.spec"
+rpmbuild -bb --define "_topdir $topdir" "$topdir/SPECS/modeldesk-bim.spec"
 rpm_file=$(find "$topdir/RPMS" -type f -name '*.rpm' -print -quit)
 if [[ -z $rpm_file ]]; then
     echo "rpmbuild completed without producing an RPM" >&2
     exit 1
 fi
 cp "$rpm_file" "$output"
-echo "Created $output for CreaBIM $version (release date $date)"
+echo "Created $output for ModelDesk BIM $version (release date $date)"

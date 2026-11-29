@@ -1,7 +1,7 @@
 """Check model description files against docs/creabim-model.schema.json.
 
-An independent check of the schema CreaBIM writes for its JSON model format
-(docs/json-format.md): the files CreaBIM builds must also be valid to a
+An independent check of the schema ModelDesk BIM writes for its JSON model format
+(docs/json-format.md): the files ModelDesk BIM builds must also be valid to a
 standard JSON Schema validator.
 
     python tools/validate_model_json.py examples/small-house.json [more.json ...]

@@ -214,7 +214,7 @@ fn kept_line(k: &ifcdata::Kept) -> String {
         k.sets, k.sets_in_file, k.props, k.classes, k.classes_in_file
     );
     if k.sets < k.sets_in_file || k.classes < k.classes_in_file {
-        s.push_str(" (the rest are on what did not come in, or CreaBIM's own)");
+        s.push_str(" (the rest are on what did not come in, or ModelDesk BIM's own)");
     }
     if k.skipped_props > 0 {
         s.push_str(&format!(
@@ -239,7 +239,7 @@ fn structure_line(k: &kept::Counts) -> String {
     .map(|(n, one, many)| format!("{n} {}", if n == 1 { one } else { many }))
     .collect();
     let mut s = format!(
-        "kept to go back out: {} relationships CreaBIM doesn't model",
+        "kept to go back out: {} relationships ModelDesk BIM doesn't model",
         k.rels
     );
     if !parts.is_empty() {
@@ -254,7 +254,7 @@ fn structure_line(k: &kept::Counts) -> String {
 /// and those left out by class; the boolean cuts made and the ones that
 /// failed; and what the file carries that CreaBIM does not read yet. Whether
 /// a shape is right is not known here: the bench compares each one with
-/// IfcOpenShell's (`creabim ifc-check`).
+/// IfcOpenShell's (`modeldesk ifc-check`).
 pub fn fidelity(file: &StepFile, model: &Model, cuts: [usize; 2]) -> Vec<String> {
     let census = crate::census::Census::of(file);
     let n = |v: usize| {
@@ -302,7 +302,7 @@ pub fn fidelity(file: &StepFile, model: &Model, cuts: [usize; 2]) -> Vec<String>
     // IFCELEMENTASSEMBLY -> IfcElementAssembly, as the classes read
     let class = |c: &str| product_class(c).map_or_else(|| c.to_string(), str::to_string);
     let mut lines = vec![format!(
-        "{} of {} objects came in: {} as CreaBIM elements, {} as meshes{}",
+        "{} of {} objects came in: {} as ModelDesk BIM elements, {} as meshes{}",
         n(native + meshes),
         n(total),
         n(native),
@@ -2608,8 +2608,8 @@ impl<'a> Importer<'a> {
             if !has_parts && !e.arg(6).is_null() && class != "IfcSite" {
                 self.note(
                     id,
-                    "elements with no geometry CreaBIM can read were skipped",
-                    "has no geometry CreaBIM can read; skipped",
+                    "elements with no geometry ModelDesk BIM can read were skipped",
+                    "has no geometry ModelDesk BIM can read; skipped",
                 );
             }
             return;

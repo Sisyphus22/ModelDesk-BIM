@@ -28,7 +28,7 @@ pub enum MaterialError {
     Blend(#[from] creabim_blend::BlendError),
     #[error(transparent)]
     Io(#[from] std::io::Error),
-    #[error("CreaBIM can't read materials from .{0} files")]
+    #[error("ModelDesk BIM can't read materials from .{0} files")]
     Unsupported(String),
 }
 

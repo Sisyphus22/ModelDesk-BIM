@@ -62,7 +62,7 @@ fn a_cut_wall_exports_its_final_shape_without_the_cutter() {
         .unwrap();
     assert!(wall_line.contains("IFCWALL"));
     assert!(ifc.contains("'Tessellation'"));
-    if let Ok(out) = std::env::var("CREABIM_CUT_IFC") {
+    if let Ok(out) = std::env::var("MODELDESK_CUT_IFC") {
         std::fs::write(out, &ifc).unwrap();
     }
 }

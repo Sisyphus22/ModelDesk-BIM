@@ -660,7 +660,7 @@ impl CreaBimApp {
             {
                 if let Some(p) = rfd::FileDialog::new()
                     .set_title("Import a title block")
-                    .add_filter("Drawings", &["dxf", "svg", "creabim"])
+                    .add_filter("Drawings", &["dxf", "svg", "modeldesk", "creabim"])
                     .pick_file()
                 {
                     self.drafting.path = p.display().to_string();
@@ -690,7 +690,7 @@ impl CreaBimApp {
             crate::props::text_field(
                 ui,
                 egui::TextEdit::singleline(&mut self.drafting.path)
-                    .hint_text(".dxf, .svg or another .creabim project"),
+                    .hint_text(".dxf, .svg or another .modeldesk project"),
                 360.0,
             );
             if ui
@@ -698,7 +698,7 @@ impl CreaBimApp {
                     !self.drafting.path.trim().is_empty(),
                     egui::Button::new("Import"),
                 )
-                .on_hover_text("A .creabim brings its sheet templates and annotation styles")
+                .on_hover_text("A .modeldesk brings its sheet templates and annotation styles")
                 .clicked()
             {
                 self.import_templates();
@@ -920,7 +920,7 @@ impl CreaBimApp {
     pub(super) fn import_templates(&mut self) {
         let path = self.drafting.path.trim().to_string();
         let lower = path.to_lowercase();
-        if lower.ends_with(".creabim") || lower.ends_with(".json") {
+        if crate::files::is_project(&lower) {
             match creabim_store::load(&path) {
                 Ok(other) => {
                     let mut tx = Transaction::new("Import templates and styles");

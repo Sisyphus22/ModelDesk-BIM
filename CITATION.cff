@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use or refer to CreaBIM, please cite it as below."
+message: "ModelDesk BIM is a modified version of CreaBIM 1.2.1. To cite the original work, cite CreaBIM as below."
 title: "CreaBIM"
 abstract: "An open-source, BIM-native architectural modeller: one model for 3D, plans, sections, sheets, schedules, quantities and IFC."
 type: software

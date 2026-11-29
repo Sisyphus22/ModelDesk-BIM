@@ -3,7 +3,7 @@
 //!
 //! The census reads the STEP graph only ([`crate::step_read`]), so it
 //! sees everything in the file, not just what the importer understands.
-//! It is the measuring stick of `creabim ifc-check` (the IFC bench, stage 1
+//! It is the measuring stick of `modeldesk ifc-check` (the IFC bench, stage 1
 //! of the exchange roadmap) and of the "do no harm" tests: everything is
 //! keyed by the GlobalId of the object that carries it, so a pset that
 //! comes back on the same element counts as kept, wherever its record sits.

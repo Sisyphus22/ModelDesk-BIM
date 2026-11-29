@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="crates/creabim-app/assets/logo/png/creabim-lockup-white-640x200.png">
-    <img src="crates/creabim-app/assets/logo/png/creabim-lockup-640x200.png" width="420" alt="CreaBIM: a weaver beside the woven nest it built">
+    <source media="(prefers-color-scheme: dark)" srcset="crates/creabim-app/assets/logo/png/modeldesk-lockup-white-640x200.png">
+    <img src="crates/creabim-app/assets/logo/png/modeldesk-lockup-640x200.png" width="420" alt="ModelDesk BIM: a house model on a desk">
   </picture>
 </p>
 
@@ -11,24 +11,7 @@
   A free, open-source BIM modeller for architects. Model your building in 3D, and its plans, sections, elevations, sheets, schedules, quantities and IFC follow on their own: always in step, on your own computer, with no subscription.
 </p>
 
-<p align="center">
-  <a href="https://github.com/chopinregis/CreaBIM/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/chopinregis/CreaBIM?label=download&color=4F6B4C"></a>
-  <img alt="Windows and Linux" src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux-x64-3E5A3B">
-  <img alt="GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-8FB08A">
-  <img alt="IFC4 in and out" src="https://img.shields.io/badge/IFC4-in%20and%20out-6E8C68">
-</p>
-
-<p align="center">
-  <a href="https://github.com/chopinregis/CreaBIM/releases/latest"><b>Download</b></a> ·
-  <a href="#what-works-today">What it does</a> ·
-  <a href="docs/KNOWN_GAPS.md">Where it stands</a> ·
-  <a href="docs/ROADMAP.md">Roadmap</a> ·
-  <a href="https://github.com/chopinregis/CreaBIM/discussions">Discussions</a>
-</p>
-
-![CreaBIM with the Maple Lane House from the garden, in 3D beside its ground-floor plan](docs/screenshot.png)
-
-**CreaBIM is developed and designed by Regis Benoit Brice Nde Tene.** This repository is its official source. Forks and changes are welcome under the GPL.
+**ModelDesk BIM is a modified version of [CreaBIM](https://github.com/chopinregis/CreaBIM) 1.2.1**, which is developed and designed by Regis Benoit Brice Nde Tene. The name, logo and file ending changed; the program is CreaBIM's. See [NOTICE.md](NOTICE.md) for the changes and [AUTHORS.md](AUTHORS.md) for the credit.
 
 **Status: 1.2. Ready to explore, not yet for production work.** The whole path works, from the site survey to permit sheets and IFC. Some parts are young: IFC export of some elements, Blender exchange and DXF. Everything that doesn't work yet is listed in [docs/KNOWN_GAPS.md](docs/KNOWN_GAPS.md).
 
@@ -47,22 +30,19 @@ The full list is in [docs/releases/1.2.0.md](docs/releases/1.2.0.md), and the fi
 
 ## Get it
 
-| | |
-|---|---|
-| **Windows** | Download the `-setup.exe` from the [latest release](https://github.com/chopinregis/CreaBIM/releases/latest). It installs for you, with no administrator rights; uninstall from Settings › Apps. A portable `.zip` is there too. |
-| **Ubuntu** | Download the `.deb` from the [latest release](https://github.com/chopinregis/CreaBIM/releases/latest) and install it with `sudo apt install ./CreaBIM-*-linux-x64.deb`. Launch CreaBIM from your applications menu. |
-| **Fedora and RHEL 10** | On x86-64 systems with glibc 2.35 or later (Fedora 36+, RHEL 10 and compatible; not RHEL 9), GTK 3 and WebKitGTK 4.1, download the `.rpm` from the [latest release](https://github.com/chopinregis/CreaBIM/releases/latest) and install it with `sudo dnf install ./CreaBIM-*-linux-x64.rpm`. Launch CreaBIM from your applications menu. |
-| **Other Linux distributions** | Download the `.tar.gz`, untar it and run `./creabim`. Needs WebKitGTK 4.1 and GTK 3. |
-| **macOS** | Download and open the universal `.dmg` from the [latest release](https://github.com/chopinregis/CreaBIM/releases/latest), then drag CreaBIM to Applications. The app isn't code-signed or notarized yet, so the first time macOS refuses to open it: open **System Settings › Privacy & Security** and choose **Open Anyway**. |
-| **From source** | Install Rust (stable), then `cargo run --release -p creabim-app`. |
+Build it from source: install Rust (stable, 1.95 or newer), then
 
-Windows may warn that the publisher is unknown, because the app isn't code-signed yet: choose *More info*, then *Run anyway*. Each release lists SHA-256 checksums.
+```sh
+cargo build --release -p creabim-app -p creabim-cli
+```
+
+The app is `target/release/modeldesk-bim` and the command line is `target/release/modeldesk`. To make an installer, run `packaging/windows/make-setup.ps1`, `packaging/linux/make-deb.sh`, `packaging/linux/make-rpm.sh` or `packaging/macos/make-dmg.sh`.
 
 ## Design in one tool, document in another: the seam
 
 Most practices run two programs and a handover between them: a modeller for the design, and a drafting or BIM tool for the permit set. Every revision crosses that boundary by hand.
 
-| The usual pipeline | CreaBIM |
+| The usual pipeline | ModelDesk BIM |
 |---|---|
 | 1. Concept massing (design tool) | **One element store**: walls, slabs, openings, levels, grids, rooms |
 | 2. Design development (design tool) | 3D view · live |
@@ -80,7 +60,7 @@ One edit lands in every view, in the same moment and the same undo step.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme/plan-ground-floor.png" alt="Part of the Maple Lane House ground-floor plan, drawn by CreaBIM"></td>
+<td width="50%"><img src="docs/readme/plan-ground-floor.png" alt="Part of the Maple Lane House ground-floor plan, drawn by ModelDesk BIM"></td>
 <td width="50%">
 
 ### Drawn from the model, not traced over it
@@ -117,7 +97,7 @@ Written in Rust and drawn on your graphics card. Sections and 3D drawings are bu
 
 ## The starter house
 
-CreaBIM 1.2 opens on **Ridgeline House**, a two-storey timber house on a sloping lot, with its site, structure, details and a permit set of sheets.
+ModelDesk BIM 1.2 opens on **Ridgeline House**, a two-storey timber house on a sloping lot, with its site, structure, details and a permit set of sheets.
 
 The 1.1 starter, the **Maple Lane House**, is still there under *New project › Earlier starter houses*. It is a contemporary two-storey family house with a kitchen wing, built to show what the program does and to be taken apart:
 
@@ -154,15 +134,15 @@ The 1.1 starter, the **Maple Lane House**, is still there under *New project ›
 - **Move, rotate, scale, duplicate and stretch:** G, R and S (and Shift+D to copy) work Blender-style on the selection in 3D, plans and sections, with axis keys and typed values. R then X or Y tilts; S then an axis scales along it only. Pick the pivot (median, bounds, each element's own, the active element or a 3D cursor placed with Shift+right-click).
 - **Selecting many:** Shift+click adds or removes, Ctrl+A selects everything, and a box, circle or lasso picks what lies inside (drag left to right) or what it touches (right to left), with a live count, on empty paper in plans and sections or after pressing B in 3D. The *Select* menu adds invert, select linked, select random, all of a type and select similar. Delete, move, copy and hide act on all of it.
 - **Divide and Split:** cut a wall, beam or part into even parts, panels or courses from a bar over the views, or split anything along a line you click.
-- **Copy, paste, hide:** Ctrl+C, Ctrl+X and Ctrl+V copy elements with their openings, also between two CreaBIM windows. H hides the selection, Shift+H shows only it, Alt+H shows everything again.
+- **Copy, paste, hide:** Ctrl+C, Ctrl+X and Ctrl+V copy elements with their openings, also between two ModelDesk BIM windows. H hides the selection, Shift+H shows only it, Alt+H shows everything again.
 - **Open and save with the system file picker,** with a list of recent files. In plans, drag a selected element to move it, or its square grips to stretch walls, slabs and grids; joined walls follow.
 - **Undo and redo** for every edit. Dragging a value in the properties panel undoes as one step.
 - **Plan drawings generated from the model:** walls cut at a set height, door swings, window symbols, slabs and masses in projection. Export as SVG at 1:100.
 - **Drag handles and snaps everywhere:** select a wall, slab, door or window and drag its handles in 3D or in plans to change length, height, thickness, width or sill. Snaps to ends, midpoints, intersections, edges, perpendiculars, guides and axes. Walls, slabs, doors, windows and masses can be drawn right in the 3D view.
 - **Booleans, guides and redraw:** subtract (or unite, intersect) any solid from a wall, slab or mass; the cutter stays as a movable ghost. Construction guides through two points or parallel to an edge. Redraw a wall's path or a slab's outline.
-- **Blender and FreeCAD, natively:** link a `.blend` or `.FCStd` file and its objects come in, reloading whenever the file is saved. Make any object a wall, slab, door or window with *Assign as*, or mark it in the file. Export glTF for Blender (with the [CreaBIM Link add-on](tools/blender-addon) for the way back) and FreeCAD documents.
+- **Blender and FreeCAD, natively:** link a `.blend` or `.FCStd` file and its objects come in, reloading whenever the file is saved. Make any object a wall, slab, door or window with *Assign as*, or mark it in the file. Export glTF for Blender (with the [ModelDesk BIM Link add-on](tools/blender-addon) for the way back) and FreeCAD documents.
 - **IFC in and out:** open IFC2X3, IFC4 and IFC4X3 files (walls, slabs, doors and windows become native elements, everything else a mesh with its class) and IFC5 (`.ifcx`, alpha); export IFC4 and IFC5.
-- **Project file:** `.creabim` is a SQLite file that keeps the undo history.
+- **Project file:** `.modeldesk` is a SQLite file that keeps the undo history.
 - **IFC4 export** with storeys, walls, slabs, openings, doors, windows and tessellated freeform elements. CI checks every export against the IFC schema and builds its geometry with [IfcOpenShell](https://ifcopenshell.org).
 - **IFC import** of IFC2X3, IFC4 and IFC4X3 files: straight walls, slabs on a storey and the doors and windows in those walls become native, editable elements; everything else with a body (columns, beams, roofs, stairs, furniture, terrain…) comes in as a free mesh that keeps its IFC class. Units, placements, mapped types, materials and GlobalIds are kept.
 - **IFC5 (experimental):** import and export of buildingSMART's alpha IFCX JSON format.
@@ -181,29 +161,29 @@ On Linux the app also needs a Vulkan or GL driver and `libxkbcommon-x11` at runt
 ### Command line
 
 ```sh
-cargo run -p creabim-cli -- sample house.creabim.json            # write the starter house
-cargo run -p creabim-cli -- sample-simple simple.creabim.json    # write the simple sample house
-cargo run -p creabim-cli -- save-db house.creabim.json house.creabim  # convert to a SQLite project file
-# every command that reads a model accepts a .creabim or a .creabim.json file
-cargo run -p creabim-cli -- ifc house.creabim.json house.ifc     # export IFC4
-cargo run -p creabim-cli -- import-ifc other.ifc other.creabim.json   # import IFC2X3/4/4X3
-cargo run -p creabim-cli -- ifcx house.creabim.json house.ifcx   # export IFC5 (IFCX)
-cargo run -p creabim-cli -- import-ifcx house.ifcx back.creabim.json
-cargo run -p creabim-cli -- glb house.creabim house.glb          # glTF for Blender, with element ids
-cargo run -p creabim-cli -- fcstd house.creabim house.FCStd      # FreeCAD document
-cargo run -p creabim-cli -- link house.creabim garden.blend out.creabim  # bring in a .blend or .FCStd
-cargo run -p creabim-cli -- plan house.creabim.json "Ground Floor" gf.svg
-cargo run -p creabim-cli -- views house.creabim.json             # list plans, sections, elevations
-cargo run -p creabim-cli -- view house.creabim.json "Section A-A" a.svg
-cargo run -p creabim-cli -- sheets house.creabim.json            # list sheets
-cargo run -p creabim-cli -- pdf house.creabim.json house.pdf      # every sheet, one PDF
-cargo run -p creabim-cli -- schedule house.creabim.json windows w.csv  # doors, windows, walls or slabs
-cargo run -p creabim-cli -- xlsx house.creabim.json house.xlsx  # every schedule and the take-off
+cargo run -p creabim-cli -- sample house.modeldesk.json            # write the starter house
+cargo run -p creabim-cli -- sample-simple simple.modeldesk.json    # write the simple sample house
+cargo run -p creabim-cli -- save-db house.modeldesk.json house.modeldesk  # convert to a SQLite project file
+# every command that reads a model accepts a .modeldesk or a .modeldesk.json file
+cargo run -p creabim-cli -- ifc house.modeldesk.json house.ifc     # export IFC4
+cargo run -p creabim-cli -- import-ifc other.ifc other.modeldesk.json   # import IFC2X3/4/4X3
+cargo run -p creabim-cli -- ifcx house.modeldesk.json house.ifcx   # export IFC5 (IFCX)
+cargo run -p creabim-cli -- import-ifcx house.ifcx back.modeldesk.json
+cargo run -p creabim-cli -- glb house.modeldesk house.glb          # glTF for Blender, with element ids
+cargo run -p creabim-cli -- fcstd house.modeldesk house.FCStd      # FreeCAD document
+cargo run -p creabim-cli -- link house.modeldesk garden.blend out.modeldesk  # bring in a .blend or .FCStd
+cargo run -p creabim-cli -- plan house.modeldesk.json "Ground Floor" gf.svg
+cargo run -p creabim-cli -- views house.modeldesk.json             # list plans, sections, elevations
+cargo run -p creabim-cli -- view house.modeldesk.json "Section A-A" a.svg
+cargo run -p creabim-cli -- sheets house.modeldesk.json            # list sheets
+cargo run -p creabim-cli -- pdf house.modeldesk.json house.pdf      # every sheet, one PDF
+cargo run -p creabim-cli -- schedule house.modeldesk.json windows w.csv  # doors, windows, walls or slabs
+cargo run -p creabim-cli -- xlsx house.modeldesk.json house.xlsx  # every schedule and the take-off
 python3 tools/validate_ifc.py house.ifc                          # needs: pip install ifcopenshell pytest
 # a whole model from a JSON description any script can write (docs/json-format.md)
-cargo run -p creabim-cli -- build examples/small-house.json small-house.creabim
+cargo run -p creabim-cli -- build examples/small-house.json small-house.modeldesk
 cargo run -p creabim-cli -- build --check my-model.json          # report problems by JSON path
-cargo run -p creabim-cli -- export-json house.creabim house.json  # and back to that format
+cargo run -p creabim-cli -- export-json house.modeldesk house.json  # and back to that format
 ```
 
 ## Using the app
@@ -243,20 +223,12 @@ Files: *File → Save* and *Open* use the system file picker and keep a list of 
 | `creabim-core` | Element store, edit transactions, undo history, Blender-style edit mesh, modifier stack, workplanes and transforms. Every edit is a reversible op, which later also powers version history and live collaboration. |
 | `creabim-geom` | Element geometry (walls with openings, slabs, meshes), plan drawing generation, picking. This is where OpenCascade plugs in for NURBS and B-rep work. |
 | `creabim-ifc` | IFC4 STEP writer, STEP reader and IFC2X3/IFC4/IFC4X3 importer, IFCX (IFC5 alpha) reader and writer. Element ids are IFC GlobalIds, so round trips keep identity. |
-| `creabim-store` | The `.creabim` project file: a SQLite database of the current elements plus the journal of every edit, so undo history survives closing the app. Records each edit incrementally (WAL) for cheap, crash-safe autosave. |
+| `creabim-store` | The `.modeldesk` project file: a SQLite database of the current elements plus the journal of every edit, so undo history survives closing the app. Records each edit incrementally (WAL) for cheap, crash-safe autosave. |
 | `creabim-app` | Desktop app: egui UI, wgpu 3D viewport rendered offscreen so any number of live views can exist. |
 | `creabim-cli` | Command-line export tools. |
 
 What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md); ideas are welcome in [Discussions](https://github.com/chopinregis/CreaBIM/discussions).
 
-## Contributing and support
-
-Contributions are welcome, in two kinds:
-- **Any time:** making CreaBIM work on more systems, bugs, tests, file exchange, the guide and translations.
-- **Proposal first:** new tools, workflows and interface changes. Show the idea working in your fork before the change comes in.
-
-AI-assisted work is welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how. Report a problem or share an idea through [Issues](https://github.com/chopinregis/CreaBIM/issues/new/choose). You can also [sponsor the work](https://github.com/sponsors/chopinregis); sponsoring never unlocks features.
-
 ## License
 
-CreaBIM is free software under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
+ModelDesk BIM is free software under the GNU General Public License v3.0 or later, as CreaBIM is. See [LICENSE](LICENSE). If you share it, share its source under the same licence and keep the credit.

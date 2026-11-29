@@ -1,6 +1,6 @@
 [package]
 name = "creabim-store"
-description = "The .creabim project file: a SQLite database of elements and edit history"
+description = "The .modeldesk project file: a SQLite database of elements and edit history"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

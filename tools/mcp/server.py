@@ -1,4 +1,4 @@
-"""Local MCP access to saved CreaBIM projects and the CreaBIM CLI."""
+"""Local MCP access to saved ModelDesk BIM projects and the ModelDesk BIM CLI."""
 
 import json
 import os
@@ -14,7 +14,7 @@ from mcp.types import ToolAnnotations
 
 import project
 
-mcp = FastMCP('CreaBIM')
+mcp = FastMCP('ModelDesk BIM')
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 CREATE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 DESTRUCTIVE = ToolAnnotations(readOnlyHint=False, destructiveHint=True, openWorldHint=False)
@@ -22,28 +22,28 @@ DESTRUCTIVE = ToolAnnotations(readOnlyHint=False, destructiveHint=True, openWorl
 
 def run_cli(*args: str) -> tuple[str, str]:
     root = Path(__file__).resolve().parents[2]
-    configured = os.environ.get('CREABIM_CLI')
-    binary = 'creabim.exe' if os.name == 'nt' else 'creabim'
+    configured = os.environ.get('MODELDESK_CLI')
+    binary = 'modeldesk.exe' if os.name == 'nt' else 'modeldesk'
     candidates = [configured] if configured else [
         shutil.which(binary), root / 'target' / 'release' / binary,
         root / 'target' / 'debug' / binary,
     ]
     executable = next((str(p) for p in candidates if p and Path(p).is_file()), None)
     if executable is None:
-        raise RuntimeError('CreaBIM CLI not found. Set CREABIM_CLI to the executable path.')
+        raise RuntimeError('ModelDesk BIM CLI not found. Set MODELDESK_CLI to the executable path.')
     try:
         result = subprocess.run([executable, *args], capture_output=True, text=True,
                                 timeout=120, check=False)
     except (OSError, subprocess.TimeoutExpired) as e:
-        raise RuntimeError(f'Could not run CreaBIM CLI: {e}') from e
+        raise RuntimeError(f'Could not run ModelDesk BIM CLI: {e}') from e
     if result.returncode:
-        raise ValueError((result.stderr or result.stdout or 'CreaBIM command failed').strip())
+        raise ValueError((result.stderr or result.stdout or 'ModelDesk BIM command failed').strip())
     return result.stdout.strip(), result.stderr.strip()
 
 
 @mcp.tool(annotations=READ_ONLY, structured_output=True)
 def inspect_project(project_path: str) -> dict[str, Any]:
-    """Read metadata and element count from a saved .creabim project."""
+    """Read metadata and element count from a saved .modeldesk project."""
     return project.inspect_project(project_path)
 
 
@@ -62,7 +62,7 @@ def get_element(project_path: str, element_id: str) -> dict[str, Any]:
 
 @mcp.tool(annotations=READ_ONLY, structured_output=True)
 def get_schema() -> dict[str, Any]:
-    """Return the JSON schema for CreaBIM model specifications."""
+    """Return the JSON schema for ModelDesk BIM model specifications."""
     return json.loads(run_cli('json-schema')[0])
 
 
@@ -75,11 +75,11 @@ def check_spec(spec_path: str) -> dict[str, Any]:
 
 @mcp.tool(annotations=CREATE, structured_output=True)
 def build_project(spec_path: str, output_path: str) -> dict[str, Any]:
-    """Build a new .creabim project from a spec. Existing files are never replaced."""
+    """Build a new .modeldesk project from a spec. Existing files are never replaced."""
     spec = Path(spec_path).expanduser().absolute()
     output = Path(output_path).expanduser().absolute()
-    if output.suffix.lower() != '.creabim':
-        raise ValueError('Output must have the .creabim extension')
+    if output.suffix.lower() != '.modeldesk':
+        raise ValueError('Output must have the .modeldesk extension')
 
     def check_destination():
         for path in (output, *(Path(str(output) + suffix) for suffix in ('-wal', '-shm', '-journal'))):
@@ -89,7 +89,7 @@ def build_project(spec_path: str, output_path: str) -> dict[str, Any]:
     check_destination()
     if not output.parent.is_dir():
         raise ValueError(f'Output directory does not exist: {output.parent}')
-    with tempfile.TemporaryDirectory(prefix='.creabim-mcp-', dir=output.parent) as tmp:
+    with tempfile.TemporaryDirectory(prefix='.modeldesk-mcp-', dir=output.parent) as tmp:
         candidate = Path(tmp) / output.name
         report, warnings = run_cli('build', str(spec), str(candidate))
         check_destination()
@@ -112,12 +112,12 @@ def _opening(wall_id: str, center: float | None, opening_type_id: str | None,
     raise ValueError('Provide center and opening_type_id, or name, offset, width, height and sill')
 
 
-if os.environ.get('CREABIM_MCP_PORT') and os.environ.get('CREABIM_MCP_TOKEN'):
+if os.environ.get('MODELDESK_MCP_PORT') and os.environ.get('MODELDESK_MCP_TOKEN'):
     def live_call(command: str, args: dict[str, Any], document_id: str | None = None,
                   expected_revision: int | None = None) -> dict[str, Any]:
-        token = os.environ['CREABIM_MCP_TOKEN']
+        token = os.environ['MODELDESK_MCP_TOKEN']
         try:
-            port = int(os.environ['CREABIM_MCP_PORT'])
+            port = int(os.environ['MODELDESK_MCP_PORT'])
             if not 1 <= port <= 65535 or len(token) < 32:
                 raise ValueError
         except ValueError:

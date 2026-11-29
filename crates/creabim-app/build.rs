@@ -1,5 +1,5 @@
 //! Records the commit and the day the app was built, for About CreaBIM,
-//! and on Windows gives the .exe its icon: the weaver and its nest.
+//! and on Windows gives the .exe its icon: the house on the desk.
 
 use std::process::Command;
 
@@ -16,11 +16,11 @@ fn main() {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs() / 86_400)
         .unwrap_or(0);
-    println!("cargo:rustc-env=CREABIM_COMMIT={commit}");
-    println!("cargo:rustc-env=CREABIM_BUILD_DAY={day}");
+    println!("cargo:rustc-env=MODELDESK_COMMIT={commit}");
+    println!("cargo:rustc-env=MODELDESK_BUILD_DAY={day}");
     println!("cargo:rerun-if-changed=../../.git/HEAD");
     println!("cargo:rerun-if-changed=../../.git/refs/heads");
-    println!("cargo:rerun-if-changed=assets/logo/creabim.ico");
+    println!("cargo:rerun-if-changed=assets/logo/modeldesk.ico");
     exe_icon();
 }
 
@@ -28,16 +28,19 @@ fn main() {
 fn exe_icon() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         let mut res = winresource::WindowsResource::new();
-        res.set_icon("assets/logo/creabim.ico");
+        res.set_icon("assets/logo/modeldesk.ico");
         // who made it, in the .exe's Properties › Details
-        res.set("ProductName", "CreaBIM");
-        res.set("FileDescription", "CreaBIM, open-source BIM modeller");
-        res.set("CompanyName", "Regis Benoit Brice Nde Tene");
+        res.set("ProductName", "ModelDesk BIM");
+        res.set(
+            "FileDescription",
+            "ModelDesk BIM, open-source BIM modeller (modified from CreaBIM)",
+        );
+        res.set("CompanyName", "ModelDesk BIM, based on CreaBIM");
         res.set(
             "LegalCopyright",
-            "Copyright 2026 Regis Benoit Brice Nde Tene. GPL-3.0-or-later.",
+            "Copyright 2026 Regis Benoit Brice Nde Tene (CreaBIM). Modified 2026. GPL-3.0-or-later.",
         );
-        res.set("OriginalFilename", "CreaBIM.exe");
+        res.set("OriginalFilename", "ModelDeskBIM.exe");
         if let Err(e) = res.compile() {
             println!("cargo:warning=the .exe icon was not embedded: {e}");
         }

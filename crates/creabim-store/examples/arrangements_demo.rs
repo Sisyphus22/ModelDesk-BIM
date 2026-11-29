@@ -7,7 +7,7 @@
 //! side from outside, the window schedule with its Arrangement column and
 //! 3D views from the front and the back.
 //!
-//! `cargo run -p creabim-store --example arrangements_demo -- arrangements.creabim`
+//! `cargo run -p creabim-store --example arrangements_demo -- arrangements.modeldesk`
 
 use creabim_core::cells::WindowStyle;
 use creabim_core::{
@@ -24,7 +24,7 @@ fn v(x: f64, y: f64) -> DVec2 {
 fn main() {
     let out = std::env::args()
         .nth(1)
-        .unwrap_or("arrangements.creabim".into());
+        .unwrap_or("arrangements.modeldesk".into());
     let mut doc = Document::new();
     let ground = Element::new(
         "Ground Floor",

@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time to report this. Every report helps make CreaBIM better.
+        Thank you for taking the time to report this. Every report helps make ModelDesk BIM better.
 
-        **The quickest way:** in CreaBIM, choose **Help › Report a problem…**. It saves one `.zip` with your CreaBIM version, your system and graphics card, and the app's log. Nothing is sent anywhere by the app. It asks whether to include your project; you can say no. Then drag that `.zip` into the box at the bottom of this form.
+        **The quickest way:** in ModelDesk BIM, choose **Help › Report a problem…**. It saves one `.zip` with your ModelDesk BIM version, your system and graphics card, and the app's log. Nothing is sent anywhere by the app. It asks whether to include your project; you can say no. Then drag that `.zip` into the box at the bottom of this form.
 
   - type: textarea
     id: what
@@ -34,8 +34,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: CreaBIM version
-      description: In Help › About CreaBIM, for example "1.2.1".
+      label: ModelDesk BIM version
+      description: In Help › About ModelDesk BIM, for example "1.2.1".
       placeholder: "1.2.1"
     validations:
       required: true

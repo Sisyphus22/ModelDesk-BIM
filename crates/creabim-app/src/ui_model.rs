@@ -191,7 +191,7 @@ mod tests {
         let items = vec![
             Item::new("save", "Save").key("Ctrl+S"),
             Item::Separator,
-            Item::sub("Open recent", vec![Item::new("recent:0", "a.creabim")]).icon("folder"),
+            Item::sub("Open recent", vec![Item::new("recent:0", "a.modeldesk")]).icon("folder"),
             Item::new("snap:0", "Endpoint").checked(true).keep_open(),
         ];
         let j = list(&items);

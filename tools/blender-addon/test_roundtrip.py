@@ -3,8 +3,8 @@
 
     python test_roundtrip.py HOUSE.glb OUT.blend
 
-Loads the CreaBIM export with the add-on, makes the first wall 1 m longer,
-adds a box marked as a slab, and saves OUT.blend for `creabim link`.
+Loads the ModelDesk BIM export with the add-on, makes the first wall 1 m longer,
+adds a box marked as a slab, and saves OUT.blend for `modeldesk link`.
 """
 import os
 import sys

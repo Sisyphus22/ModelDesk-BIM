@@ -77,8 +77,11 @@ fn a_wall_another_tool_clipped_comes_in_with_its_clip() {
     // From another tool the clip is applied and the wall is its shape, as
     // a mesh; CreaBIM's own walls still come back native (above)
     let m = layered_house();
-    let ifc =
-        export_ifc4(&m, &ExportOptions::default()).replacen("'CreaBIM','')", "'Bonsai','')", 1);
+    let ifc = export_ifc4(&m, &ExportOptions::default()).replacen(
+        "'ModelDesk BIM','')",
+        "'Bonsai','')",
+        1,
+    );
     assert!(
         ifc.contains("'Bonsai','')"),
         "the header names another tool"

@@ -1,4 +1,4 @@
-//! `creabim template-set`: one of CreaBIM's template sets made into a
+//! `modeldesk template-set`: one of CreaBIM's template sets made into a
 //! project file a new project starts from (Template sets REV01). The
 //! work is `creabim_geom::templateset::apply`, the same New project does.
 

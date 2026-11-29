@@ -121,10 +121,10 @@ pub const CONTENTS: &str = "contents";
 
 /// The pictures the pages show, by the path they are written with.
 pub const IMAGES: &[(&str, &[u8])] = &[
-    // the logo: the weaver and its nest (assets/logo)
+    // the logo: the house on its desk (assets/logo)
     (
-        "img/creabim-lockup.png",
-        include_bytes!("../assets/logo/png/creabim-lockup-640x200.png"),
+        "img/modeldesk-lockup.png",
+        include_bytes!("../assets/logo/png/modeldesk-lockup-640x200.png"),
     ),
     img!("interface"),
     img!("palette"),
@@ -818,8 +818,8 @@ pub fn shown(md: &str) -> String {
 
 /// The commit and day this app was built: `3b056f4 · 4 Nov 2026`.
 pub fn build() -> String {
-    let day: i64 = env!("CREABIM_BUILD_DAY").parse().unwrap_or(0);
-    format!("{} · {}", env!("CREABIM_COMMIT"), date_of_day(day))
+    let day: i64 = env!("MODELDESK_BUILD_DAY").parse().unwrap_or(0);
+    format!("{} · {}", env!("MODELDESK_COMMIT"), date_of_day(day))
 }
 
 /// The version line of About CreaBIM: `Version 0.1.0 · build 3b056f4 · 4 Nov 2026`.
@@ -845,12 +845,12 @@ fn date_of_day(z: i64) -> String {
 }
 
 /// The white lockup, for dark themes.
-const LOCKUP_WHITE: &[u8] = include_bytes!("../assets/logo/png/creabim-lockup-white-640x200.png");
+const LOCKUP_WHITE: &[u8] = include_bytes!("../assets/logo/png/modeldesk-lockup-white-640x200.png");
 
 /// A picture as a `data:` address, for the Help panel's page; on a dark
 /// theme the logo is the white one.
 pub fn data_url_for(path: &str, dark: bool) -> Option<String> {
-    if dark && path == "img/creabim-lockup.png" {
+    if dark && path == "img/modeldesk-lockup.png" {
         return Some(format!("data:image/png;base64,{}", base64(LOCKUP_WHITE)));
     }
     let (_, bytes) = IMAGES.iter().find(|i| i.0 == path)?;
@@ -1182,9 +1182,9 @@ mod tests {
 
     #[test]
     fn about_shows_the_lockup_in_the_themes_colour() {
-        assert!(text("about").unwrap().contains("img/creabim-lockup.png"));
-        let light = data_url_for("img/creabim-lockup.png", false).unwrap();
-        let dark = data_url_for("img/creabim-lockup.png", true).unwrap();
+        assert!(text("about").unwrap().contains("img/modeldesk-lockup.png"));
+        let light = data_url_for("img/modeldesk-lockup.png", false).unwrap();
+        let dark = data_url_for("img/modeldesk-lockup.png", true).unwrap();
         assert!(light.starts_with("data:image/png;base64,"));
         assert_ne!(light, dark);
     }

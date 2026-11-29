@@ -330,7 +330,7 @@ impl CreaBimApp {
         let mut out = vec![];
         if self.time.book.tracking != Tracking::Off {
             out.push(json!({"kind": "button", "id": "time.manual", "icon": "plus", "label": "Manual entry",
-                "hint": "Time spent outside CreaBIM: a site visit, a meeting, a call"}));
+                "hint": "Time spent outside ModelDesk BIM: a site visit, a meeting, a call"}));
             out.push(json!({"kind": "button", "id": "time.csv", "icon": "download", "label": "Timesheet CSV",
                 "hint": "Every entry with its stage, person and activity split, for a spreadsheet or your books"}));
             out.push(json!({"kind": "button", "id": "time.pdf", "icon": "file-text", "label": "Timesheet PDF",
@@ -878,21 +878,21 @@ mod tests {
     fn saving_keeps_the_time_beside_the_project_never_inside_it() {
         let mut app = test_app();
         let ctx = egui::Context::default();
-        let dir = std::env::temp_dir().join(format!("creabim-time-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("modeldesk-time-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        app.path = dir.join("house.creabim").display().to_string();
+        app.path = dir.join("house.modeldesk").display().to_string();
         app.time_frame(&ctx);
         app.time_action(&ctx, "time.on", "");
         app.time_action(&ctx, "time.manual", "");
         app.save_file().unwrap();
-        let beside = dir.join("house.creabim-time");
+        let beside = dir.join("house.modeldesk-time");
         assert!(beside.exists());
         let back = crate::projecttime::load(&app.path).unwrap();
         assert_eq!(back.entries.len(), 1);
         // Save as: the time goes with the project
-        app.path = dir.join("house 2.creabim").display().to_string();
+        app.path = dir.join("house 2.modeldesk").display().to_string();
         app.save_file().unwrap();
-        assert!(dir.join("house 2.creabim-time").exists());
+        assert!(dir.join("house 2.modeldesk-time").exists());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

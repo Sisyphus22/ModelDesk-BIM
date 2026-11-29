@@ -7,7 +7,7 @@ use std::path::Path;
 /// The file format this build writes, stored in `PRAGMA user_version`.
 pub const FORMAT_VERSION: i32 = 1;
 
-/// `PRAGMA application_id` of every `.creabim` file ("CRBI"), so a random
+/// `PRAGMA application_id` of every `.modeldesk` file ("CRBI"), so a random
 /// SQLite database is recognised as "not a project" rather than misread.
 pub(crate) const APPLICATION_ID: i32 = 0x4352_4249;
 

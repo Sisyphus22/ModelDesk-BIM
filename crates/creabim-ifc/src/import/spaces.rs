@@ -87,7 +87,7 @@ impl Importer<'_> {
         }
         if skipped > 0 {
             self.g.warnings.add(format!(
-                "{skipped} spaces have no flat outline CreaBIM can read and were left out"
+                "{skipped} spaces have no flat outline ModelDesk BIM can read and were left out"
             ));
         }
         let mut virtuals: Vec<u64> = self.ids("IFCVIRTUALELEMENT").to_vec();

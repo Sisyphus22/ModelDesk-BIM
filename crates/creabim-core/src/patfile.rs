@@ -244,7 +244,7 @@ pub fn recipe_lines(r: &Recipe) -> Option<Vec<HatchLine>> {
 /// Write patterns as a `.pat` file (Revit style: millimetres, each with
 /// its type). Returns the text and the names left out (no line form).
 pub fn write(patterns: &[HatchPattern]) -> (String, Vec<String>) {
-    let mut s = String::from(";%UNITS=MM\n;%VERSION=3.0\n;; Written by CreaBIM\n");
+    let mut s = String::from(";%UNITS=MM\n;%VERSION=3.0\n;; Written by ModelDesk BIM\n");
     let mut left = vec![];
     for p in patterns {
         let Some(lines) = lines_of(p) else {

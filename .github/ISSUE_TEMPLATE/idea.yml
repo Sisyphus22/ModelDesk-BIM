@@ -1,12 +1,12 @@
 name: An idea or a wish
-description: Something you'd like CreaBIM to do, or to do differently.
+description: Something you'd like ModelDesk BIM to do, or to do differently.
 title: "[Idea] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you! Ideas from people who use CreaBIM shape what comes next.
+        Thank you! Ideas from people who use ModelDesk BIM shape what comes next.
 
   - type: textarea
     id: what
@@ -21,7 +21,7 @@ body:
     id: today
     attributes:
       label: How do you do it today?
-      description: In CreaBIM, or in another program you know.
+      description: In ModelDesk BIM, or in another program you know.
     validations:
       required: false
 

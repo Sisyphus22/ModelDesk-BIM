@@ -1,3 +1,5 @@
+> This is the contributing guide of CreaBIM, which ModelDesk BIM is a modified version of (see [NOTICE.md](NOTICE.md)). It applies to changes sent to CreaBIM.
+
 # Contributing to CreaBIM
 
 Thank you for wanting to help! CreaBIM is a free, open-source BIM modeller, designed and built by an architect, in the open.

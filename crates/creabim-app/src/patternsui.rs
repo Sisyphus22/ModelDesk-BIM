@@ -4257,7 +4257,7 @@ impl CreaBimApp {
         }
         let Some(path) = rfd::FileDialog::new()
             .set_title("Export hatch patterns")
-            .set_file_name("creabim.pat")
+            .set_file_name("modeldesk.pat")
             .add_filter("Hatch patterns (.pat)", &["pat"])
             .save_file()
         else {

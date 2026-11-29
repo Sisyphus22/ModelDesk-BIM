@@ -312,7 +312,7 @@ impl CreaBimApp {
                 if let Some(to) = rfd::FileDialog::new()
                     .set_title("Save the problem report")
                     .add_filter("Zip", &["zip"])
-                    .set_file_name(format!("CreaBIM-report-{secs}.zip"))
+                    .set_file_name(format!("ModelDesk BIM-report-{secs}.zip"))
                     .save_file()
                 {
                     self.report_phase = ReportPhase::Writing(to);
@@ -343,7 +343,7 @@ impl CreaBimApp {
                 match std::fs::write(&to, bytes) {
                     Ok(()) => {
                         self.status = format!(
-                            "Report saved: {}. Attach it to a GitHub issue or an email{}.",
+                            "Report saved: {}. Attach it to a bug report or an email{}.",
                             to.display(),
                             if with_project {
                                 "; it holds your project"
@@ -467,8 +467,8 @@ impl CreaBimApp {
             .collect();
         let mut summary = String::new();
         let mut put = |k: &str, v: String| summary.push_str(&format!("{k}: {v}\n"));
-        put("CreaBIM", env!("CARGO_PKG_VERSION").to_string());
-        put("Build", env!("CREABIM_COMMIT").to_string());
+        put("ModelDesk BIM", env!("CARGO_PKG_VERSION").to_string());
+        put("Build", env!("MODELDESK_COMMIT").to_string());
         put("System", os_version());
         put("Graphics", gpu());
         put("Theme", self.shell.theme.id().to_string());
@@ -535,7 +535,7 @@ mod tests {
     #[test]
     fn a_report_zip_has_its_files_whole() {
         let files = vec![
-            ("summary.txt".to_string(), b"CreaBIM: 1.1.0".to_vec()),
+            ("summary.txt".to_string(), b"ModelDesk BIM: 1.1.0".to_vec()),
             ("activity.log".to_string(), vec![7u8; 1000]),
         ];
         let z = zip(&files);
@@ -548,14 +548,14 @@ mod tests {
             .windows(11)
             .position(|w| w == b"summary.txt")
             .expect("its name");
-        assert_eq!(&z[i + 11..i + 11 + 14], b"CreaBIM: 1.1.0");
+        assert_eq!(&z[i + 11..i + 11 + 20], b"ModelDesk BIM: 1.1.0");
         let crc = u32::from_le_bytes([z[14], z[15], z[16], z[17]]);
-        assert_eq!(crc, creabim_geom::raster::crc32(b"CreaBIM: 1.1.0"));
+        assert_eq!(crc, creabim_geom::raster::crc32(b"ModelDesk BIM: 1.1.0"));
     }
 }
 
 /// What Report a problem says it does.
-const REPORT_LINE: &str = "CreaBIM saves one file to attach to a GitHub issue or an email: what it did lately, the steps that were slow, any crash, your settings, your system and graphics card. Nothing is sent anywhere.";
+const REPORT_LINE: &str = "ModelDesk BIM saves one file to attach to a bug report or an email: what it did lately, the steps that were slow, any crash, your settings, your system and graphics card. Nothing is sent anywhere.";
 
 /// Where the Report a problem card is.
 #[derive(Clone, Debug, Default)]

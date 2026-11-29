@@ -6,7 +6,7 @@
 //! plan, the front elevation from outside and from inside, a section
 //! through the entrance, the door and window schedules and a 3D view.
 //!
-//! `cargo run -p creabim-store --example assembly_demo -- assemblies.creabim`
+//! `cargo run -p creabim-store --example assembly_demo -- assemblies.modeldesk`
 
 use creabim_core::cells::{Assembly, Cell, Mechanism, WindowStyle};
 use creabim_core::{
@@ -43,7 +43,7 @@ fn assembly(
 fn main() {
     let out = std::env::args()
         .nth(1)
-        .unwrap_or("assemblies.creabim".into());
+        .unwrap_or("assemblies.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

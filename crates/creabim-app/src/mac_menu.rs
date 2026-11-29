@@ -14,7 +14,7 @@ use objc2_foundation::NSString;
 use std::cell::RefCell;
 
 const MENUS: [(&str, &str); 7] = [
-    ("CreaBIM", "menu:CreaBIM"),
+    ("ModelDesk BIM", "menu:CreaBIM"),
     ("File", "menu:File"),
     ("Edit", "menu:Edit"),
     ("View", "menu:View"),
@@ -169,7 +169,7 @@ fn append_items(
             } => {
                 let title = if id == "app.exit" {
                     append_app_items(mtm, menu);
-                    "Quit CreaBIM"
+                    "Quit ModelDesk BIM"
                 } else {
                     label
                 };
@@ -217,7 +217,12 @@ fn append_app_items(mtm: MainThreadMarker, menu: &NSMenu) {
     services.setAutoenablesItems(true);
     NSApplication::sharedApplication(mtm).setServicesMenu(Some(&services));
     menu.addItem(&NSMenuItem::separatorItem(mtm));
-    menu.addItem(&menu_item(mtm, "Hide CreaBIM", Some(sel!(hide:)), "h"));
+    menu.addItem(&menu_item(
+        mtm,
+        "Hide ModelDesk BIM",
+        Some(sel!(hide:)),
+        "h",
+    ));
     let hide_others = menu_item(mtm, "Hide Others", Some(sel!(hideOtherApplications:)), "h");
     hide_others
         .setKeyEquivalentModifierMask(NSEventModifierFlags::Command | NSEventModifierFlags::Option);
@@ -353,16 +358,16 @@ mod tests {
         let mut app = super::super::test_app();
         let ctx = egui::Context::default();
         app.recent = crate::files::Recent::default();
-        app.recent.files = vec!["recent.creabim".into()];
+        app.recent.files = vec!["recent.modeldesk".into()];
 
         app.close_ask = true;
         app.run_mac_actions(&ctx, vec!["recent.clear".into()]);
-        assert_eq!(app.recent.files, ["recent.creabim"]);
+        assert_eq!(app.recent.files, ["recent.modeldesk"]);
 
         app.close_ask = false;
         app.save_as();
         app.run_mac_actions(&ctx, vec!["recent.clear".into()]);
-        assert_eq!(app.recent.files, ["recent.creabim"]);
+        assert_eq!(app.recent.files, ["recent.modeldesk"]);
 
         app.save_as_dialog = None;
         app.run_mac_actions(&ctx, vec!["recent.clear".into()]);

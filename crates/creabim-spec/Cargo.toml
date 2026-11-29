@@ -1,6 +1,6 @@
 [package]
 name = "creabim-spec"
-description = "The open JSON model format: a documented, versioned description of levels, walls, openings, slabs, roofs, views and sheets that builds a CreaBIM model, and the export back to it"
+description = "The open JSON model format: a documented, versioned description of levels, walls, openings, slabs, roofs, views and sheets that builds a ModelDesk BIM model, and the export back to it"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

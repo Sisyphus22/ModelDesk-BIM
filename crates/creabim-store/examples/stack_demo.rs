@@ -5,7 +5,7 @@
 //! treads, and every storey takes them. Last, the third floor's stair is
 //! released and made steeper on its own.
 //!
-//! `cargo run -p creabim-store --example stack_demo -- stack.creabim`
+//! `cargo run -p creabim-store --example stack_demo -- stack.modeldesk`
 
 use creabim_core::members::{self, RailExtend, StairFinish, StairLine};
 use creabim_core::{
@@ -23,7 +23,7 @@ fn rect(a: DVec2, b: DVec2) -> Vec<DVec2> {
 }
 
 fn main() {
-    let out = std::env::args().nth(1).unwrap_or("stack.creabim".into());
+    let out = std::env::args().nth(1).unwrap_or("stack.modeldesk".into());
     let mut doc = Document::new();
 
     let names = [

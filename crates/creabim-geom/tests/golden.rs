@@ -15,7 +15,7 @@
 //! the new fingerprints:
 //!
 //! ```text
-//! CREABIM_BLESS=1 cargo test -p creabim-geom --test golden
+//! MODELDESK_BLESS=1 cargo test -p creabim-geom --test golden
 //! ```
 //!
 //! Coordinates are compared to a tenth of a paper millimetre: closer than
@@ -176,7 +176,7 @@ fn check(model_name: &str, m: &Model) {
         now.push_str(&format!("{view} | {}\n", fingerprint(svg)));
     }
     let path = golden_dir().join(format!("{model_name}.txt"));
-    if std::env::var_os("CREABIM_BLESS").is_some() {
+    if std::env::var_os("MODELDESK_BLESS").is_some() {
         std::fs::create_dir_all(golden_dir()).unwrap();
         std::fs::write(&path, &now).unwrap();
         return;
@@ -207,7 +207,7 @@ fn check(model_name: &str, m: &Model) {
     }
     panic!(
         "{model_name}: {} of {} drawings changed. What was drawn is in {}.\n\
-         If the change is meant, look at it, then run with CREABIM_BLESS=1.\n\n{}",
+         If the change is meant, look at it, then run with MODELDESK_BLESS=1.\n\n{}",
         changes.len(),
         now.len(),
         out.display(),

@@ -9,7 +9,7 @@ use glam::{DVec2, DVec3};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
-/// JSON with its object keys kept in order, for what CreaBIM writes (the
+/// JSON with its object keys kept in order, for what ModelDesk BIM writes (the
 /// export and the schema): `id` first, then the fields in the order the
 /// docs give them.
 #[derive(Clone, Debug, PartialEq)]

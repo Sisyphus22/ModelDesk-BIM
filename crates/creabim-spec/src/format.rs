@@ -8,7 +8,7 @@ use crate::{spec_enum, spec_struct};
 use glam::{DVec2, DVec3};
 use std::collections::BTreeMap;
 
-/// The newest version of the format this CreaBIM reads and writes.
+/// The newest version of the format this ModelDesk BIM reads and writes.
 pub const VERSION: u32 = 1;
 
 spec_struct! {
@@ -17,9 +17,9 @@ spec_struct! {
     /// what elements use to refer to each other (a door names its wall's
     /// id, a plan names its level's id).
     pub struct Model {
-        /// Where an editor finds this schema; ignored by CreaBIM.
+        /// Where an editor finds this schema; ignored by ModelDesk BIM.
         schema as "$schema": Option<String>,
-        /// The format version the file is written to. This CreaBIM reads 1.
+        /// The format version the file is written to. This ModelDesk BIM reads 1.
         version: u32,
         /// The unit every length in the file is in, except the sizes and
         /// positions on sheets, which are always paper millimetres.
@@ -123,7 +123,7 @@ spec_struct! {
         id: String,
         /// Shown in the app; the id when left out.
         name: Option<String>,
-        /// A material of CreaBIM's library, by name ("Concrete, cast in
+        /// A material of ModelDesk BIM's library, by name ("Concrete, cast in
         /// place"), to start from.
         library: Option<String>,
         hatch: Option<Hatch>,
@@ -1624,13 +1624,13 @@ spec_enum! {
 }
 
 spec_struct! {
-    /// Furniture or a fixture from CreaBIM's catalogue.
+    /// Furniture or a fixture from ModelDesk BIM's catalogue.
     pub struct Object {
         id: String,
         name: Option<String>,
         mark: Option<String>,
         level: String,
-        /// The catalogue object's key: "starter/sofa-3" (`creabim
+        /// The catalogue object's key: "starter/sofa-3" (`modeldesk
         /// catalogue` lists them; "starter/" may be left out).
         catalogue: String,
         /// Where it goes in plan: its origin (the middle of its back
@@ -1920,7 +1920,7 @@ spec_struct! {
         /// A bend in the leader.
         elbow: Option<DVec2>,
         colour: Option<Colour>,
-        /// Drawn as a CreaBIM symbol instead of as text, `text` going in
+        /// Drawn as a ModelDesk BIM symbol instead of as text, `text` going in
         /// the symbol's slot when it has one.
         symbol: Option<NoteSymbol>,
     }

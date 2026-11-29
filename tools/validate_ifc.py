@@ -1,4 +1,4 @@
-"""Validate a CreaBIM IFC export with IfcOpenShell.
+"""Validate a ModelDesk BIM IFC export with IfcOpenShell.
 
 Checks the file against the IFC schema, then builds geometry for every
 product to prove other software can read it. A grid has no body to build,

@@ -4,7 +4,7 @@
 //! `creabim_core::ridgeline::hero_views_sheet`, the one the starter house
 //! opens with.
 //!
-//! `cargo run --profile fast -p creabim-app --example showcase_views_sheet -- <model.creabim> <views-dir>`
+//! `cargo run --profile fast -p creabim-app --example showcase_views_sheet -- <model.modeldesk> <views-dir>`
 
 use creabim_core::ridgeline::{hero_views_sheet, HeroPicture, HERO_VIEWS};
 use std::path::Path;

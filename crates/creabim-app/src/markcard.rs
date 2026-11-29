@@ -608,7 +608,7 @@ impl CreaBimApp {
                         .and_then(|p| p.parent().map(|d| d.to_path_buf()))
                 };
                 self.status = match what.as_str() {
-                    "export.glb" => format!("Exported {path}. In Blender: File > Import > glTF, or use the CreaBIM add-on."),
+                    "export.glb" => format!("Exported {path}. In Blender: File > Import > glTF, or use the ModelDesk BIM add-on."),
                     SHEETS_FMT => format!("Exported {} to {path}", plural(w.count, "sheet")),
                     _ => format!("Exported {path}"),
                 };
@@ -768,8 +768,8 @@ impl CreaBimApp {
                         "key": "ifcbody",
                         "on": self.shell.settings.ifc_body,
                         "rows": [
-                            {"id": "modelled", "title": "As modelled elements (recommended)", "line": "Each wall and slab is one IfcWall or IfcSlab, its layers carried as its layer set. Every BIM program reads it, and it comes back into CreaBIM as it went out."},
-                            {"id": "joined", "title": "Joined shapes, as drawn", "line": "Bodies cut where walls run through slabs, as CreaBIM shows them: for coordination and clash checks. A cut slab may come back as a generic shape."},
+                            {"id": "modelled", "title": "As modelled elements (recommended)", "line": "Each wall and slab is one IfcWall or IfcSlab, its layers carried as its layer set. Every BIM program reads it, and it comes back into ModelDesk BIM as it went out."},
+                            {"id": "joined", "title": "Joined shapes, as drawn", "line": "Bodies cut where walls run through slabs, as ModelDesk BIM shows them: for coordination and clash checks. A cut slab may come back as a generic shape."},
                             {"id": "layers", "title": "Layers as separate elements", "line": "The structure stays the IfcWall or IfcSlab; finishes, insulation and membranes become IfcCovering, each covering its element. For trades and quantities by layer."},
                         ],
                         "note": "Doors, windows, openings and everything else go out the same way in all three.",
@@ -834,13 +834,13 @@ impl CreaBimApp {
                         .unwrap_or_default();
                     s["line"] = if meshes == 0 {
                         format!(
-                            "{}{took} · {} came in as CreaBIM elements.",
+                            "{}{took} · {} came in as ModelDesk BIM elements.",
                             r.schema,
                             plural(all, "element")
                         )
                     } else {
                         format!(
-                            "{}{took} · {} came in as CreaBIM elements, {} as meshes.",
+                            "{}{took} · {} came in as ModelDesk BIM elements, {} as meshes.",
                             r.schema,
                             plural(all - meshes, "element"),
                             meshes
@@ -918,7 +918,7 @@ impl CreaBimApp {
         self.load_model(imported.model);
         self.watch = Default::default();
         self.recent.add(path);
-        self.path = with_extension(path, "creabim");
+        self.path = with_extension(path, "modeldesk");
         self.status = format!(
             "Opened {} ({}): {n} elements{}. Save keeps it as {}.",
             file_label(path),

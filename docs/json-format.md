@@ -1,18 +1,18 @@
-# The CreaBIM model JSON format
+# The ModelDesk BIM model JSON format
 
 A plain JSON file that describes a building model: levels, grids, walls
 with their types and layers, doors and windows placed by wall and offset,
 slabs with holes, roofs, columns, beams, stairs, railings, extrusions and
 sweeps, site elements, furniture from the catalogue, rooms, views and
 sheets with views placed on them. Any script, in any language, can write
-one, and the `creabim` command-line tool turns it into a project you can
-open in the app. Nothing has to be compiled against CreaBIM's code.
+one, and the `modeldesk` command-line tool turns it into a project you can
+open in the app. Nothing has to be compiled against ModelDesk BIM's code.
 
 ```sh
-creabim build house.json house.creabim     # build a project
-creabim build --check house.json           # only check the file
-creabim export-json house.creabim out.json # describe a project in the format
-creabim json-schema creabim-model.schema.json
+modeldesk build house.json house.modeldesk     # build a project
+modeldesk build --check house.json           # only check the file
+modeldesk export-json house.modeldesk out.json # describe a project in the format
+modeldesk json-schema creabim-model.schema.json
 ```
 
 The format has a JSON Schema, [`creabim-model.schema.json`](creabim-model.schema.json).
@@ -133,7 +133,7 @@ roof, a plan, a section, a 3D view, a door schedule and one sheet.
   roof's ridge runs along it.
 - An object from the catalogue is placed by its origin, the middle of its
   back edge (or by its middle, with `"anchor": "centre"`); at a `rotation`
-  of 0 its back is towards +y (north). `creabim catalogue` lists the keys.
+  of 0 its back is towards +y (north). `modeldesk catalogue` lists the keys.
 - A room is the space the walls close off round its `at` point, unless
   you give it an `outline`.
 - A section or elevation looks to the left of its line: a line drawn west
@@ -145,7 +145,7 @@ roof, a plan, a section, a 3D view, a door schedule and one sheet.
 
 ## Checking a file
 
-`creabim build --check file.json` reads the file and builds the model in
+`modeldesk build --check file.json` reads the file and builds the model in
 memory, and reports every problem it finds, each at its JSON path:
 
 ```text
@@ -169,7 +169,7 @@ whose top is above its wall's).
 
 ## Exporting
 
-`creabim export-json project.creabim out.json` writes a project in the
+`modeldesk export-json project.modeldesk out.json` writes a project in the
 format, ids made from the elements' names (with `-2`, `-3` added where
 names repeat). Building the exported file gives back the same model for
 everything the format covers: exporting that again gives the same file.
@@ -184,14 +184,14 @@ left out: the title block template of 12 sheets (they get the built-in one)
 ## Versions and what comes next
 
 The format is versioned by the top-level `version`. This is version 1.
-CreaBIM refuses a file of a newer version with a message naming the version,
+ModelDesk BIM refuses a file of a newer version with a message naming the version,
 rather than misreading it. New elements and fields are added to the format
 as new optional fields and lists, so a version 1 file stays valid; a change
 that would make an existing file mean something else raises the version.
 
 ### Not yet in the format
 
-These exist in CreaBIM but can't be written in a file yet. A model made
+These exist in ModelDesk BIM but can't be written in a file yet. A model made
 from a file can have them added in the app, and `export-json` lists any it
 leaves out.
 
@@ -217,10 +217,10 @@ leaves out.
 ## Reference
 
 Every object of the format, field by field. This section is made from the
-same declarations the reader uses, so it can't drift from what CreaBIM
+same declarations the reader uses, so it can't drift from what ModelDesk BIM
 accepts; the schema is made from them too.
 
-<!-- reference:start (made by `CREABIM_BLESS=1 cargo test -p creabim-spec`) -->
+<!-- reference:start (made by `MODELDESK_BLESS=1 cargo test -p creabim-spec`) -->
 
 ### LengthIn
 
@@ -281,7 +281,7 @@ What elements are made of: their colour in 3D and the hatch on their cut faces. 
 |---|---|---|---|
 | `id` | string | required |  |
 | `name` | string |  | Shown in the app; the id when left out. |
-| `library` | string |  | A material of CreaBIM's library, by name ("Concrete, cast in place"), to start from. |
+| `library` | string |  | A material of ModelDesk BIM's library, by name ("Concrete, cast in place"), to start from. |
 | `hatch` | [Hatch](#hatch) |  |  |
 | `colour` | colour |  |  |
 | `category` | string |  | IFC's material category: concrete, brick, wood, steel, glass... |
@@ -1363,7 +1363,7 @@ The light a fitting gives in a render.
 
 ### Object
 
-Furniture or a fixture from CreaBIM's catalogue.
+Furniture or a fixture from ModelDesk BIM's catalogue.
 
 | Field | Type | | Description |
 |---|---|---|---|
@@ -1371,7 +1371,7 @@ Furniture or a fixture from CreaBIM's catalogue.
 | `name` | string |  |  |
 | `mark` | string |  |  |
 | `level` | string | required |  |
-| `catalogue` | string | required | The catalogue object's key: "starter/sofa-3" (`creabim catalogue` lists them; "starter/" may be left out). |
+| `catalogue` | string | required | The catalogue object's key: "starter/sofa-3" (`modeldesk catalogue` lists them; "starter/" may be left out). |
 | `at` | [x, y] | required | Where it goes in plan: its origin (the middle of its back edge), or its middle with `anchor` "centre". |
 | `anchor` | [Anchor](#anchor) | default `"origin"` |  |
 | `rotation` | number | default `0.0` | Turn, degrees anticlockwise. At 0 its back is towards +y. |
@@ -1568,7 +1568,7 @@ Text in a view (drawing coordinates, in the file's units) or on a sheet (paper m
 | `leader` | [x, y] |  | A leader from the text to this point, in the same units as `at`. |
 | `elbow` | [x, y] |  | A bend in the leader. |
 | `colour` | colour |  |  |
-| `symbol` | [NoteSymbol](#notesymbol) |  | Drawn as a CreaBIM symbol instead of as text, `text` going in the symbol's slot when it has one. |
+| `symbol` | [NoteSymbol](#notesymbol) |  | Drawn as a ModelDesk BIM symbol instead of as text, `text` going in the symbol's slot when it has one. |
 
 ### Model
 
@@ -1576,8 +1576,8 @@ A whole model: the file's top level. Every list may be left out. Ids are chosen 
 
 | Field | Type | | Description |
 |---|---|---|---|
-| `$schema` | string |  | Where an editor finds this schema; ignored by CreaBIM. |
-| `version` | integer | required | The format version the file is written to. This CreaBIM reads 1. |
+| `$schema` | string |  | Where an editor finds this schema; ignored by ModelDesk BIM. |
+| `version` | integer | required | The format version the file is written to. This ModelDesk BIM reads 1. |
 | `units` | [LengthIn](#lengthin) | default `"m"` | The unit every length in the file is in, except the sizes and positions on sheets, which are always paper millimetres. Angles are always degrees. |
 | `display_units` | [DisplayUnits](#displayunits) |  | How the project shows and takes lengths (the model is metres whatever this says). |
 | `datum` | number |  | The site datum: how high the project's zero stands above sea level, in metres whatever `units` says. Site levels are written above it. |

@@ -10,14 +10,14 @@ from mcp.client.stdio import stdio_client
 
 ROOT = Path(__file__).resolve().parents[2]
 SERVER = Path(__file__).with_name('server.py')
-CLI = ROOT / 'target' / 'debug' / ('creabim.exe' if os.name == 'nt' else 'creabim')
+CLI = ROOT / 'target' / 'debug' / ('modeldesk.exe' if os.name == 'nt' else 'modeldesk')
 SPEC = ROOT / 'examples' / 'small-house.json'
 
 
 class ProtocolTest(unittest.IsolatedAsyncioTestCase):
     async def test_real_stdio_client_builds_and_inspects_example(self):
         with tempfile.TemporaryDirectory(prefix='creabim mcp ') as temp:
-            target = Path(temp) / 'small house.creabim'
+            target = Path(temp) / 'small house.modeldesk'
             bad_spec = Path(temp) / 'invalid.json'
             bad_spec.write_text('{"version": 1, "walls": [{"id": "bad"}]}')
             warning_spec = Path(temp) / 'warning.json'
@@ -27,8 +27,8 @@ class ProtocolTest(unittest.IsolatedAsyncioTestCase):
             params = StdioServerParameters(
                 command=sys.executable, args=[str(SERVER)],
                 env={**{k: v for k, v in os.environ.items()
-                        if k not in ('CREABIM_MCP_PORT', 'CREABIM_MCP_TOKEN')},
-                     'CREABIM_CLI': str(CLI)},
+                        if k not in ('MODELDESK_MCP_PORT', 'MODELDESK_MCP_TOKEN')},
+                     'MODELDESK_CLI': str(CLI)},
             )
             async with stdio_client(params) as (reader, writer):
                 async with ClientSession(reader, writer) as client:
@@ -72,12 +72,12 @@ class ProtocolTest(unittest.IsolatedAsyncioTestCase):
                         'spec_path': str(SPEC), 'output_path': str(target)})
                     self.assertTrue(result.isError, result)
                     self.assertEqual(original, target.read_bytes())
-                    warning_target = Path(temp) / 'with-warning.creabim'
+                    warning_target = Path(temp) / 'with-warning.modeldesk'
                     result = await client.call_tool('build_project', {
                         'spec_path': str(warning_spec), 'output_path': str(warning_target)})
                     self.assertFalse(result.isError, result)
                     self.assertIn('warning', result.structuredContent['warnings'])
-                    sidecar_target = Path(temp) / 'orphan.creabim'
+                    sidecar_target = Path(temp) / 'orphan.modeldesk'
                     sidecar = Path(str(sidecar_target) + '-wal')
                     sidecar.write_bytes(b'preserve')
                     result = await client.call_tool('build_project', {
@@ -86,14 +86,14 @@ class ProtocolTest(unittest.IsolatedAsyncioTestCase):
                     self.assertFalse(sidecar_target.exists())
                     self.assertEqual(sidecar.read_bytes(), b'preserve')
                     if os.name != 'nt':
-                        dangling = Path(temp) / 'dangling.creabim'
-                        dangling.symlink_to(Path(temp) / 'absent.creabim')
+                        dangling = Path(temp) / 'dangling.modeldesk'
+                        dangling.symlink_to(Path(temp) / 'absent.modeldesk')
                         result = await client.call_tool('build_project', {
                             'spec_path': str(SPEC), 'output_path': str(dangling)})
                         self.assertTrue(result.isError, result)
                         self.assertTrue(dangling.is_symlink())
                     result = await client.call_tool('inspect_project', {
-                        'project_path': str(Path(temp) / 'missing.creabim')})
+                        'project_path': str(Path(temp) / 'missing.modeldesk')})
                     self.assertTrue(result.isError, result)
                     self.assertEqual(original, target.read_bytes())
 

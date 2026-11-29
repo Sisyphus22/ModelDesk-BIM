@@ -1,7 +1,7 @@
 //! The starter house's plan sheet with grid bubbles drawn as a CreaBIM
 //! symbol, written as SVG for a look by eye:
 //! `cargo test -p creabim-geom --test symbols_sheet -- --ignored` with
-//! CREABIM_SYMBOL_OUT set to a folder (and CREABIM_SYMBOL to a style id).
+//! MODELDESK_SYMBOL_OUT set to a folder (and MODELDESK_SYMBOL to a style id).
 
 use creabim_core::styles::{active_pack, apply_pack};
 use creabim_core::Document;
@@ -114,7 +114,7 @@ fn a_placed_symbol_draws_its_style_turned() {
 #[test]
 #[ignore]
 fn starter_sheets_with_every_mark_picked() {
-    let Ok(out) = std::env::var("CREABIM_SYMBOL_OUT") else {
+    let Ok(out) = std::env::var("MODELDESK_SYMBOL_OUT") else {
         return;
     };
     let mut doc = all_picked();
@@ -146,11 +146,11 @@ fn starter_sheets_with_every_mark_picked() {
 #[test]
 #[ignore]
 fn starter_sheet_with_symbols() {
-    let Ok(out) = std::env::var("CREABIM_SYMBOL_OUT") else {
+    let Ok(out) = std::env::var("MODELDESK_SYMBOL_OUT") else {
         return;
     };
-    let id =
-        std::env::var("CREABIM_SYMBOL").unwrap_or_else(|_| "grids.hexagon_structural_node".into());
+    let id = std::env::var("MODELDESK_SYMBOL")
+        .unwrap_or_else(|_| "grids.hexagon_structural_node".into());
     let mut doc = Document::from_model(creabim_core::starter::starter_house());
     let mut pack = active_pack(doc.model()).into_owned();
     pack.symbols.insert("grids".into(), id.clone());

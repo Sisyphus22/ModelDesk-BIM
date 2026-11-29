@@ -58,7 +58,7 @@ fn welded(mesh: &EditMesh) -> Result<EditMesh, String> {
     let mut m = mesh.clone();
     weld(&mut m, 1e-6);
     if m.faces.is_empty() {
-        return Err("has no faces CreaBIM can read".into());
+        return Err("has no faces ModelDesk BIM can read".into());
     }
     Ok(m)
 }

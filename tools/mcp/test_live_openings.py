@@ -51,7 +51,7 @@ class LiveOpeningsTest(unittest.IsolatedAsyncioTestCase):
         try:
             port = str(bridge.sockets[0].getsockname()[1])
             params = StdioServerParameters(command=sys.executable, args=[str(SERVER)],
-                                           env={**os.environ, 'CREABIM_MCP_PORT': port, 'CREABIM_MCP_TOKEN': TOKEN})
+                                           env={**os.environ, 'MODELDESK_MCP_PORT': port, 'MODELDESK_MCP_TOKEN': TOKEN})
             async with stdio_client(params) as (reader, writer):
                 async with ClientSession(reader, writer) as client:
                     await client.initialize()

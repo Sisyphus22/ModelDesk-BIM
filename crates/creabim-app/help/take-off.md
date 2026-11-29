@@ -45,4 +45,4 @@ A material without a rate is measured but left out of the priced total.
 
 *File › Export › Schedules to Excel (.xlsx)*, or **Export Excel** on any schedule, writes a workbook: a *Summary*, a sheet for each schedule, then *Take-off* (totals by material and by level, priced) and *Take-off lines* (every element's materials, layer by layer, with a filter on each column). Numbers go in as numbers, so the spreadsheet can sum and sort them.
 
-> **Tip:** From the command line, `creabim xlsx house.creabim house.xlsx` writes the same workbook.
+> **Tip:** From the command line, `modeldesk xlsx house.modeldesk house.xlsx` writes the same workbook.

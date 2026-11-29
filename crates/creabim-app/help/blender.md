@@ -1,6 +1,6 @@
 # Blender
 
-CreaBIM works with Blender both ways: model freely in Blender and bring it in, or send the CreaBIM model to Blender for rendering.
+ModelDesk BIM works with Blender both ways: model freely in Blender and bring it in, or send the ModelDesk BIM model to Blender for rendering.
 
 ## From Blender: link a .blend file
 
@@ -11,13 +11,13 @@ To have objects come in as real BIM elements:
 
 - put them in a collection named *Walls*, *Slabs*, *Doors* or *Windows*;
 - or give an object a `creabim_kind` property, or an `ifc_class` property such as `IfcColumn`;
-- or, in CreaBIM, select the object and use *Assign as* in its *Data (IFC)* tab in *Properties* (for example *Slab*). It gets slab handles, a thickness and a material, and stays linked.
+- or, in ModelDesk BIM, select the object and use *Assign as* in its *Data (IFC)* tab in *Properties* (for example *Slab*). It gets slab handles, a thickness and a material, and stays linked.
 
-With *File › Reload linked files when saved* ticked, saving in Blender updates CreaBIM within a second. Walls stay walls and slabs stay slabs.
+With *File › Reload linked files when saved* ticked, saving in Blender updates ModelDesk BIM within a second. Walls stay walls and slabs stay slabs.
 
 ## To Blender: glTF
 
-*File › glTF (.glb) for Blender* writes every element as a mesh with its CreaBIM id and materials. In Blender, use *File › Import › glTF*, or the **CreaBIM Link** add-on (in `tools/blender-addon` in the CreaBIM source), which also sends your Blender edits back to the same elements. See [glTF](gltf).
+*File › glTF (.glb) for Blender* writes every element as a mesh with its ModelDesk BIM id and materials. In Blender, use *File › Import › glTF*, or the **ModelDesk BIM Link** add-on (in `tools/blender-addon` in the ModelDesk BIM source), which also sends your Blender edits back to the same elements. See [glTF](gltf).
 
 ## Materials
 

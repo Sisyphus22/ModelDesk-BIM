@@ -1,6 +1,6 @@
-# CreaBIM MCP server
+# ModelDesk BIM MCP server
 
-A local MCP server for saved CreaBIM projects and model specifications. It runs over stdio, using the official Python MCP SDK and the existing CreaBIM CLI. An optional experimental bridge can inspect the open document and create a wall. No account is needed after setup.
+A local MCP server for saved ModelDesk BIM projects and model specifications. It runs over stdio, using the official Python MCP SDK and the existing ModelDesk BIM CLI. An optional experimental bridge can inspect the open document and create a wall. No account is needed after setup.
 
 ## Setup
 
@@ -12,23 +12,23 @@ python3 -m venv tools/mcp/.venv
 tools/mcp/.venv/bin/python -m pip install -r tools/mcp/requirements.txt
 ```
 
-Python 3.10 or newer is required. On Windows use `tools\mcp\.venv\Scripts\python.exe` instead. The server looks for `creabim` on PATH, then in the repository's `target/release` and `target/debug` folders. To select a particular binary, set `CREABIM_CLI` to its full path. Use a CLI built from a compatible CreaBIM version.
+Python 3.10 or newer is required. On Windows use `tools\mcp\.venv\Scripts\python.exe` instead. The server looks for `modeldesk` on PATH, then in the repository's `target/release` and `target/debug` folders. To select a particular binary, set `MODELDESK_CLI` to its full path. Use a CLI built from a compatible ModelDesk BIM version.
 
 In an MCP host that accepts `mcpServers` JSON, add this entry, replacing both paths with absolute paths on your machine:
 
 ```json
 {
   "mcpServers": {
-    "creabim": {
-      "command": "/absolute/path/to/CreaBIM/tools/mcp/.venv/bin/python",
-      "args": ["/absolute/path/to/CreaBIM/tools/mcp/server.py"],
-      "env": {"CREABIM_CLI": "/absolute/path/to/CreaBIM/target/debug/creabim"}
+    "modeldesk-bim": {
+      "command": "/absolute/path/to/ModelDesk-BIM/tools/mcp/.venv/bin/python",
+      "args": ["/absolute/path/to/ModelDesk-BIM/tools/mcp/server.py"],
+      "env": {"MODELDESK_CLI": "/absolute/path/to/ModelDesk-BIM/target/debug/modeldesk"}
     }
   }
 }
 ```
 
-The host launches the server; it does not print a URL. For a first check, ask the client to validate `examples/small-house.json`, build it to a **new** `.creabim` file, list its `Wall` elements, and retrieve one by ID. The schema tool describes the supported JSON specification.
+The host launches the server; it does not print a URL. For a first check, ask the client to validate `examples/small-house.json`, build it to a **new** `.modeldesk` file, list its `Wall` elements, and retrieve one by ID. The schema tool describes the supported JSON specification.
 
 ## Tools
 
@@ -37,17 +37,17 @@ The host launches the server; it does not print a URL. For a first check, ask th
 - `get_element(project_path, element_id)`: complete stored JSON properties for one element; lengths follow the model's units (normally metres).
 - `get_schema()`: JSON schema for a model specification.
 - `check_spec(spec_path)`: validate a specification and return any CLI warnings.
-- `build_project(spec_path, output_path)`: build a new `.creabim` file and return any warnings. It refuses existing files and SQLite sidecars; it does not overwrite them.
+- `build_project(spec_path, output_path)`: build a new `.modeldesk` file and return any warnings. It refuses existing files and SQLite sidecars; it does not overwrite them.
 
-The saved-project tools read format-version 1 `.creabim` databases from disk in SQLite read-only mode. They do not support legacy `.creabim.json` or see unsaved changes. They depend on CreaBIM's current SQLite schema. Use a new output path that no other process is creating or opening at the same time; sidecar checks and creation are not one atomic operation. Creating a project requires hard-link support in the destination filesystem; some removable or network volumes do not support it. The host controls access to local paths: only connect trusted clients and review paths before invoking tools.
+The saved-project tools read format-version 1 `.modeldesk` databases from disk in SQLite read-only mode. They do not support legacy `.modeldesk.json` or see unsaved changes. They depend on ModelDesk BIM's current SQLite schema. Use a new output path that no other process is creating or opening at the same time; sidecar checks and creation are not one atomic operation. Creating a project requires hard-link support in the destination filesystem; some removable or network volumes do not support it. The host controls access to local paths: only connect trusted clients and review paths before invoking tools.
 
 ## Experimental live wall
 
 This is a separate, opt-in connection to the running application. Standard builds and the six saved-project tools need no flags or network listener. On macOS or Linux, from the repository root, choose an available local port and launch an app built with `live-mcp`:
 
 ```sh
-export CREABIM_MCP_PORT=62454
-export CREABIM_MCP_TOKEN="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+export MODELDESK_MCP_PORT=62454
+export MODELDESK_MCP_TOKEN="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 cargo run --locked -p creabim-app --features live-mcp &
 ```
 
@@ -69,9 +69,9 @@ For an untyped wall, use `Centre`, `ExteriorFace`, `InteriorFace`, `CoreCentre`,
 - `live_delete_element(document_id, expected_revision, element_id)` deletes a wall, opening, column or beam that has no dependent elements.
 - `live_undo(document_id, expected_revision)` undoes the most recent edit, including edits made in the app.
 
-Use IDs from `live_inspect` and the latest revision for each edit. Live edits use the document's undo history. Save in CreaBIM to write edits to disk.
+Use IDs from `live_inspect` and the latest revision for each edit. Live edits use the document's undo history. Save in ModelDesk BIM to write edits to disk.
 
-The wall uses the application's native editing and undo history. Save in CreaBIM before opening or creating another project. If the document changes, inspect again before editing. A stale revision is rejected. If a connection fails after sending a command, check the model in the app before retrying because the edit may already have completed.
+The wall uses the application's native editing and undo history. Save in ModelDesk BIM before opening or creating another project. If the document changes, inspect again before editing. A stale revision is rejected. If a connection fails after sending a command, check the model in the app before retrying because the edit may already have completed.
 
 ### Doors, windows, slabs, stairs and railings
 
@@ -89,4 +89,4 @@ Each command uses the active modeling pane's phase and expects the current docum
 tools/mcp/.venv/bin/python -m unittest discover -s tools/mcp -p 'test_*.py' -v
 ```
 
-The protocol test launches the server with the official MCP client and uses `target/debug/creabim`, so run `cargo build --locked -p creabim-cli` first. It validates and builds `examples/small-house.json` in a temporary directory and checks read-only inspection and overwrite protection.
+The protocol test launches the server with the official MCP client and uses `target/debug/modeldesk`, so run `cargo build --locked -p creabim-cli` first. It validates and builds `examples/small-house.json` in a temporary directory and checks read-only inspection and overwrite protection.

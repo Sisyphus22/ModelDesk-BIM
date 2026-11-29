@@ -214,7 +214,11 @@ pub fn write(doc: &FcExport) -> Result<Vec<u8>, FcError> {
             "",
         );
         for (k, v) in extra {
-            let group = if k == "IfcType" { "IFC" } else { "CreaBIM" };
+            let group = if k == "IfcType" {
+                "IFC"
+            } else {
+                "ModelDesk BIM"
+            };
             let dynamic = format!(" group=\"{group}\" doc=\"\" attr=\"0\" ro=\"0\" hide=\"0\"");
             prop_string(&mut data_xml, k, v, &dynamic);
         }

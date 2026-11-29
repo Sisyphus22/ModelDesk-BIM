@@ -348,7 +348,7 @@ Schedules have a **Parking** category, for a list of the bays.
 
 ## Planting
 
-Trees, conifers, palms and shrubs, and the trees CreaBIM grows, have a page of their own: see [Planting and trees](planting).
+Trees, conifers, palms and shrubs, and the trees ModelDesk BIM grows, have a page of their own: see [Planting and trees](planting).
 
 ## Cars and people
 

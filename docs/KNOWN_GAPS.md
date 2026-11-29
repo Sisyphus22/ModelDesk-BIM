@@ -1,6 +1,6 @@
 # Known gaps
 
-This is the one place to look for what CreaBIM doesn't do yet, or does wrong. It gathers the "Known gaps" sections of every milestone README in [docs/evolution](evolution), the review of the starter house on 2026-10-28, and gaps found while working. Each milestone README keeps its own list as it was written, and points here.
+This is the one place to look for what ModelDesk BIM doesn't do yet, or does wrong. It gathers the "Known gaps" sections of every milestone README in [docs/evolution](evolution), the review of the starter house on 2026-10-28, and gaps found while working. Each milestone README keeps its own list as it was written, and points here.
 
 Last refreshed for **1.2.0** on 2026-11-26. Gaps that 1.1 and 1.2 closed were moved to [Recently fixed](#recently-fixed), each checked in the 1.2 code or guide, and [Still in development](#still-in-development) was added. Other gaps were carried over without a new check. The last full sweep was on 2026-11-04, after the open JSON import (#44) and graphic styles and view ranges (#45).
 
@@ -51,7 +51,7 @@ The counts were taken again from the tables on 2026-11-26: gaps added while 1.2 
 
 ## Brief 02 (2026-11-04)
 
-Every item of *CreaBIM brief 02: consolidated*, approved by the owner on 2026-11-04 with its mockup boards. **Item** is the brief's section; **Phase** is the brief's order of work (1 quick wins, 2 layout and editing, 3 structure, 4 heavy modelling, R release basics). **Source** is the brief's tag: *MU01-nn* and *MU02…MU11* are the owner's markups, *B01* the first brief, *RR* the release review, *tour* the tour films. Items move to [Recently fixed](#recently-fixed) as they land.
+Every item of *ModelDesk BIM brief 02: consolidated*, approved by the owner on 2026-11-04 with its mockup boards. **Item** is the brief's section; **Phase** is the brief's order of work (1 quick wins, 2 layout and editing, 3 structure, 4 heavy modelling, R release basics). **Source** is the brief's tag: *MU01-nn* and *MU02…MU11* are the owner's markups, *B01* the first brief, *RR* the release review, *tour* the tour films. Items move to [Recently fixed](#recently-fixed) as they land.
 
 | Item | Gap | Phase | Size | Source |
 | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Every item of *CreaBIM brief 02: consolidated*, approved by the owner on 2026-11
 | 5.6 | Stairs: no short-landing or re-flow warnings. Roofs: no overhang per edge, no offer to attach the walls under a new roof. No Check model panel (openings across joins, beams or footings in slabs, missing wells). | 4 | M | RR |
 | A3-1 | A selected footing has no x-ray outline in 3D, and plans have no "Footings in this plan: Hidden / Dashed / Shown" choice. (Footings show while the tool is on, and a selected one always shows.) | 2 | S | MU13_01, MU13_05 |
 | A3-2 | Railing on a stair, Tag and Attach top don't yet let their host win over snaps before the first click. (Footing, Door, Window and Opening do.) | 2 | S | MU13_02 |
-| 6 | Release basics left: a file-format version in `.creabim`, and the Terrace House sample. | R | M | RR |
+| 6 | Release basics left: a file-format version in `.modeldesk`, and the Terrace House sample. | R | M | RR |
 
 ---
 
@@ -79,7 +79,7 @@ Every item of *CreaBIM brief 02: consolidated*, approved by the owner on 2026-11
 
 | Gap | Size | Found in | Checked |
 | --- | --- | --- | --- |
-| The plan and section panes on screen draw with CreaBIM's own pens at fixed pixel widths. The view's line weights and graphic styles reach sheets, the sheet view, PDF and SVG only. | M | drawing-quality, styles-ranges | |
+| The plan and section panes on screen draw with ModelDesk BIM's own pens at fixed pixel widths. The view's line weights and graphic styles reach sheets, the sheet view, PDF and SVG only. | M | drawing-quality, styles-ranges | |
 | A plan on its own level's range doesn't show the roof of the level below. It shows only with a view range of *Levels in range* reaching down to it. | S | building-elements | |
 | There is no coarse, medium or fine detail level. | M | styles-ranges | |
 | Sun shadows are cast only on the ground, from from-above plans. They don't fall on lower roofs and aren't drawn in elevations or sections. | M | styles-ranges | |
@@ -290,7 +290,7 @@ Every item of *CreaBIM brief 02: consolidated*, approved by the owner on 2026-11
 
 | Gap | Size | Found in | Checked |
 | --- | --- | --- | --- |
-| Roofs, stairs and railings from other tools stay typed meshes, and `IfcMember` stays a mesh. Only CreaBIM's own exports bring them back native. | L | ifc-import, building-elements | |
+| Roofs, stairs and railings from other tools stay typed meshes, and `IfcMember` stays a mesh. Only ModelDesk BIM's own exports bring them back native. | L | ifc-import, building-elements | |
 | Openings are not cut in walls imported as meshes, and their doors and windows don't become native openings. | L | exchange, review | |
 | L-shaped or T-shaped wall B-reps stay meshes rather than being split into straight walls. Notched or stepped beams, and sloped columns and beams, stay meshes. | M | ifc-import | |
 | IFC STEP import of parts and site elements brings back plain shapes, not parametric elements. IFCX round-trips them. | M | parts-site | |
@@ -381,7 +381,7 @@ Gaps reported by work that is still a pull request go here until it merges, then
 - IFC4 export writes grids: one `IfcGrid` per grid system and set of levels, each line an `IfcGridAxis`.
 - DXF import explodes blocks and dimensions, and reads files that aren't UTF-8.
 - A grid line's bubble can be at its start, its end or both.
-- CreaBIM runs on Windows, and ships for it, since 1.0. 1.2 has a standard installer ([#53](https://github.com/chopinregis/CreaBIM/issues/53)).
+- ModelDesk BIM runs on Windows, and ships for it, since 1.0. 1.2 has a standard installer ([#53](https://github.com/chopinregis/CreaBIM/issues/53)).
 - Release basics (Brief 02 item 6): the Windows setup and portable zip, the README's limits, issue templates and CONTRIBUTING.
 
 **In the tree generator, part 4, the finishing pass (`claude/project-thread-1stlrq`, 2026-11-12;** screenshots in [evolution/tree-generator](evolution/tree-generator)**):**
@@ -418,7 +418,7 @@ Gaps reported by work that is still a pull request go here until it merges, then
 
 **In Brief 02, Phase 4, item 4, take-off (`claude/project-thread-2a2eta`, 2026-11-05;** screenshots in [evolution/brief02-phase4](evolution/brief02-phase4)**):**
 
-- Schedules export to Excel (5.1): *File › Export › Schedules to Excel*, *Export Excel* on a schedule, or `creabim xlsx`. The workbook has a summary, a sheet for each schedule with numbers as numbers, and Take-off sheets.
+- Schedules export to Excel (5.1): *File › Export › Schedules to Excel*, *Export Excel* on a schedule, or `modeldesk xlsx`. The workbook has a summary, a sheet for each schedule with numbers as numbers, and Take-off sheets.
 - Quantities per assembly layer, a rate per material (per m², m³, m or piece) and a live Take-off schedule with totals by material and by level (5.2).
 
 **Help pictures (`claude/project-thread-2a2eta`, 2026-11-05):**
@@ -438,7 +438,7 @@ Gaps reported by work that is still a pull request go here until it merges, then
 - Layered slabs and roofs have the same Layers: a grip on each edge of each layer, to push that layer out past the edge or pull it in (a slate past the fascia), kept as a distance square to the edge, with reset (3.7, in part).
 - Corners where two walls meet have join presets, in the right-click menu (*Corner join*) and *Properties › Junctions*: Auto, Cores lap and finishes stop, This wall runs through, The other wall runs through, Mitre every layer, Not joined (3.7, in part).
 - A wall can be drawn by any line between its layers: *Draw by its exterior face* or *interior face* on a layer grip's right-click menu in Layers, or the boundaries listed under *Properties › Location line*. The wall does not move; the file keeps it as `"location": "layer-boundary"` with `"boundary"` (3.7, in part).
-- *Create › Check layer joins* (and `creabim check`) lists and selects the walls with a layer held back from a join, leaving a gap, or run on into the wall it meets, overlapping it; ends that meet nothing are left alone (3.7).
+- *Create › Check layer joins* (and `modeldesk check`) lists and selects the walls with a layer held back from a join, leaving a gap, or run on into the wall it meets, overlapping it; ends that meet nothing are left alone (3.7).
 - IFC export writes each layer of a wall, slab or roof whose layers were moved by hand, or whose cores lap at a corner, as an `IfcBuildingElementPart` with its layer's material, aggregated by the element, which keeps its own body and layer set. Checked with `tools/validate_ifc.py` (IfcOpenShell); reading such a file back doesn't add the parts as extra elements (3.7).
 - The typed length in a grip drag showed a box where its caret should be. It shows `|`.
 
@@ -506,7 +506,7 @@ Gaps reported by work that is still a pull request go here until it merges, then
 - A callout's box has corner and edge grips on its parent view, and its detail view follows; a ringed callout stays round; G and M move the box, not its view's cut line (3.3, most of it).
 - *Fill room* (Room, Ceiling, Slab) shows the space a click fills and its area under the pointer, and the gaps in red where walls don't close it (3.4).
 
-**In Brief 02, addendum A2 (2026-11-05):** the logo, the weaver and its nest, is the brand mark in the top bar, the window and taskbar icon, the Windows .exe icon (not yet tried on a Windows build), the lockup in About, and the full mark in New project and the README. The `.creabim` file icon comes with the installer.
+**In Brief 02, addendum A2 (2026-11-05):** the logo, the weaver and its nest, is the brand mark in the top bar, the window and taskbar icon, the Windows .exe icon (not yet tried on a Windows build), the lockup in About, and the full mark in New project and the README. The `.modeldesk` file icon comes with the installer.
 
 **In Brief 02, Phase 1 (`claude/project-thread-2a2eta`, 2026-11-04;** screenshots in [evolution/brief02-phase1](evolution/brief02-phase1)**):**
 
@@ -541,7 +541,7 @@ Gaps reported by work that is still a pull request go here until it merges, then
 - **Graphic styles and view ranges (#45):** object styles give each category a projection pen, cut pen, colour, line pattern, cut fill and cut pattern, so there is line colour per category; plans have a view range (its level, *Levels in range* with top, bottom and view depth, or *From above*) with overhead elements dashed (styles-ranges).
 
 - **Plans:** the stair is drawn through its well on the upper floor; cut fills of one material merge, with no squares at footing and wall junctions; line weights step down from cut to hatch; furniture and meshes below the cut are tinted; roof plans have slope arrows; wall openings above the cut are dashed; window reveals in 3D are lined with the wall's finishes, not insulation; labels are moved off lines and each other, with leaders (drawing-quality).
-- **Rooms and ceilings:** there are Room and Ceiling elements, room schedules and tags, areas that follow the walls, and partitions that stop at ceilings; `IfcSpace` and `IfcCovering CEILING` import as rooms and ceilings; fixtures and the sofa no longer stand in doorways, `objects::against_wall` keeps clear of doors and windows, and `creabim check` reports objects in doorways (rooms-ceilings).
+- **Rooms and ceilings:** there are Room and Ceiling elements, room schedules and tags, areas that follow the walls, and partitions that stop at ceilings; `IfcSpace` and `IfcCovering CEILING` import as rooms and ceilings; fixtures and the sofa no longer stand in doorways, `objects::against_wall` keeps clear of doors and windows, and `modeldesk check` reports objects in doorways (rooms-ceilings).
 - **IFC import:** walls, slabs, columns and beams that are prismatic B-reps become native; a wall along a polyline axis becomes one wall per run; import warnings list each element with its class and GlobalId; edit meshes are welded in `edit_mesh_to_tri`; scaled and mirrored mapped items use their full transform (ifc-import).
 - **Interface:** the command palette finds elements; links to websites in the guide open in the browser; the 3D buttons step aside for egui windows and scroll sideways when the view is narrow; the element count leaves out the units element; the browser has a button that folds every group (ui-workflow, ui-pass2).
 - **Editing:** Edit mode is safe (Delete removes picked corners, never the element); grips slide doors and windows, turn objects, columns and stairs, set column and beam sizes and split walls; a slab's arcs can be traced in Edit mode (edit-safety).

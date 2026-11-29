@@ -174,7 +174,7 @@ impl Store {
         Ok(())
     }
 
-    /// Close the file, folding the WAL back into it so the `.creabim` file is
+    /// Close the file, folding the WAL back into it so the `.modeldesk` file is
     /// complete on its own (also happens on drop, minus error reporting).
     pub fn close(self) -> Result<()> {
         self.conn.close().map_err(|(_, e)| e.into())

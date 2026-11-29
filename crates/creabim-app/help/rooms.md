@@ -42,7 +42,7 @@ The **Tag rooms** button in a plan's view options tags every room on that plan t
 
 ## Room notes from older projects
 
-Projects made before rooms existed wrote room names and areas as **notes** ("LIVING / 37.2 m²"). *Create › Rooms from room notes* turns each such note into a room with a tag in its place, wherever walls close it off. The notes that stay (for an open terrace, or two labels in one space) are listed in the status bar: draw those rooms, or add room separators and run it again. The command-line tool does the same with `creabim rooms-from-notes <model> <out>`.
+Projects made before rooms existed wrote room names and areas as **notes** ("LIVING / 37.2 m²"). *Create › Rooms from room notes* turns each such note into a room with a tag in its place, wherever walls close it off. The notes that stay (for an open terrace, or two labels in one space) are listed in the status bar: draw those rooms, or add room separators and run it again. The command-line tool does the same with `modeldesk rooms-from-notes <model> <out>`.
 
 ## Room colours
 
@@ -50,12 +50,12 @@ Tick **Colour rooms** in a plan's or a section's *Properties* (or **Room colours
 
 ## The room schedule
 
-*File › New schedule › Rooms* makes a schedule of every room, with its number, name, level, area, perimeter, height, floor finish and occupancy. Rooms are grouped by level, each level with its number of rooms and its total area, and the last line totals the whole building. See [Schedules](schedules). `creabim schedule <model> rooms` prints it as CSV.
+*File › New schedule › Rooms* makes a schedule of every room, with its number, name, level, area, perimeter, height, floor finish and occupancy. Rooms are grouped by level, each level with its number of rooms and its total area, and the last line totals the whole building. See [Schedules](schedules). `modeldesk schedule <model> rooms` prints it as CSV.
 
 ## IFC
 
 Rooms are exported as **IfcSpace**: the number as its *Name*, the name as its *LongName*, its outline as a prism up to its height, and its area, perimeter and height in *Qto_SpaceBaseQuantities*. Finishes and occupancy go in *Pset_SpaceCoveringRequirements* and *Pset_SpaceOccupancyRequirements*. Each wall round it is linked by an **IfcRelSpaceBoundary** (a separator by a virtual one), and the ceilings over it by **IfcRelCoversSpaces**.
 
-When an IFC file is opened, each IfcSpace becomes a room again. A room CreaBIM wrote follows its walls again; a space from another program keeps the outline of its body. See [IFC](ifc).
+When an IFC file is opened, each IfcSpace becomes a room again. A room ModelDesk BIM wrote follows its walls again; a space from another program keeps the outline of its body. See [IFC](ifc).
 
 **See also:** [Ceilings](ceilings), [Furniture and fixtures](furniture)

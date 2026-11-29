@@ -5,7 +5,7 @@
 //! from inside, a section through the sectional door, the schedules and
 //! a 3D view.
 //!
-//! `cargo run -p creabim-store --example specialist_demo -- specialist.creabim`
+//! `cargo run -p creabim-store --example specialist_demo -- specialist.modeldesk`
 
 use creabim_core::cells::WindowStyle;
 use creabim_core::{
@@ -22,7 +22,7 @@ fn v(x: f64, y: f64) -> DVec2 {
 fn main() {
     let out = std::env::args()
         .nth(1)
-        .unwrap_or("specialist.creabim".into());
+        .unwrap_or("specialist.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

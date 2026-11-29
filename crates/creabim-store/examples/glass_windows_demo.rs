@@ -3,7 +3,7 @@
 //! a fixed light over an awning. A sheet shows the plan, the front from
 //! outside, the front from inside, the window schedule and a 3D view.
 //!
-//! `cargo run -p creabim-store --example glass_windows_demo -- glass_windows.creabim`
+//! `cargo run -p creabim-store --example glass_windows_demo -- glass_windows.modeldesk`
 
 use creabim_core::cells::WindowStyle;
 use creabim_core::construction::{Construction, LeafStyle};
@@ -35,7 +35,7 @@ fn made(style: WindowStyle, make: LeafStyle) -> OpeningFrame {
 fn main() {
     let out = std::env::args()
         .nth(1)
-        .unwrap_or("glass_windows.creabim".into());
+        .unwrap_or("glass_windows.modeldesk".into());
     let mut doc = Document::new();
 
     let ground = Element::new(

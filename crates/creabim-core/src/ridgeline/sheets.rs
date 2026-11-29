@@ -337,7 +337,7 @@ pub fn build(b: &mut Builder, views: &Views) {
             "1. All work to the 2020 Minnesota Residential Code.\n\
              2. Dimensions are to grid lines and faces of framing; do not scale.\n\
              3. Verify all dimensions and conditions on site before work.\n\
-             4. Every drawing in this set is drawn from one CreaBIM model:\n    \
+             4. Every drawing in this set is drawn from one ModelDesk BIM model:\n    \
              change the model and the sheets, schedules and take-off follow."
                 .into(),
             None,
@@ -411,8 +411,8 @@ fn title_block() -> SheetTemplate {
         text(l, y1 - 50.0, label, "CLIENT"),
         text(l, y1 - 55.0, 2.6, "{client}"),
         text(l, y1 - 68.0, label, "ARCHITECT"),
-        text(l, y1 - 73.0, 2.6, "CreaBIM Studio"),
-        text(l, y1 - 77.5, 2.0, "Modelled and drawn in CreaBIM 1.2"),
+        text(l, y1 - 73.0, 2.6, "ModelDesk BIM Studio"),
+        text(l, y1 - 77.5, 2.0, "Modelled and drawn in ModelDesk BIM 1.2"),
         text(l, y0 + 474.0, label, "NOTES"),
         text(l, y0 + 468.0, 2.0, "Do not scale drawings."),
         text(l, y0 + 463.5, 2.0, "Verify dimensions on site."),
@@ -450,7 +450,7 @@ fn title_block() -> SheetTemplate {
             ("client".into(), CLIENT.into()),
             ("status".into(), "PERMIT SET".into()),
             ("revision".into(), "A".into()),
-            ("drawn".into(), "CreaBIM".into()),
+            ("drawn".into(), "ModelDesk BIM".into()),
         ],
         paper: None,
         guides: vec![],

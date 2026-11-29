@@ -3,7 +3,7 @@
 //! (Demolition), and an extension built onto it (Proposed), with a plan
 //! and a 3D view standing at each phase.
 //!
-//! `cargo run -p creabim-store --example guide_phases -- out.creabim [before-phases.creabim]`
+//! `cargo run -p creabim-store --example guide_phases -- out.modeldesk [before-phases.modeldesk]`
 
 use creabim_core::{
     phases, Document, Element, ElementId, ElementKind, Level, Opening, OpeningKind, Slab,

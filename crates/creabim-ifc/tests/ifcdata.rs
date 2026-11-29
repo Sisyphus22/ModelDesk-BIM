@@ -116,7 +116,7 @@ fn a_common_set_creabim_writes_takes_the_files_other_properties() {
         "one set a wall:
 {out}"
     );
-    assert_eq!(count(&out, "'Status'"), 2, "CreaBIM's Status stands");
+    assert_eq!(count(&out, "'Status'"), 2, "ModelDesk BIM's Status stands");
     assert_eq!(
         count(&out, "IFCLABEL('REI 60')"),
         2,

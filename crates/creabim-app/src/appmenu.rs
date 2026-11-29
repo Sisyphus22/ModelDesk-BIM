@@ -90,7 +90,7 @@ pub(crate) fn save_error(e: &str) -> String {
         "read-only",
         "write-protected",
     ]) {
-        "The file or its folder is read-only, or CreaBIM isn't allowed to write there. Choose another folder with Save as…".into()
+        "The file or its folder is read-only, or ModelDesk BIM isn't allowed to write there. Choose another folder with Save as…".into()
     } else if any(&[
         "os error 112)",
         "os error 28)",
@@ -127,7 +127,7 @@ impl CreaBimApp {
         };
         let picker = dialog
             .picker
-            .get_or_insert_with(|| open_picker(&with_extension(&self.path, "creabim")));
+            .get_or_insert_with(|| open_picker(&with_extension(&self.path, "modeldesk")));
         let waker = std::task::Waker::from(std::sync::Arc::new(RepaintOnDialogResult(ctx.clone())));
         let picked = match picker
             .as_mut()
@@ -179,7 +179,7 @@ impl CreaBimApp {
         let file = std::path::Path::new(&self.path)
             .file_name()
             .and_then(|n| n.to_str())
-            .unwrap_or("project.creabim")
+            .unwrap_or("project.modeldesk")
             .to_string();
         let fresh = self.never_saved()
             && !matches!(self.close_state, CloseState::Saved(_))
@@ -416,7 +416,8 @@ impl CreaBimApp {
     }
 }
 
-/// Where a manual update check looks: the project's releases page. Nothing
+/// Where a manual update check looks: the releases page of CreaBIM, which
+/// ModelDesk BIM is a modified copy of. Nothing
 /// is fetched in the background; the page opens in the browser when asked.
 pub(crate) const RELEASES: &str = "https://github.com/chopinregis/CreaBIM/releases";
 
@@ -665,7 +666,7 @@ mod starter_house_tests {
         let mut app = crate::app::test_app();
         for h in &STARTER_HOUSES {
             app.run_action(&ctx, h.id);
-            assert_eq!(app.path, format!("{}.creabim", h.name));
+            assert_eq!(app.path, format!("{}.modeldesk", h.name));
             let project = app.doc.model().iter().count();
             assert!(project > 300, "{}: {project} elements", h.name);
         }
@@ -719,14 +720,14 @@ impl CreaBimApp {
             Item::new("app.splash", "Splash screen")
                 .icon("image")
                 .hint("The start screen: new, open, recent projects and your setup"),
-            Item::new("app.about", "About CreaBIM")
+            Item::new("app.about", "About ModelDesk BIM")
                 .icon("info")
                 .hint("The version, the licence and the guide"),
             Item::Header(crate::help::version_line()),
             Item::Separator,
             Item::new("app.updates", "Check for updates…")
                 .icon("refresh-cw")
-                .hint("Opens the releases page in your browser. CreaBIM never checks by itself: it stays offline."),
+                .hint("Opens the releases of CreaBIM, the program this one is made from, in your browser. ModelDesk BIM never checks by itself: it stays offline."),
             Item::new("app.settings", "Settings…")
                 .key("Ctrl+,")
                 .icon("settings")
@@ -736,7 +737,7 @@ impl CreaBimApp {
                 .icon("keyboard"),
             Item::new("app.log", "Open the activity log")
                 .icon("file")
-                .hint("What CreaBIM did, step by step (drags frame by frame, edits, tools): attach it to a bug report. It stays on this computer."),
+                .hint("What ModelDesk BIM did, step by step (drags frame by frame, edits, tools): attach it to a bug report. It stays on this computer."),
             Item::Separator,
             Item::new("app.exit", "Exit").key("Alt+F4").icon("log-out"),
         ]
@@ -816,7 +817,7 @@ impl CreaBimApp {
             "app.updates" => {
                 ctx.open_url(egui::OpenUrl::new_tab(RELEASES));
                 self.status = format!(
-                    "This is CreaBIM {}. The releases page is open in your browser; nothing was downloaded.",
+                    "This is ModelDesk BIM {}. CreaBIM's releases page is open in your browser; nothing was downloaded.",
                     crate::help::version_line().trim_start_matches("Version ")
                 );
             }
@@ -1077,7 +1078,7 @@ impl CreaBimApp {
                                                     }
                                                 })
                                                 .response
-                                                .on_hover_text("Where Save, Export, Done and the other buttons sit in CreaBIM's own windows.");
+                                                .on_hover_text("Where Save, Export, Done and the other buttons sit in ModelDesk BIM's own windows.");
                                         });
                                         crate::props::section(ui, "Move, Rotate and Scale bar");
                                         for (k, name, note) in [
@@ -1140,7 +1141,7 @@ impl CreaBimApp {
                                             let label = |k: &str| match k {
                                                 "classic" => "Classic: left drag orbits",
                                                 "cad" => "Revit, ArchiCAD, AutoCAD: middle pans",
-                                                _ => "CreaBIM: middle orbits, left boxes",
+                                                _ => "ModelDesk BIM: middle orbits, left boxes",
                                             };
                                             egui::ComboBox::from_id_salt("settings.navigation").icon(crate::props::combo_icon)
                                                 .selected_text(label(&navigation))
@@ -1152,7 +1153,7 @@ impl CreaBimApp {
                                                 });
                                         });
                                         ui.label(
-                                            egui::RichText::new("CreaBIM (recommended): left click selects, a left drag on empty space draws a box, a middle drag orbits (Alt + left drag without one), a right drag or Shift + middle pans, a right click opens the menu, the wheel zooms. Classic: a left drag orbits in 3D.")
+                                            egui::RichText::new("ModelDesk BIM (recommended): left click selects, a left drag on empty space draws a box, a middle drag orbits (Alt + left drag without one), a right drag or Shift + middle pans, a right click opens the menu, the wheel zooms. Classic: a left drag orbits in 3D.")
                                                 .weak()
                                                 .small(),
                                         );
@@ -1233,7 +1234,7 @@ impl CreaBimApp {
                                         crate::props::section(ui, "Working style");
                                         crate::props::row(ui, "I come from", |ui| {
                                             egui::ComboBox::from_id_salt("settings.background").icon(crate::props::combo_icon)
-                                                .selected_text(crate::app::splash::BACKGROUNDS.iter().find(|b| b.0 == background).map_or("CreaBIM", |b| b.1))
+                                                .selected_text(crate::app::splash::BACKGROUNDS.iter().find(|b| b.0 == background).map_or("ModelDesk BIM", |b| b.1))
                                                 .width(ui.available_width())
                                                 .show_ui(ui, |ui| {
                                                     for (k, l) in crate::app::splash::BACKGROUNDS {
@@ -1273,7 +1274,7 @@ impl CreaBimApp {
                                         }
                                         for (a, k) in &binds {
                                             if !k.trim().is_empty() && crate::keymap::parse(k).is_none() {
-                                                crate::props::warning(ui, format!("{}: \"{}\" isn't a key CreaBIM reads.", a.label(), k), None);
+                                                crate::props::warning(ui, format!("{}: \"{}\" isn't a key ModelDesk BIM reads.", a.label(), k), None);
                                             }
                                         }
                                         if !own_keys.is_empty() && ui.button("Reset all keys to the background's").clicked() {
@@ -1481,12 +1482,12 @@ impl CreaBimApp {
                     (
                         IfcBody::Modelled,
                         "As modelled elements (recommended)",
-                        "Each wall and slab is one IfcWall or IfcSlab, its layers carried as its layer set, its body the plain extrusion. Every BIM program reads it, and it comes back into CreaBIM as it went out. The other program settles the joins.",
+                        "Each wall and slab is one IfcWall or IfcSlab, its layers carried as its layer set, its body the plain extrusion. Every BIM program reads it, and it comes back into ModelDesk BIM as it went out. The other program settles the joins.",
                     ),
                     (
                         IfcBody::Joined,
                         "Joined shapes, as drawn",
-                        "Bodies cut where walls run through slabs, as CreaBIM shows them: for coordination and clash checks. Some programs then read a cut slab as a generic shape, not a slab, and it won't come back into CreaBIM as a slab.",
+                        "Bodies cut where walls run through slabs, as ModelDesk BIM shows them: for coordination and clash checks. Some programs then read a cut slab as a generic shape, not a slab, and it won't come back into ModelDesk BIM as a slab.",
                     ),
                     (
                         IfcBody::Layers,
@@ -1532,7 +1533,7 @@ pub(crate) fn logo_texture(ctx: &egui::Context) -> egui::TextureHandle {
     static TEX: std::sync::OnceLock<egui::TextureHandle> = std::sync::OnceLock::new();
     TEX.get_or_init(|| {
         let img =
-            image::load_from_memory(include_bytes!("../assets/logo/png/creabim-mark-128.png"))
+            image::load_from_memory(include_bytes!("../assets/logo/png/modeldesk-mark-128.png"))
                 .map(|i| i.to_rgba8())
                 .unwrap_or_default();
         let (w, h) = img.dimensions();
@@ -1574,7 +1575,7 @@ mod close_tests {
         let dir = std::env::temp_dir().join(format!("creabim-close-{tag}-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mut app = test_app();
-        app.path = dir.join("Terrace house.creabim").display().to_string();
+        app.path = dir.join("Terrace house.modeldesk").display().to_string();
         app.save_file().unwrap();
         (app, dir)
     }
@@ -1584,13 +1585,13 @@ mod close_tests {
         let ctx = egui::Context::default();
         let (mut app, dir) = saved_app("save-as");
         let original = std::fs::read(&app.path).unwrap();
-        let chosen = dir.join("copy.creabim");
+        let chosen = dir.join("copy.modeldesk");
         edit(&mut app, "A");
         app.save_as();
         assert!(app.unsaved() && !chosen.exists());
 
         app.save_as_step(&ctx, |start| {
-            assert!(start.ends_with("Terrace house.creabim"));
+            assert!(start.ends_with("Terrace house.modeldesk"));
             let path = chosen.clone();
             let mut first = true;
             Box::pin(std::future::poll_fn(move |_| {
@@ -1607,7 +1608,7 @@ mod close_tests {
         assert_eq!(app.path, chosen.display().to_string());
         assert!(chosen.is_file() && !app.unsaved());
         assert_eq!(
-            std::fs::read(dir.join("Terrace house.creabim")).unwrap(),
+            std::fs::read(dir.join("Terrace house.modeldesk")).unwrap(),
             original
         );
         let _ = std::fs::remove_dir_all(dir);
@@ -1617,7 +1618,7 @@ mod close_tests {
     fn cancelled_close_save_as_restores_the_save_prompt() {
         let ctx = egui::Context::default();
         let (mut app, dir) = saved_app("cancel-save-as");
-        let path = dir.join("unsaved.creabim").display().to_string();
+        let path = dir.join("unsaved.modeldesk").display().to_string();
         app.path = path.clone();
         edit(&mut app, "A");
         app.close_ask = true;
@@ -1678,7 +1679,7 @@ mod close_tests {
         assert_eq!(app.changes_since_saved(), 2);
         let s = app.close_state_json();
         assert_eq!(s["fresh"], false);
-        assert_eq!(s["file"], "Terrace house.creabim");
+        assert_eq!(s["file"], "Terrace house.modeldesk");
         assert!(s["line"]
             .as_str()
             .unwrap()
@@ -1713,7 +1714,7 @@ mod close_tests {
         assert!(!app.close_ok);
         std::thread::sleep(SAVED_HOLDS);
         app.close_step(&ctx);
-        assert!(app.close_ok && !app.close_ask, "then CreaBIM closes");
+        assert!(app.close_ok && !app.close_ask, "then ModelDesk BIM closes");
         let _ = std::fs::remove_dir_all(dir);
     }
 
@@ -1723,7 +1724,7 @@ mod close_tests {
         let (mut app, dir) = saved_app("fail");
         edit(&mut app, "A");
         // a folder where the file should be: nothing can be written there
-        let blocked = dir.join("blocked.creabim");
+        let blocked = dir.join("blocked.modeldesk");
         std::fs::create_dir_all(&blocked).unwrap();
         app.path = blocked.display().to_string();
         app.close_ask = true;
@@ -1745,7 +1746,7 @@ mod close_tests {
     fn a_project_with_no_file_asks_for_a_new_one() {
         let mut app = test_app();
         app.path = std::env::temp_dir()
-            .join("creabim-never-saved-here/project.creabim")
+            .join("creabim-never-saved-here/project.modeldesk")
             .display()
             .to_string();
         edit(&mut app, "A");
@@ -1775,7 +1776,7 @@ mod tests {
         let mut app = test_app();
         let dir = std::env::temp_dir().join(format!("creabim-export-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        app.path = dir.join("house.creabim").display().to_string();
+        app.path = dir.join("house.modeldesk").display().to_string();
         app.export("export.ifcx");
         assert!(app.status.starts_with("Exported "), "{}", app.status);
         assert!(dir.join("house.ifcx").exists());
@@ -1904,12 +1905,12 @@ mod tests {
     #[test]
     fn samples_open_as_new_unsaved_projects() {
         let mut app = test_app();
-        app.path = "/work/my house.creabim".into();
+        app.path = "/work/my house.modeldesk".into();
         let ctx = egui::Context::default();
         app.run_action(&ctx, "new.garden");
-        assert_eq!(app.path, "House in its garden.creabim");
+        assert_eq!(app.path, "House in its garden.modeldesk");
         app.run_action(&ctx, "new.empty");
-        assert_eq!(app.path, "Untitled.creabim");
+        assert_eq!(app.path, "Untitled.modeldesk");
         assert_eq!(app.doc.model().levels().count(), 2);
         // one New project… in the File menu, the samples under Help
         let file: Vec<String> = app
@@ -1927,15 +1928,15 @@ mod tests {
 
     #[test]
     fn a_file_named_on_the_command_line_is_opened() {
-        let args = ["--verbose", "house.creabim"].map(String::from);
+        let args = ["--verbose", "house.modeldesk"].map(String::from);
         assert_eq!(
             launch_file(args.into_iter()).as_deref(),
-            Some("house.creabim")
+            Some("house.modeldesk")
         );
         assert_eq!(launch_file(std::iter::empty()), None);
         let dir = std::env::temp_dir().join("creabim-launch-test");
         let _ = std::fs::create_dir_all(&dir);
-        let path = dir.join("small.creabim.json");
+        let path = dir.join("small.modeldesk.json");
         let model = sample_house();
         std::fs::write(&path, model.to_json()).unwrap();
         let mut app = CreaBimApp::blank(None);

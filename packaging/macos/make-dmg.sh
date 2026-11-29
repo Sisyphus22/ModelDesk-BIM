@@ -27,13 +27,13 @@ cd "$root"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
-app="$stage/CreaBIM.app"
+app="$stage/ModelDesk BIM.app"
 contents="$app/Contents"
 install -d "$contents/MacOS" "$contents/Resources"
-install -m 0755 "$target_dir/creabim-app" "$contents/MacOS/CreaBIM"
-install -m 0755 "$target_dir/creabim" "$contents/MacOS/creabim-cli"
-install -m 0644 crates/creabim-app/assets/logo/creabim.icns \
-    "$contents/Resources/creabim.icns"
+install -m 0755 "$target_dir/modeldesk-bim" "$contents/MacOS/ModelDesk BIM"
+install -m 0755 "$target_dir/modeldesk" "$contents/MacOS/modeldesk-cli"
+install -m 0644 crates/creabim-app/assets/logo/modeldesk.icns \
+    "$contents/Resources/modeldesk-bim.icns"
 install -m 0644 LICENSE "$stage/LICENSE"
 install -m 0644 docs/RELEASE_README.txt "$stage/READ ME FIRST.txt"
 ln -s /Applications "$stage/Applications"
@@ -45,15 +45,15 @@ cat > "$contents/Info.plist" <<PLIST
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>CreaBIM</string>
+    <string>ModelDesk BIM</string>
     <key>CFBundleIdentifier</key>
-    <string>io.github.chopinregis.creabim</string>
+    <string>bim.modeldesk.app</string>
     <key>CFBundleName</key>
-    <string>CreaBIM</string>
+    <string>ModelDesk BIM</string>
     <key>CFBundleDisplayName</key>
-    <string>CreaBIM</string>
+    <string>ModelDesk BIM</string>
     <key>CFBundleIconFile</key>
-    <string>creabim</string>
+    <string>modeldesk-bim</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -76,6 +76,6 @@ mkdir -p "$(dirname "$output")"
 stage_mb=$(du -sm "$stage" | cut -f1)
 size_mb=$((stage_mb + stage_mb / 4 + 64))
 echo "Disk image: ${stage_mb} MB of files, image size ${size_mb} MB"
-hdiutil create -volname "CreaBIM $version" -srcfolder "$stage" \
+hdiutil create -volname "ModelDesk BIM $version" -srcfolder "$stage" \
     -size "${size_mb}m" -ov -format UDZO "$output"
-echo "Created $output for CreaBIM $version (release date $date)"
+echo "Created $output for ModelDesk BIM $version (release date $date)"

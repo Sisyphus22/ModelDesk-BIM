@@ -216,7 +216,7 @@
     { "view": "Ground Floor Plan", "at": [4.6, -1.2], "text": "Oak porch\non concrete steps",
       "leader": [3.6, -1.0] },
     { "view": "A101", "at": [30, 60],
-      "text": "Built from examples/small-house.json with creabim build.\nEvery drawing follows the model." }
+      "text": "Built from examples/small-house.json with modeldesk build.\nEvery drawing follows the model." }
   ],
 
   "sheets": [

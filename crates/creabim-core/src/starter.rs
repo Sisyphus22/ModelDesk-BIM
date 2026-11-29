@@ -2631,7 +2631,7 @@ fn title_block() -> SheetTemplate {
         text(x0 + 103.0, 12.5, 2.5, "{drawn}"),
         text(x0 + 143.0, 26.5, label, "PAPER"),
         text(x0 + 143.0, 22.5, 2.8, "ISO A"),
-        text(x0 + 143.0, 14.5, 3.0, "CreaBIM"),
+        text(x0 + 143.0, 14.5, 3.0, "ModelDesk BIM"),
     ]);
     SheetTemplate {
         corner: Corner::BottomRight,
@@ -2643,7 +2643,7 @@ fn title_block() -> SheetTemplate {
             ("client".into(), CLIENT.into()),
             ("status".into(), "PLANNING APPLICATION".into()),
             ("revision".into(), "A".into()),
-            ("drawn".into(), "CreaBIM starter".into()),
+            ("drawn".into(), "ModelDesk BIM starter".into()),
         ],
         paper: None,
         guides: vec![],
