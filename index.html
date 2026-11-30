@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelDesk BIM</title>
+<meta name="description" content="A free, open-source BIM modeller for architects: one model, every drawing. For Windows, macOS and Linux.">
+<meta property="og:title" content="ModelDesk BIM">
+<meta property="og:description" content="One model. Every drawing. Free and open source, for Windows, macOS and Linux.">
+<meta property="og:image" content="https://sisyphus22.github.io/ModelDesk-BIM/img/illustration.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face { font-family: Jost; src: url(img/jost.ttf); font-display: swap; }
+:root {
+  --ground: #EDF1F6; --sheet: #F9FBFD; --line: #C2CFDC; --ink: #1E2A37; --soft: #51647A;
+  --blue: #4A6A8C; --deep: #2F4660; --pale: #DBE5EF;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+a { color: var(--deep); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: Jost, "Segoe UI", sans-serif; font-weight: 500; line-height: 1.12; margin: 0; text-wrap: balance; -webkit-text-stroke: .35px currentColor; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header.wrap { display: flex; align-items: center; gap: 12px; padding-top: 20px; padding-bottom: 20px; }
+header img { width: 40px; height: 40px; }
+header b { font: 500 22px Jost, sans-serif; color: var(--deep); -webkit-text-stroke: .35px currentColor; }
+header nav { margin-left: auto; display: flex; gap: 22px; font-size: 16px; }
+header nav a { text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+
+/* the drawing sheet: the same house in each style */
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.sheet .picture { position: relative; aspect-ratio: 1800 / 1000; background: var(--pale); }
+.sheet .picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+.sheet .picture img.on { opacity: 1; }
+.titleblock { display: grid; grid-template-columns: 1.25fr 1.9fr; border-top: 1px solid var(--line); }
+.titleblock > div { padding: 22px 26px; }
+.titleblock > div + div { border-left: 1px solid var(--line); }
+h1 { font-size: clamp(34px, 5vw, 54px); color: var(--deep); }
+.titleblock p { margin: 10px 0 0; color: var(--soft); max-width: 40ch; }
+.styles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: start; }
+.styles button { font: inherit; font-size: 15px; line-height: 1.25; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 0 0 8px; cursor: pointer; overflow: hidden; text-align: left; }
+.styles button span { display: block; padding: 8px 9px 0; }
+.styles button img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.styles button:hover { border-color: var(--blue); }
+.styles button[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: var(--pale); }
+.note { font-size: 15px; color: var(--soft); margin: 14px 2px 0; max-width: 76ch; }
+
+section { padding: 76px 0 0; }
+h2 { font-size: clamp(27px, 3.4vw, 38px); color: var(--deep); margin-bottom: 14px; }
+.lead { max-width: 64ch; margin: 0 0 26px; color: var(--soft); }
+.get { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; }
+.get > div { padding: 26px; }
+.get > div + div { border-left: 1px solid var(--line); }
+.get h3 { font-size: 25px; color: var(--deep); }
+.get p { margin: 8px 0 18px; font-size: 16px; color: var(--soft); }
+.btn { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 4px; }
+.btn:hover { background: var(--deep); }
+.get .more { display: block; margin-top: 12px; font-size: 15.5px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.two h2 { margin-bottom: 10px; }
+.two p { margin: 0 0 12px; color: var(--soft); max-width: 54ch; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
+dl { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; border-top: 1px solid var(--line); }
+dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+dl > div:nth-child(odd) { padding-right: 28px; }
+dt { font: 500 20px Jost, sans-serif; color: var(--deep); }
+dd { margin: 0; color: var(--soft); font-size: 16.5px; }
+footer { margin-top: 84px; background: var(--deep); color: #D3DEEA; }
+footer .wrap { padding-top: 38px; padding-bottom: 44px; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+footer a { color: #fff; }
+footer p { margin: 0 0 10px; max-width: 64ch; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+@media (max-width: 820px) {
+  .titleblock, .two, .get, dl, footer .wrap { grid-template-columns: 1fr; }
+  .titleblock > div + div, .get > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .styles { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+  dl > div, dl > div:nth-child(odd) { grid-template-columns: 1fr; gap: 2px; padding-right: 0; }
+  header nav a:not(:first-child) { display: none; }
+  section { padding-top: 56px; }
+}
+@media (max-width: 420px) { .wrap { padding: 0 16px; } .titleblock > div, .get > div { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img src="img/mark.svg" alt=""><b>ModelDesk BIM</b>
+  <nav><a href="#download">Download</a><a href="#does">What it does</a><a href="https://github.com/Sisyphus22/ModelDesk-BIM">Source</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="sheet">
+    <div class="picture" id="picture">
+      <img class="on" src="img/illustration.jpg" data-s="illustration" alt="A long, low house with timber walls and a deep flat roof, drawn in flat colour with ink lines">
+    </div>
+    <div class="titleblock">
+      <div>
+        <h1>One model. Every drawing.</h1>
+        <p>A free BIM modeller for architects. Draw the building once; plans, sections, sheets, schedules and renders come from it.</p>
+      </div>
+      <div class="styles" id="styles">
+        <button aria-pressed="false" data-s="photoreal"><img src="img/photoreal.jpg" alt=""><span>Photoreal</span></button>
+        <button aria-pressed="true" data-s="illustration"><img src="img/illustration.jpg" alt=""><span>Illustration</span></button>
+        <button aria-pressed="false" data-s="ink"><img src="img/ink.jpg" alt=""><span>Ink</span></button>
+        <button aria-pressed="false" data-s="pen-and-wash"><img src="img/pen-and-wash.jpg" alt=""><span>Pen and wash</span></button>
+        <button aria-pressed="false" data-s="kraft-marker"><img src="img/kraft-marker.jpg" alt=""><span>Kraft marker</span></button>
+      </div>
+    </div>
+  </div>
+  <p class="note">These five pictures are concept art, made with an AI image tool (Gendo). The program's drawing styles were designed from them. The screenshots below are the program itself.</p>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p class="lead">Free, with no account and nothing sent anywhere. It works offline.</p>
+    <div class="get">
+      <div><h3>Windows</h3><p>Windows 10 or 11, 64-bit. Installs without administrator rights.</p><a class="btn" data-os="setup.exe" href="https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest">Download for Windows</a><a class="more" data-os="windows-x64.zip" href="https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest">Portable .zip</a></div>
+      <div><h3>macOS</h3><p>macOS 11 or later, Apple silicon and Intel.</p><a class="btn" data-os=".dmg" href="https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest">Download for macOS</a><span class="more">First time: System Settings › Privacy &amp; Security › Open Anyway.</span></div>
+      <div><h3>Linux</h3><p>64-bit, with GTK 3 and WebKitGTK 4.1.</p><a class="btn" data-os=".deb" href="https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest">Download .deb</a><span class="more"><a data-os=".rpm" href="https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest">.rpm</a> or <a data-os=".tar.gz" href="https://github.com/Sisyphus22/ModelDesk-BIM/releases/latest">.tar.gz</a></span></div>
+    </div>
+    <p class="note">The apps are not code-signed yet, so Windows may warn about an unknown publisher: choose More info, then Run anyway. Checksums and older versions are on the <a href="https://github.com/Sisyphus22/ModelDesk-BIM/releases">releases page</a>. It is ready to explore, and not yet for production work.</p>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Thirteen ways to draw it</h2>
+      <p>Switch the 3D view to a drawing style and it is redrawn from the model, its sunlight and its shadows, in about a second.</p>
+      <p>Illustration, Ink, Pen and wash, Kraft marker, Marker, Comic, Blueprint, Balsa model, Watercolour, Line and wash, Sketch, Clay and Toon. For a photograph, Photoreal traces real light.</p>
+    </div>
+    <div>
+      <h2>Furnish it with real models</h2>
+      <p>Bring in a COLLADA file with its textures, from SketchUp and most 3D programs. Renders show the whole model, fabric and timber and all.</p>
+      <p>Plans, sections and elevations draw a light version of the same object, with a plan symbol made from its true shape. Place it once and it is in every view.</p>
+    </div>
+  </section>
+
+  <section class="two">
+    <figure><img src="img/app.jpg" alt="ModelDesk BIM with a house in the Kraft marker style beside its ground-floor plan" loading="lazy"><figcaption>Kraft marker, in the Dusty blue theme</figcaption></figure>
+    <figure><img src="img/app-dark.jpg" alt="ModelDesk BIM with a house in the Pen and wash style beside its ground-floor plan, in a dark theme" loading="lazy"><figcaption>Pen and wash, in the Dusk blue theme</figcaption></figure>
+  </section>
+
+  <section id="does">
+    <h2>What it does</h2>
+    <dl>
+      <div><dt>Model</dt><dd>Walls, slabs, roofs, stairs, doors, windows, curtain walls, structure and freeform masses, edited directly in 3D.</dd></div>
+      <div><dt>Draw</dt><dd>Plans, sections and elevations cut from the model, with hatches, dimensions and tags.</dd></div>
+      <div><dt>Sheets</dt><dd>Title blocks and live views, exported as vector PDF.</dd></div>
+      <div><dt>Schedules</dt><dd>Doors, windows, rooms, quantities and prices, to Excel and CSV.</dd></div>
+      <div><dt>Site</dt><dd>Terrain from a survey, earthworks, paving and planting.</dd></div>
+      <div><dt>Exchange</dt><dd>IFC in and out, Blender, FreeCAD, COLLADA objects, glTF, DXF and SVG.</dd></div>
+      <div><dt>Render</dt><dd>Sun and sky for the place and the hour, lamps, and a path tracer.</dd></div>
+      <div><dt>Your files</dt><dd>One project file on your own computer, with its undo history in it.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>ModelDesk BIM is a modified version of <a href="https://github.com/chopinregis/CreaBIM">CreaBIM</a>, which is developed and designed by Regis Benoit Brice Nde Tene. Most of what it does is their work. ModelDesk BIM is not made or endorsed by CreaBIM.</p>
+      <p>Free software under the GNU General Public License, version 3 or later, with no warranty.</p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/Sisyphus22/ModelDesk-BIM">Source code</a></li>
+      <li><a href="https://github.com/Sisyphus22/ModelDesk-BIM/blob/main/NOTICE.md">What changed from CreaBIM</a></li>
+      <li><a href="https://github.com/Sisyphus22/ModelDesk-BIM/issues">Report a problem</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+const picture = document.getElementById('picture'), buttons = [...document.querySelectorAll('#styles button')];
+const alts = { photoreal: 'photographed', illustration: 'drawn in flat colour with ink lines', ink: 'drawn in black ink', 'pen-and-wash': 'drawn in pen with pale washes', 'kraft-marker': 'drawn in orange and violet marker on kraft paper' };
+for (const b of buttons) b.addEventListener('click', () => {
+  const s = b.dataset.s;
+  let img = picture.querySelector(`[data-s="${s}"]`);
+  if (!img) {
+    img = new Image();
+    img.dataset.s = s; img.src = `img/${s}.jpg`;
+    img.alt = `A long, low house with timber walls and a deep flat roof, ${alts[s]}`;
+    picture.append(img); img.offsetWidth;
+  }
+  for (const i of picture.children) i.classList.toggle('on', i === img);
+  for (const o of buttons) o.setAttribute('aria-pressed', o === b);
+});
+// point each button at its file in the latest release
+fetch('https://api.github.com/repos/Sisyphus22/ModelDesk-BIM/releases/latest').then(r => r.ok ? r.json() : null).then(r => {
+  if (!r) return;
+  for (const a of document.querySelectorAll('[data-os]')) {
+    const f = r.assets.find(f => f.name.endsWith(a.dataset.os));
+    if (f) a.href = f.browser_download_url;
+  }
+}).catch(() => {});
+</script>
+</body>
+</html>
