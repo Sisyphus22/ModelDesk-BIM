@@ -88,7 +88,9 @@ footer ul { list-style: none; margin: 0; padding: 0; }
 .drawings figure { margin: 0; }
 .drawings a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
 .drawings img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; padding: 10px; box-sizing: border-box; }
-@media (max-width: 640px) { .drawings { grid-template-columns: 1fr; } }
+.drawings.three { grid-template-columns: repeat(3, 1fr); margin-bottom: 56px; }
+.drawings.three img { padding: 0; aspect-ratio: 8 / 5; object-fit: cover; }
+@media (max-width: 640px) { .drawings, .drawings.three { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -143,13 +145,23 @@ footer ul { list-style: none; margin: 0; padding: 0; }
   </section>
 
   <section class="two">
-    <figure><img src="img/app.jpg" alt="ModelDesk BIM with a house in the Kraft marker style beside its ground-floor plan" loading="lazy"><figcaption>Kraft marker, in the Dusty blue theme</figcaption></figure>
-    <figure><img src="img/app-dark.jpg" alt="ModelDesk BIM with a house in the Pen and wash style beside its ground-floor plan, in a dark theme" loading="lazy"><figcaption>Pen and wash, in the Dusk blue theme</figcaption></figure>
+    <figure><img src="img/app.jpg" alt="ModelDesk BIM with Federal House open: the project list and the 3D view" loading="lazy"><figcaption>Federal House, in the Dusty blue theme</figcaption></figure>
+    <figure><img src="img/app-dark.jpg" alt="ModelDesk BIM with Federal House open, in a dark theme" loading="lazy"><figcaption>Federal House, in the Dusk blue theme</figcaption></figure>
   </section>
 
   <section id="federal">
-    <h2>Federal House, drawn by Valeria</h2>
-    <p class="lead">A house in Federal, New South Wales, drawn in CAD as plans, elevations and sections. The house was designed by Edition Office. Select a drawing to see it larger.</p>
+    <h2>Federal House, the house it opens with</h2>
+    <p class="lead">A house round a sunken courtyard garden in Federal, New South Wales. Edition Office designed it and made the original plans. Valeria redrew it in CAD, and the program's starter project is modelled from those drawings: the house, its hillside, its furniture and nine metric sheets. These six pictures are drawn by the program.</p>
+    <div class="drawings three">
+      <figure><a href="img/federal/model-photo.jpg"><img src="img/federal/model-photo.jpg" alt="Federal House in the Photoreal style" loading="lazy"></a><figcaption>Photoreal</figcaption></figure>
+      <figure><a href="img/federal/model-illustration.jpg"><img src="img/federal/model-illustration.jpg" alt="Federal House in the Illustration style" loading="lazy"></a><figcaption>Illustration</figcaption></figure>
+      <figure><a href="img/federal/model-ink.jpg"><img src="img/federal/model-ink.jpg" alt="Federal House in the Ink style" loading="lazy"></a><figcaption>Ink</figcaption></figure>
+      <figure><a href="img/federal/model-pen-wash.jpg"><img src="img/federal/model-pen-wash.jpg" alt="Federal House in the Pen and wash style" loading="lazy"></a><figcaption>Pen and wash</figcaption></figure>
+      <figure><a href="img/federal/model-kraft.jpg"><img src="img/federal/model-kraft.jpg" alt="Federal House in the Kraft marker style" loading="lazy"></a><figcaption>Kraft marker</figcaption></figure>
+      <figure><a href="img/federal/model-marker.jpg"><img src="img/federal/model-marker.jpg" alt="Federal House in the Marker style" loading="lazy"></a><figcaption>Marker</figcaption></figure>
+    </div>
+    <h2 class="sub">The drawings, by Valeria</h2>
+    <p class="lead">Plans, elevations and sections, drawn in CAD. Select one to see it larger.</p>
     <div class="drawings">
       <figure><a href="img/federal/ground-floor.jpg"><img src="img/federal/ground-floor.jpg" alt="Federal House, ground floor plan" loading="lazy"></a><figcaption>Ground floor plan</figcaption></figure>
       <figure><a href="img/federal/underground-floor.jpg"><img src="img/federal/underground-floor.jpg" alt="Federal House, underground floor plan" loading="lazy"></a><figcaption>Underground floor plan</figcaption></figure>
@@ -162,7 +174,7 @@ footer ul { list-style: none; margin: 0; padding: 0; }
       <figure><a href="img/federal/section-b.jpg"><img src="img/federal/section-b.jpg" alt="Federal House, section b" loading="lazy"></a><figcaption>Section B</figcaption></figure>
       <figure><a href="img/federal/section-b1.jpg"><img src="img/federal/section-b1.jpg" alt="Federal House, section b1" loading="lazy"></a><figcaption>Section B1</figcaption></figure>
     </div>
-    <p class="note">House designed by Edition Office. Drawings by Valeria.</p>
+    <p class="note">House and original plans by Edition Office. Redrawn by Valeria as a study. Not made or endorsed by Edition Office.</p>
   </section>
 
   <section id="does">
