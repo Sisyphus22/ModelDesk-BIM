@@ -187,6 +187,7 @@ jobs:
 
           ## New in ModelDesk BIM
           - A new starter house: Federal House, in Federal, New South Wales. Designed by Edition Office, who made the original plans; redrawn in CAD by Valeria.
+          - Federal House has its pool, with water in it, and lights for night renders, placed by Valeria.
           - *File › Use as my starter house* opens the program on any project of yours.
           - Eight new drawing styles: Illustration, Ink, Pen and wash, Kraft marker, Marker, Comic, Blueprint and Balsa model.
           - Metric by default, and *Convert the whole project to metric* in the Units menu.

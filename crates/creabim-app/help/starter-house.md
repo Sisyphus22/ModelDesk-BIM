@@ -1,8 +1,10 @@
 # The starter house
 
-The starter house of ModelDesk BIM is **Federal House**, a house round a sunken courtyard garden on a hillside in Federal, New South Wales, Australia. It has slatted timber screens, a roof of four slopes rising to the courtyard, a lower breezeway open to the valley, textured furniture, and nine A1 sheets in metric: cover, site plan, ground and underground floor plans, elevations, sections and schedules. ModelDesk BIM opens on it, and *New project › Starter house* opens it again.
+The starter house of ModelDesk BIM is **Federal House**, a house round a sunken courtyard garden on a hillside in Federal, New South Wales, Australia. It has slatted timber screens, a roof of four slopes rising to the courtyard, a pool under the breezeway, 1.5 m deep and open to the valley, textured furniture and lights, and nine A1 sheets in metric: cover, site plan, ground and underground floor plans, elevations, sections and schedules. ModelDesk BIM opens on it, and *New project › Starter house* opens it again.
 
 The house was designed by **Edition Office**, who made the original plans. It was redrawn in CAD by Valeria as a study, and the model was built from those drawings. It is not made or endorsed by Edition Office. Depths underground and the slope of the land are taken from the sections and elevations, so treat them as approximate.
+
+To see it lit at night, open Visuals, set the hour to 21, the balance to about 3300 K and the exposure to about +9, and draw the 3D view in *Photoreal*.
 
 The starter of 1.2, **Ridgeline House**, a two-storey timber house with a permit set of sheets, is under *New project › Earlier starter houses*.
 

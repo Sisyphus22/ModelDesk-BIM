@@ -121,7 +121,7 @@ Written in Rust and drawn on your graphics card. Sections and 3D drawings are bu
 
 ![Federal House from the north-east](docs/readme/federal-house.jpg)
 
-ModelDesk BIM opens on **Federal House**, a house round a sunken courtyard garden on a hillside in Federal, New South Wales, Australia: the model, its site, its furniture and nine metric sheets. The house was designed by **Edition Office**, who made the original plans. It was redrawn in CAD by Valeria as a study, and the model was built from those drawings. It is not made or endorsed by Edition Office.
+ModelDesk BIM opens on **Federal House**, a house round a sunken courtyard garden on a hillside in Federal, New South Wales, Australia: the model, its site, its pool, its furniture and lights, and nine metric sheets. The house was designed by **Edition Office**, who made the original plans. It was redrawn in CAD by Valeria as a study, and the model was built from those drawings. It is not made or endorsed by Edition Office.
 
 The 1.2 starter, **Ridgeline House**, a two-storey timber house on a sloping lot, is under *New project › Earlier starter houses*.
 

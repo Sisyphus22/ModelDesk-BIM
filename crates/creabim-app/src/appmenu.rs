@@ -471,7 +471,7 @@ pub(crate) const STARTER_HOUSES: [StarterHouse; 3] = [
         name: "Federal House",
         id: "new.sample",
         line: "A house round a sunken courtyard in Federal, Australia. Designed by Edition Office; redrawn by Valeria.",
-        holds: "A house on its hillside · furnished · 9 sheets, metric",
+        holds: "A house on its hillside · furnished and lit · 9 sheets, metric",
         picture: include_bytes!("../assets/starters/federal-house-1.4.jpg"),
     },
     StarterHouse {
