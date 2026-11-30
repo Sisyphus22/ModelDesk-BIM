@@ -494,14 +494,41 @@ static OPENING: std::sync::Mutex<Option<std::thread::JoinHandle<creabim_core::Mo
 pub(crate) fn start_opening_house() {
     let thread = std::thread::Builder::new()
         .name("opening house".into())
-        .spawn(ridgeline_house);
+        .spawn(starting_house);
     if let Ok(mut slot) = OPENING.lock() {
         *slot = thread.ok();
     }
 }
 
-/// The house the program opens on behind the splash: this version's
-/// starter house. Taken from the thread that has been building it, or
+/// The user's own starter house, when they have made one of a project
+/// (File › Use as my starter house): a project file in the settings
+/// folder. The tests have none.
+pub(crate) fn my_starter_file() -> Option<std::path::PathBuf> {
+    if cfg!(test) {
+        return None;
+    }
+    let path = crate::files::settings_dir()?.join("starter.modeldesk");
+    path.is_file().then_some(path)
+}
+
+/// What the user's own starter house is called: its project's name.
+pub(crate) fn starter_name(m: &creabim_core::Model) -> String {
+    m.project_info()
+        .map(|(_, p)| p.name.trim().to_string())
+        .filter(|n| !n.is_empty())
+        .unwrap_or_else(|| "My starter house".into())
+}
+
+/// The house the program starts with: the user's own when there is one
+/// and it opens, else this version's.
+pub(crate) fn starting_house() -> creabim_core::Model {
+    my_starter_file()
+        .and_then(|p| creabim_store::load(p).ok())
+        .map_or_else(ridgeline_house, |doc| doc.model().clone())
+}
+
+/// The house the program opens on behind the splash: the user's own or
+/// this version's starter house. Taken from the thread that has been building it, or
 /// built now when there is none.
 pub(crate) fn opening_house() -> creabim_core::Model {
     OPENING
@@ -509,7 +536,7 @@ pub(crate) fn opening_house() -> creabim_core::Model {
         .ok()
         .and_then(|mut slot| slot.take())
         .and_then(|thread| thread.join().ok())
-        .unwrap_or_else(ridgeline_house)
+        .unwrap_or_else(starting_house)
 }
 
 /// Ridgeline House as New project opens it: the house `creabim_core`

@@ -1131,6 +1131,18 @@ impl CreaBimApp {
             Item::new("template.save", "Save as template…")
                 .icon("layout-dashboard")
                 .hint("Keep this project's look, or its look and its building, as a start for new projects."),
+            if crate::app::appmenu::my_starter_file().is_some() {
+                Item::sub("My starter house", vec![
+                    Item::new("starter.set", "Use this project instead"),
+                    Item::new("starter.clear", "Go back to Ridgeline House")
+                        .hint("Your own starter house is kept beside it, as starter-before.modeldesk in the settings folder."),
+                ])
+                .icon("house")
+            } else {
+                Item::new("starter.set", "Use as my starter house")
+                    .icon("house")
+                    .hint("Open on a copy of this project from now on, in place of Ridgeline House. Changing this project later does not change the copy.")
+            },
             Item::new("template.apply", "Apply a template's look…")
                 .icon("palette")
                 .hint("Bring a template's graphic styles, annotation styles and masters into this project, in one step that can be undone. Sheets, views, types and the building are not touched."),
@@ -2141,6 +2153,52 @@ impl CreaBimApp {
                 self.status =
                     "Loaded the garden sample: see Create › Site and Create › Building elements."
                         .into();
+            }
+            // the user's own starter house
+            "new.mystarter" => {
+                let house = crate::app::appmenu::starting_house();
+                self.path = new_path(&crate::app::appmenu::starter_name(&house));
+                self.load_model(house);
+                self.status = STARTER_LOADED.into();
+            }
+            "starter.set" => {
+                // a copy, without the project's history
+                let doc = creabim_core::Document::from_model(self.doc.model().clone());
+                let picture = self.template_picture();
+                self.status = match crate::files::settings_dir() {
+                    None => "There is no settings folder to keep a starter house in.".into(),
+                    Some(dir) => {
+                        let path = dir.join("starter.modeldesk");
+                        let made = std::fs::create_dir_all(&dir)
+                            .map_err(|e| e.to_string())
+                            .and_then(|()| {
+                                creabim_store::save(&path, &doc).map_err(|e| e.to_string())
+                            });
+                        match made {
+                            Ok(()) => {
+                                if let Some(p) = picture {
+                                    let _ = creabim_store::set_picture(&path, &p);
+                                }
+                                format!(
+                                    "{} is your starter house now: ModelDesk BIM opens on a copy of it.",
+                                    crate::app::appmenu::starter_name(self.doc.model())
+                                )
+                            }
+                            Err(e) => format!("Could not keep the starter house: {e}"),
+                        }
+                    }
+                };
+            }
+            "starter.clear" => {
+                self.status = match crate::app::appmenu::my_starter_file() {
+                    None => "Ridgeline House is the starter house already.".into(),
+                    Some(p) => {
+                        match std::fs::rename(&p, p.with_file_name("starter-before.modeldesk")) {
+                            Ok(()) => "ModelDesk BIM opens on Ridgeline House again.".into(),
+                            Err(e) => format!("Could not change the starter house: {e}"),
+                        }
+                    }
+                };
             }
             // this version's starter house
             "new.sample" => {
@@ -4790,6 +4848,13 @@ impl CreaBimApp {
             &crate::app::appmenu::STARTS[0],
             "Two levels · the standard look",
         )];
+        // the user's own starter house comes before the shipped ones
+        if let Some(path) = crate::app::appmenu::my_starter_file() {
+            starts.push(json!({"id": "new.mystarter", "title": "My starter house",
+                "line": "The project you chose to start from. It opens as a new, unsaved copy.",
+                "badge": "Yours", "icon": "house", "holds": "Your own project, its drawings and sheets",
+                "pic": creabim_store::picture(&path)}));
+        }
         for (i, h) in crate::app::appmenu::STARTER_HOUSES.iter().enumerate() {
             let pic = format!("data:image/jpeg;base64,{}", crate::help::base64(h.picture));
             // the version it came with, as a tag on its tile (owner, MU109)

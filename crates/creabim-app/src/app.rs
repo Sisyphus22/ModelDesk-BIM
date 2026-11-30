@@ -664,7 +664,15 @@ impl CreaBimApp {
         // behind the splash, this version's starter house (owner, MU125:
         // Maple Lane House is opened only when asked for). It was started
         // on a thread of its own before the window, so it is ready by now
-        let house = app.in_my_standard(appmenu::opening_house());
+        // (the user's own opens as they kept it)
+        let house = appmenu::opening_house();
+        let house = match appmenu::my_starter_file() {
+            Some(_) => {
+                app.path = shell::new_path(&appmenu::starter_name(&house));
+                house
+            }
+            None => app.in_my_standard(house),
+        };
         app.load_model(house);
         app.status = STARTER_LOADED.into();
         // `creabim-app house.modeldesk` opens that file instead

@@ -656,10 +656,15 @@ impl CreaBimApp {
                 ui.set_width(col);
                 ui.spacing_mut().item_spacing.y = 0.0;
                 Self::splash_head(ui, p, "New project");
+                let mine = crate::app::appmenu::my_starter_file().is_some();
                 let rows: [(&str, &str, &'static str); 3] = [
                     ("file-plus", "Blank project", "new.empty"),
                     ("folder-open", "Open project…", "open"),
-                    ("house", "Starter house", "new.sample"),
+                    (
+                        "house",
+                        "Starter house",
+                        if mine { "new.mystarter" } else { "new.sample" },
+                    ),
                 ];
                 for (k, (icon, text, id)) in rows.iter().enumerate() {
                     if Self::splash_row(ui, p, col, icon, text, k + 1 == rows.len()).clicked() {

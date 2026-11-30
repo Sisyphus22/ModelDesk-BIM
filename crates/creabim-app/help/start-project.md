@@ -78,6 +78,10 @@ In **Look closer**, the arrows at its sides (or `←` `→`) step through the se
 | **Furnished house** | Objects, fixtures and clearances |
 | **House in its garden** | Terrain, paving and planting |
 
+## Your own starter house
+
+Open the project you would like ModelDesk BIM to start with and choose *File › Use as my starter house*. From then on the program opens on a copy of it, and New project shows it before Ridgeline House. *File › My starter house › Go back to Ridgeline House* undoes that. Your project's own file is not touched either way.
+
 ## Make your own template
 
 Open a project that looks the way you like and choose *File › Save as template…*.
