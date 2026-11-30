@@ -84,6 +84,11 @@ footer ul { list-style: none; margin: 0; padding: 0; }
 }
 @media (max-width: 420px) { .wrap { padding: 0 16px; } .titleblock > div, .get > div { padding: 18px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+.drawings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.drawings figure { margin: 0; }
+.drawings a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+.drawings img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; padding: 10px; box-sizing: border-box; }
+@media (max-width: 640px) { .drawings { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -132,7 +137,7 @@ footer ul { list-style: none; margin: 0; padding: 0; }
     </div>
     <div>
       <h2>Furnish it with real models</h2>
-      <p>Bring in a COLLADA file with its textures, from SketchUp and most 3D programs. Renders show the whole model, fabric and timber and all.</p>
+      <p>Thirty-five textured objects come with it: sofas, tables, wardrobes, a bath, a laundry. Add your own from a COLLADA file with its textures. Renders show the whole model, fabric and timber and all.</p>
       <p>Plans, sections and elevations draw a light version of the same object, with a plan symbol made from its true shape. Place it once and it is in every view.</p>
     </div>
   </section>
@@ -140,6 +145,24 @@ footer ul { list-style: none; margin: 0; padding: 0; }
   <section class="two">
     <figure><img src="img/app.jpg" alt="ModelDesk BIM with a house in the Kraft marker style beside its ground-floor plan" loading="lazy"><figcaption>Kraft marker, in the Dusty blue theme</figcaption></figure>
     <figure><img src="img/app-dark.jpg" alt="ModelDesk BIM with a house in the Pen and wash style beside its ground-floor plan, in a dark theme" loading="lazy"><figcaption>Pen and wash, in the Dusk blue theme</figcaption></figure>
+  </section>
+
+  <section id="federal">
+    <h2>Federal House, drawn by Valeria</h2>
+    <p class="lead">A house in Federal, New South Wales, drawn in CAD as plans, elevations and sections. The house was designed by Edition Office. Select a drawing to see it larger.</p>
+    <div class="drawings">
+      <figure><a href="img/federal/ground-floor.jpg"><img src="img/federal/ground-floor.jpg" alt="Federal House, ground floor plan" loading="lazy"></a><figcaption>Ground floor plan</figcaption></figure>
+      <figure><a href="img/federal/underground-floor.jpg"><img src="img/federal/underground-floor.jpg" alt="Federal House, underground floor plan" loading="lazy"></a><figcaption>Underground floor plan</figcaption></figure>
+      <figure><a href="img/federal/north-elevation.jpg"><img src="img/federal/north-elevation.jpg" alt="Federal House, north elevation" loading="lazy"></a><figcaption>North elevation</figcaption></figure>
+      <figure><a href="img/federal/west-elevation.jpg"><img src="img/federal/west-elevation.jpg" alt="Federal House, west elevation" loading="lazy"></a><figcaption>West elevation</figcaption></figure>
+      <figure><a href="img/federal/east-elevation.jpg"><img src="img/federal/east-elevation.jpg" alt="Federal House, east elevation" loading="lazy"></a><figcaption>East elevation</figcaption></figure>
+      <figure><a href="img/federal/south-elevation.jpg"><img src="img/federal/south-elevation.jpg" alt="Federal House, south elevation" loading="lazy"></a><figcaption>South elevation</figcaption></figure>
+      <figure><a href="img/federal/section-a.jpg"><img src="img/federal/section-a.jpg" alt="Federal House, section a" loading="lazy"></a><figcaption>Section A</figcaption></figure>
+      <figure><a href="img/federal/section-a1.jpg"><img src="img/federal/section-a1.jpg" alt="Federal House, section a1" loading="lazy"></a><figcaption>Section A1</figcaption></figure>
+      <figure><a href="img/federal/section-b.jpg"><img src="img/federal/section-b.jpg" alt="Federal House, section b" loading="lazy"></a><figcaption>Section B</figcaption></figure>
+      <figure><a href="img/federal/section-b1.jpg"><img src="img/federal/section-b1.jpg" alt="Federal House, section b1" loading="lazy"></a><figcaption>Section B1</figcaption></figure>
+    </div>
+    <p class="note">House designed by Edition Office. Drawings by Valeria.</p>
   </section>
 
   <section id="does">
