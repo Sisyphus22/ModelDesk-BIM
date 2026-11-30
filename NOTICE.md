@@ -14,7 +14,12 @@ ModelDesk BIM is made from [CreaBIM](https://github.com/chopinregis/CreaBIM) 1.2
 - Added eight drawing styles to the 3D view and its renders: Illustration, Ink, Marker, Comic, Blueprint, Balsa model, Pen and wash and Kraft marker (`crates/creabim-render/src/styles.rs`).
 - Metric is the standard it starts with, and a project in feet and inches converts to metric in one step (`crates/creabim-core/src/metric.rs`).
 - Added thirty-five textured objects to the Catalogue ([objects](objects/README.md)); the Catalogue window no longer copies every object on every frame.
+- The starter house is Federal House (`crates/creabim-app/assets/starters/federal-house.json.z`). CreaBIM's own, Ridgeline House, is kept as an earlier one. Any project can be made your own starter house.
 - Added textured 3D objects: COLLADA (`.dae`) import with pictures, full shapes in renders, light shapes in drawings (`crates/creabim-exchange/src/dae.rs`, `crates/creabim-geom/src/fullshape.rs`, `crates/creabim-render/src/full.rs`).
+
+## Federal House
+
+The house in the starter project is a real one, in Federal, New South Wales, designed by Edition Office, who made its original plans. Valeria redrew it in CAD as a study, and the model was built from those drawings. The design remains Edition Office's: the licence of this program covers the program, and gives no rights in the design of the house. ModelDesk BIM is not made or endorsed by Edition Office.
 
 ## Kept from CreaBIM
 

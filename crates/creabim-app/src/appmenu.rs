@@ -441,7 +441,7 @@ pub(crate) const STARTS: [Start; 2] = [
     Start {
         id: "new.sample",
         title: "Starter house",
-        line: "A complete two-storey house with drawings and sheets, ready to change.",
+        line: "A complete house with drawings and sheets, ready to change.",
         icon: "house",
     },
 ];
@@ -465,11 +465,19 @@ pub(crate) struct StarterHouse {
 /// project's large "Starter house"; the others stay below it as earlier
 /// ones, each under its own name (owner, MU109). A new version's house
 /// goes at the top of this list and the rest fall back by themselves.
-pub(crate) const STARTER_HOUSES: [StarterHouse; 2] = [
+pub(crate) const STARTER_HOUSES: [StarterHouse; 3] = [
+    StarterHouse {
+        version: "1.4",
+        name: "Federal House",
+        id: "new.sample",
+        line: "A house round a sunken courtyard in Federal, Australia. Designed by Edition Office; redrawn by Valeria.",
+        holds: "A house on its hillside · furnished · 9 sheets, metric",
+        picture: include_bytes!("../assets/starters/federal-house-1.4.jpg"),
+    },
     StarterHouse {
         version: "1.2",
         name: "Ridgeline House",
-        id: "new.sample",
+        id: "new.ridgeline",
         line: "A timber house on a sloping lot, from the site survey to a permit set.",
         holds: "A house on its lot · structure and details · 16 sheets",
         picture: include_bytes!("../assets/starters/ridgeline-house-1.2.jpg"),
@@ -524,7 +532,20 @@ pub(crate) fn starter_name(m: &creabim_core::Model) -> String {
 pub(crate) fn starting_house() -> creabim_core::Model {
     my_starter_file()
         .and_then(|p| creabim_store::load(p).ok())
-        .map_or_else(ridgeline_house, |doc| doc.model().clone())
+        .map_or_else(federal_house, |doc| doc.model().clone())
+}
+
+/// Federal House, this version's starter: a study of a house designed by
+/// Edition Office, who made its original plans, redrawn in CAD by Valeria
+/// and modelled from those drawings (see NOTICE.md). Kept as a deflated
+/// model file; Ridgeline House stands in should it not read.
+pub(crate) fn federal_house() -> creabim_core::Model {
+    const HOUSE: &[u8] = include_bytes!("../assets/starters/federal-house.json.z");
+    miniz_oxide::inflate::decompress_to_vec_zlib(HOUSE)
+        .ok()
+        .and_then(|b| String::from_utf8(b).ok())
+        .and_then(|text| creabim_core::Model::from_json(&text).ok())
+        .unwrap_or_else(ridgeline_house)
 }
 
 /// The house the program opens on behind the splash: the user's own or
@@ -696,8 +717,19 @@ mod starter_house_tests {
             let project = app.doc.model().iter().count();
             assert!(project > 300, "{}: {project} elements", h.name);
         }
-        // the newest is far the larger: its lot, structure and details
-        app.run_action(&ctx, "new.sample");
+        // this version's house is the one in the file, metric, with its
+        // sheets and its furniture
+        let federal = federal_house();
+        assert_eq!(starter_name(&federal), "Federal House");
+        assert!(!federal.units().is_imperial());
+        let of = |f: fn(&creabim_core::ElementKind) -> bool| {
+            federal.iter().filter(|e| f(&e.kind)).count()
+        };
+        assert_eq!(of(|k| matches!(k, creabim_core::ElementKind::Sheet(_))), 9);
+        assert!(of(|k| matches!(k, creabim_core::ElementKind::Object(_))) > 30);
+        // Ridgeline's is the larger of the earlier two: its lot, structure
+        // and details
+        app.run_action(&ctx, "new.ridgeline");
         let ridgeline = app.doc.model().iter().count();
         app.run_action(&ctx, "new.maple");
         assert!(ridgeline > app.doc.model().iter().count());

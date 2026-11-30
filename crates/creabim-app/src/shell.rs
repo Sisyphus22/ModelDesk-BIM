@@ -1134,14 +1134,14 @@ impl CreaBimApp {
             if crate::app::appmenu::my_starter_file().is_some() {
                 Item::sub("My starter house", vec![
                     Item::new("starter.set", "Use this project instead"),
-                    Item::new("starter.clear", "Go back to Ridgeline House")
+                    Item::new("starter.clear", "Go back to Federal House")
                         .hint("Your own starter house is kept beside it, as starter-before.modeldesk in the settings folder."),
                 ])
                 .icon("house")
             } else {
                 Item::new("starter.set", "Use as my starter house")
                     .icon("house")
-                    .hint("Open on a copy of this project from now on, in place of Ridgeline House. Changing this project later does not change the copy.")
+                    .hint("Open on a copy of this project from now on, in place of Federal House. Changing this project later does not change the copy.")
             },
             Item::new("template.apply", "Apply a template's look…")
                 .icon("palette")
@@ -2191,10 +2191,10 @@ impl CreaBimApp {
             }
             "starter.clear" => {
                 self.status = match crate::app::appmenu::my_starter_file() {
-                    None => "Ridgeline House is the starter house already.".into(),
+                    None => "Federal House is the starter house already.".into(),
                     Some(p) => {
                         match std::fs::rename(&p, p.with_file_name("starter-before.modeldesk")) {
-                            Ok(()) => "ModelDesk BIM opens on Ridgeline House again.".into(),
+                            Ok(()) => "ModelDesk BIM opens on Federal House again.".into(),
                             Err(e) => format!("Could not change the starter house: {e}"),
                         }
                     }
@@ -2202,6 +2202,14 @@ impl CreaBimApp {
             }
             // this version's starter house
             "new.sample" => {
+                self.path = new_path("Federal House");
+                self.load_model(crate::app::appmenu::federal_house());
+                // its open side, over the valley
+                self.camera.yaw = FEDERAL_YAW;
+                self.status = STARTER_LOADED.into();
+            }
+            // the starter house of 1.2
+            "new.ridgeline" => {
                 self.path = new_path("Ridgeline House");
                 let house = self.in_my_standard(crate::app::appmenu::ridgeline_house());
                 self.load_model(house);
@@ -6188,6 +6196,10 @@ fn popup_size(p: &Popup, screen: egui::Rect) -> egui::Vec2 {
 
 /// Where a new project or a sample would be saved: beside the projects
 /// opened before, never over one of them.
+/// The way the 3D view faces Federal House when it opens: its open side,
+/// over the valley.
+pub(super) const FEDERAL_YAW: f32 = 0.94;
+
 pub(super) fn new_path(name: &str) -> String {
     format!("{name}.modeldesk")
 }

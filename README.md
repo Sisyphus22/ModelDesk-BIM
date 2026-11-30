@@ -119,7 +119,11 @@ Written in Rust and drawn on your graphics card. Sections and 3D drawings are bu
 
 ## The starter house
 
-ModelDesk BIM 1.2 opens on **Ridgeline House**, a two-storey timber house on a sloping lot, with its site, structure, details and a permit set of sheets.
+![Federal House from the north-east](docs/readme/federal-house.jpg)
+
+ModelDesk BIM opens on **Federal House**, a house round a sunken courtyard garden on a hillside in Federal, New South Wales, Australia: the model, its site, its furniture and nine metric sheets. The house was designed by **Edition Office**, who made the original plans. It was redrawn in CAD by Valeria as a study, and the model was built from those drawings. It is not made or endorsed by Edition Office.
+
+The 1.2 starter, **Ridgeline House**, a two-storey timber house on a sloping lot, is under *New project › Earlier starter houses*.
 
 The 1.1 starter, the **Maple Lane House**, is still there under *New project › Earlier starter houses*. It is a contemporary two-storey family house with a kitchen wing, built to show what the program does and to be taken apart:
 
@@ -133,7 +137,7 @@ The 1.1 starter, the **Maple Lane House**, is still there under *New project ›
 
 ![The starter house's cover sheet: a live 3D view, the drawing list and a filled-in title block](docs/screenshot-sheet.png)
 
-*New project › Starter house* opens Ridgeline House again, and *Earlier starter houses* opens Maple Lane. *Samples › Simple house* is the smaller house the tests use. The [Help](crates/creabim-app/help/starter-house.md) has a tour of it.
+*New project › Starter house* opens Federal House again, and *Earlier starter houses* opens Ridgeline and Maple Lane. *Samples › Simple house* is the smaller house the tests use. The [Help](crates/creabim-app/help/starter-house.md) has a tour of it.
 
 ## What works today
 

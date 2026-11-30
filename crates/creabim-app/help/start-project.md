@@ -29,8 +29,8 @@ Down the left, **Open a file…** opens a project, and **More templates to downl
 | Tile | What you get |
 | --- | --- |
 | **Empty project** | Two levels and nothing else, in your units. The everyday start |
-| **Ridgeline House** (*Starter house*, v1.2) | A timber house on a sloping lot, from the site survey to a permit set. ModelDesk BIM opens on it the first time. See [The starter house](starter-house) |
-| **Earlier starter houses** | The starter of each earlier version, its version on its tile. *Maple Lane House* came with 1.1 |
+| **Federal House** (*Starter house*, v1.4) | A house round a sunken courtyard, on a hillside in Federal, Australia. ModelDesk BIM opens on it. Designed by Edition Office. See [The starter house](starter-house) |
+| **Earlier starter houses** | The starter of each earlier version, its version on its tile. *Ridgeline House* came with 1.2 and *Maple Lane House* with 1.1 |
 
 On the splash, **Blank project** starts an empty project at once, in the standard you work in.
 
@@ -80,7 +80,7 @@ In **Look closer**, the arrows at its sides (or `←` `→`) step through the se
 
 ## Your own starter house
 
-Open the project you would like ModelDesk BIM to start with and choose *File › Use as my starter house*. From then on the program opens on a copy of it, and New project shows it before Ridgeline House. *File › My starter house › Go back to Ridgeline House* undoes that. Your project's own file is not touched either way.
+Open the project you would like ModelDesk BIM to start with and choose *File › Use as my starter house*. From then on the program opens on a copy of it, and New project shows it before Federal House. *File › My starter house › Go back to Federal House* undoes that. Your project's own file is not touched either way.
 
 ## Make your own template
 

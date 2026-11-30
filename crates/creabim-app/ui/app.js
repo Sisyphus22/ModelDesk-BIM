@@ -796,7 +796,7 @@
       `<div class="nz-stage"><button class="nz-arrow" data-np="prev" title="The one before (←)" ${withPic.length > 1 ? "" : "disabled"}>${icon("chevron-left")}</button>` +
       `<div class="nz-sheet"><img ${picked.set ? 'class="fit" ' : ""}decoding="sync" src="${esc(picOf(picked))}" alt="${esc(picked.title)}"></div>` +
       `<button class="nz-arrow" data-np="next" title="The next one (→)" ${withPic.length > 1 ? "" : "disabled"}>${icon("chevron-right")}</button></div>` +
-      `<div class="nz-line">${esc(picked.line)}${picked.set ? (local.set.start === "starter" ? " · starts with Ridgeline House, this version's starter: its drawings and sheets on this look" : local.set.start === "maple" ? " · starts with Maple Lane House, the starter of 1.1: its drawings and sheets on this look" : " · starts empty: two levels, nothing drawn") : ""}</div>` +
+      `<div class="nz-line">${esc(picked.line)}${picked.set ? (local.set.start === "starter" ? " · starts with Ridgeline House, the starter of 1.2: its drawings and sheets on this look" : local.set.start === "maple" ? " · starts with Maple Lane House, the starter of 1.1: its drawings and sheets on this look" : " · starts empty: two levels, nothing drawn") : ""}</div>` +
       `<div class="nz-dots">${withPic.map((c) => `<i class="${c.id === picked.id ? "on" : ""}"></i>`).join("")}</div>`;
     if (!z) { z = document.createElement("div"); z.className = "np-zoom"; card.querySelector(".np-main").appendChild(z); }
     if (z.__html !== html) { z.innerHTML = html; z.__html = html; }

@@ -1,8 +1,12 @@
 # The starter house
 
-The starter house of ModelDesk BIM 1.2 is **Ridgeline House**, a two-storey timber house on a sloping lot, with its site, structure, details and a permit set of sheets. ModelDesk BIM opens on it, and *New project › Starter house* opens it again.
+The starter house of ModelDesk BIM is **Federal House**, a house round a sunken courtyard garden on a hillside in Federal, New South Wales, Australia. It has slatted timber screens, a roof of four slopes rising to the courtyard, a lower breezeway open to the valley, textured furniture, and nine A1 sheets in metric: cover, site plan, ground and underground floor plans, elevations, sections and schedules. ModelDesk BIM opens on it, and *New project › Starter house* opens it again.
 
-This page describes the starter house of 1.1, the **Maple Lane House**, which is still there: *New project › Earlier starter houses*. It is a two-storey family house with a single-storey kitchen wing. It is a complete small project: the model, the drawings made from it and a set of sheets ready to print. Nothing in it is special. It is built with the same tools you have, so you can take it apart to see how it works, or change it and watch the drawings follow. To get it back, use *File › New starter house*.
+The house was designed by **Edition Office**, who made the original plans. It was redrawn in CAD by Valeria as a study, and the model was built from those drawings. It is not made or endorsed by Edition Office. Depths underground and the slope of the land are taken from the sections and elevations, so treat them as approximate.
+
+The starter of 1.2, **Ridgeline House**, a two-storey timber house with a permit set of sheets, is under *New project › Earlier starter houses*.
+
+The rest of this page describes the starter house of 1.1, the **Maple Lane House**, which is still there: *New project › Earlier starter houses*. It is a two-storey family house with a single-storey kitchen wing. It is a complete small project: the model, the drawings made from it and a set of sheets ready to print. Nothing in it is special. It is built with the same tools you have, so you can take it apart to see how it works, or change it and watch the drawings follow. To get it back, use *File › New starter house*.
 
 ## What is in the model
 

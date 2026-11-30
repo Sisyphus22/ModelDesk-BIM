@@ -664,14 +664,17 @@ impl CreaBimApp {
         // behind the splash, this version's starter house (owner, MU125:
         // Maple Lane House is opened only when asked for). It was started
         // on a thread of its own before the window, so it is ready by now
-        // (the user's own opens as they kept it)
         let house = appmenu::opening_house();
         let house = match appmenu::my_starter_file() {
             Some(_) => {
                 app.path = shell::new_path(&appmenu::starter_name(&house));
                 house
             }
-            None => app.in_my_standard(house),
+            None => {
+                app.camera.yaw = shell::FEDERAL_YAW;
+                app.path = shell::new_path("Federal House");
+                house
+            }
         };
         app.load_model(house);
         app.status = STARTER_LOADED.into();
