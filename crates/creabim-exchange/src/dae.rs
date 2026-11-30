@@ -776,7 +776,7 @@ pub fn lighter(d: &Detail, most: usize) -> Detail {
             .filter(|(_, of)| **of == s)
             .flat_map(|(t, _)| *t)
             .collect();
-        for t in reduce(&idx, &d.positions, k).chunks_exact(3) {
+        for t in reduce(&idx, &d.positions, k).as_chunks::<3>().0 {
             let tri = [0, 1, 2].map(|c| {
                 let i = t[c] as usize;
                 out.positions.push(d.positions[i]);
@@ -943,7 +943,7 @@ mod tests {
         assert!((x.surfaces[0].color[0] - 200.0 / 255.0).abs() < 0.01);
         let img = image::load_from_memory(&x.pictures[0]).unwrap();
         assert_eq!(img.width(), PICTURE);
-        assert!(x.uvs.iter().any(|u| *u == [1.0, 1.0]));
+        assert!(x.uvs.contains(&[1.0, 1.0]));
         // and it comes back from its file
         assert_eq!(Detail::from_bytes(&x.to_bytes()).as_ref(), Some(x));
         let (parts, looks) = light_parts(x);
