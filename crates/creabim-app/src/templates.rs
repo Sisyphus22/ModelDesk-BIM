@@ -568,8 +568,10 @@ impl CreaBimApp {
         // standard's units
         let base = if maple {
             creabim_core::starter::starter_house()
-        } else if starter {
+        } else if starter && us {
             creabim_core::ridgeline::ridgeline_house()
+        } else if starter {
+            creabim_core::metric::converted(creabim_core::ridgeline::ridgeline_house())
         } else {
             self.run_action(
                 ctx,

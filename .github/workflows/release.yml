@@ -59,7 +59,8 @@ jobs:
           New-Item -ItemType Directory -Force $name | Out-Null
           Copy-Item target/release/modeldesk-bim.exe "$name/ModelDeskBIM.exe"
           Copy-Item target/release/modeldesk.exe "$name/modeldesk-cli.exe"
-          Copy-Item LICENSE, README.md "$name/"
+          Copy-Item LICENSE, README.md, NOTICE.md "$name/"
+          Copy-Item objects "$name/objects" -Recurse
           Copy-Item docs/RELEASE_README.txt "$name/READ ME FIRST.txt"
           Compress-Archive -Path $name -DestinationPath "$name.zip"
       - name: Installer
@@ -90,7 +91,8 @@ jobs:
           mkdir -p "$name"
           cp target/release/modeldesk-bim "$name/modeldesk-bim"
           cp target/release/modeldesk "$name/modeldesk-cli"
-          cp LICENSE README.md "$name/"
+          cp LICENSE README.md NOTICE.md "$name/"
+          cp -r objects "$name/objects"
           cp docs/RELEASE_README.txt "$name/READ ME FIRST.txt"
           tar czf "$name.tar.gz" "$name"
       - name: Debian package
@@ -185,7 +187,8 @@ jobs:
 
           ## New in ModelDesk BIM
           - Eight new drawing styles: Illustration, Ink, Pen and wash, Kraft marker, Marker, Comic, Blueprint and Balsa model.
-          - Textured 3D objects from COLLADA (\`.dae\`) files: full detail in renders, light in plans and sections.
+          - Metric by default, and *Convert the whole project to metric* in the Units menu.
+          - Thirty-five textured 3D objects in the Catalogue, and your own from COLLADA (\`.dae\`) files: full detail in renders, light in plans and sections.
           - The Dusty blue and Dusk blue themes.
 
           ModelDesk BIM is a modified version of [CreaBIM](https://github.com/chopinregis/CreaBIM) by Regis Benoit Brice Nde Tene, under the GPL-3.0-or-later. See NOTICE.md. Report problems here, not to CreaBIM.

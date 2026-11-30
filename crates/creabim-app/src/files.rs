@@ -382,7 +382,7 @@ impl Default for Settings {
             edit_vertex_size: 4.0,
             setup_done: false,
             background: "creabim".into(),
-            standard: String::new(),
+            standard: "metric".into(),
             show_splash: true,
             keymap: Default::default(),
             render_day: 200.0,

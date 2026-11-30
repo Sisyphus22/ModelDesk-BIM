@@ -20,10 +20,10 @@ pub(crate) const BACKGROUNDS: [(&str, &str); 6] = [
     ("blender", "Blender"),
 ];
 
-/// The drawing standards offered at first: US first (standards plan).
+/// The drawing standards offered at first: metric first.
 pub(crate) const STANDARDS: [(&str, &str, &str); 3] = [
-    ("us", "US", "US customary: feet and inches, ANSI sheets"),
     ("metric", "Metric", "ISO: millimetres, A sheets"),
+    ("us", "US", "US customary: feet and inches, ANSI sheets"),
     ("uk", "UK", "BS 8888: millimetres, A sheets"),
 ];
 

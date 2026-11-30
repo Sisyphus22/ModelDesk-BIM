@@ -52,7 +52,9 @@ The looks they aim for:
 
 *These five pictures are concept art made for ModelDesk BIM with an AI image tool (Gendo). They are the references the styles were designed from, not output of the program.*
 
-**Textured 3D objects.** Import a COLLADA `.dae` file with its textures, from SketchUp and most 3D programs. The full model, fabric, timber and all, shows in renders and drawing styles; a light version is drawn in plans, sections and elevations, with a true plan symbol made from it. No model files are included: bring your own, and only share ones whose licence lets you.
+**Textured 3D objects.** Import a COLLADA `.dae` file with its textures, from SketchUp and most 3D programs. The full model, fabric, timber and all, shows in renders and drawing styles; a light version is drawn in plans, sections and elevations, with a true plan symbol made from it. Thirty-five come with the program, for living, dining, office, bedroom, bathroom and laundry (see [objects](objects/README.md)). Add your own, and only share ones whose licence lets you.
+
+**Metric, all the way.** New projects start in millimetres, and *Convert the whole project to metric* (in the Units menu) turns a feet-and-inches project over in one step: units, scales, type names and notes.
 
 **Two colour themes**, *Dusty blue* and *Dusk blue*, and a new look for the app.
 

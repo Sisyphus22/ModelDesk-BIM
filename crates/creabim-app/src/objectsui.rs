@@ -22,12 +22,30 @@ pub(super) struct CatalogueUi {
     category: Option<ObjectCategory>,
     filter: String,
     /// The user's own objects, read from their folder when first needed.
-    user: Option<Vec<CatalogueObject>>,
+    user: Option<Vec<std::sync::Arc<CatalogueObject>>>,
+    /// The objects that come with the program, read with them.
+    shipped: Vec<std::sync::Arc<CatalogueObject>>,
+    /// The project's object types, at the revision they were read.
+    project: Option<(u64, Vec<Row>)>,
     /// Pictures by catalogue key (and, for the project's types, revision).
     thumbs: HashMap<String, egui::TextureHandle>,
     /// The name the selection is saved under.
     save_name: String,
 }
+
+/// Where an object of the window comes from.
+#[derive(Clone, Copy, PartialEq)]
+enum From {
+    Starter,
+    /// Comes with the program, with textures.
+    Shipped,
+    User,
+    Project,
+}
+
+/// An object of the window, the project's type it is (if it is one), and
+/// where it comes from.
+type Row = (std::sync::Arc<CatalogueObject>, Option<ElementId>, From);
 
 /// What a click in the window asks for.
 enum CatAsk {
@@ -38,9 +56,47 @@ enum CatAsk {
     Reveal,
 }
 
+/// The file endings the Import dialog offers.
+const IMPORTS: &[&str] = &["dae", "DAE", "blend", "FCStd", "fcstd", "gltf", "glb"];
+
 /// The folder of the user's own catalogue.
 pub(super) fn user_dir() -> Option<PathBuf> {
     crate::files::settings_dir().map(|d| d.join("catalogue"))
+}
+
+/// The folder of the objects that come with the program, beside it: in a
+/// portable folder or the Windows install, a Mac app's Resources, or
+/// Linux's share folder. `MODELDESK_OBJECTS` names another.
+pub(super) fn shipped_dir() -> Option<PathBuf> {
+    static DIR: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| {
+        if let Some(d) = std::env::var_os("MODELDESK_OBJECTS") {
+            return Some(PathBuf::from(d));
+        }
+        let exe = std::env::current_exe().ok()?;
+        let at = exe.parent()?;
+        [
+            at.join("objects"),
+            at.join("../Resources/objects"),
+            at.join("../share/modeldesk-bim/objects"),
+        ]
+        .into_iter()
+        .find(|d| d.is_dir())
+    })
+    .clone()
+}
+
+/// The objects that come with the program, less those the user has under
+/// the same name: theirs stand in for them.
+pub(super) fn shipped_beside(
+    shipped: Vec<CatalogueObject>,
+    user: &[std::sync::Arc<CatalogueObject>],
+) -> Vec<std::sync::Arc<CatalogueObject>> {
+    shipped
+        .into_iter()
+        .filter(|c| !user.iter().any(|u| u.key == c.key))
+        .map(std::sync::Arc::new)
+        .collect()
 }
 
 /// Every catalogue object in `dir`, by name.
@@ -134,7 +190,12 @@ pub(super) fn full_of(key: &str) -> Option<std::sync::Arc<creabim_render::full::
         ),
     >;
     static KNOWN: OnceLock<Mutex<Known>> = OnceLock::new();
-    let path = full_path(&user_dir()?, key)?;
+    // the user's own first, then what comes with the program
+    let path = [user_dir(), shipped_dir()]
+        .into_iter()
+        .flatten()
+        .filter_map(|d| full_path(&d, key))
+        .find(|p| p.is_file())?;
     let when = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
     let mut known = KNOWN.get_or_init(Default::default).lock().ok()?;
     if let Some((at, full)) = known.get(&path) {
@@ -795,11 +856,38 @@ pub(super) fn object_fields(
 
 impl CreaBimApp {
     /// The user's own catalogue, read when first wanted.
-    fn user_catalogue(&mut self) -> &[CatalogueObject] {
+    fn user_catalogue(&mut self) -> Vec<std::sync::Arc<CatalogueObject>> {
         if self.catalogue.user.is_none() {
-            self.catalogue.user = Some(user_dir().map(|d| load_dir(&d)).unwrap_or_default());
+            let user = user_dir().map(|d| load_dir(&d)).unwrap_or_default();
+            let user: Vec<_> = user.into_iter().map(std::sync::Arc::new).collect();
+            let shipped = shipped_dir().map(|d| load_dir(&d)).unwrap_or_default();
+            self.catalogue.shipped = shipped_beside(shipped, &user);
+            self.catalogue.user = Some(user);
         }
-        self.catalogue.user.as_deref().unwrap_or(&[])
+        self.catalogue.user.clone().unwrap_or_default()
+    }
+
+    /// The project's own object types, read again when the model changes.
+    fn project_objects(&mut self) -> Vec<Row> {
+        let model = self.doc.model();
+        let rev = model.revision();
+        if self.catalogue.project.as_ref().map(|p| p.0) != Some(rev) {
+            let rows = creabim_core::types::types(model)
+                .into_iter()
+                .filter(|(_, _, t)| matches!(t.params, creabim_core::TypeParams::Object(_)))
+                .filter_map(|(id, name, _)| {
+                    let mut c = objects::from_type(model, id, &format!("project/{}", id.0))?;
+                    c.name = name.to_string();
+                    Some((std::sync::Arc::new(c), Some(id), From::Project))
+                })
+                .collect();
+            self.catalogue.project = Some((rev, rows));
+        }
+        self.catalogue
+            .project
+            .as_ref()
+            .map(|p| p.1.clone())
+            .unwrap_or_default()
     }
 
     /// Run a catalogue action. False when the action isn't one.
@@ -879,33 +967,33 @@ impl CreaBimApp {
             return;
         }
         // pictures of the starters, the user's own and the project's types
-        let mut shown: Vec<(CatalogueObject, Option<ElementId>, bool)> =
-            creabim_core::catalogue::starters()
-                .into_iter()
-                .map(|c| (c, None, false))
-                .collect();
-        let user: Vec<CatalogueObject> = self.user_catalogue().to_vec();
-        shown.extend(user.into_iter().map(|c| (c, None, true)));
-        let model = self.doc.model();
-        let project: Vec<(CatalogueObject, Option<ElementId>, bool)> =
-            creabim_core::types::types(model)
-                .into_iter()
-                .filter(|(_, _, t)| matches!(t.params, creabim_core::TypeParams::Object(_)))
-                .filter_map(|(id, name, _)| {
-                    let mut c = objects::from_type(model, id, &format!("project/{}", id.0))?;
-                    c.name = name.to_string();
-                    Some((c, Some(id), false))
-                })
-                .collect();
+        let user = self.user_catalogue();
+        let mut shown: Vec<Row> = creabim_core::catalogue::starters()
+            .into_iter()
+            .map(|c| (std::sync::Arc::new(c), None, From::Starter))
+            .collect();
+        let shipped = self.catalogue.shipped.iter().cloned();
+        shown.extend(shipped.map(|c| (c, None, From::Shipped)));
+        shown.extend(user.into_iter().map(|c| (c, None, From::User)));
+        let project = self.project_objects();
         let rev = self.doc.model().revision();
+        // a few pictures a frame: detailed objects take a moment each, and
+        // the window opens at once
+        let started = std::time::Instant::now();
         for (c, own, _) in shown.iter().chain(&project) {
             let key = match own {
                 Some(_) => format!("{}@{rev}", c.key),
                 None => c.key.clone(),
             };
-            self.catalogue.thumbs.entry(key).or_insert_with_key(|key| {
-                ctx.load_texture(key, thumbnail(c, THUMB), egui::TextureOptions::LINEAR)
-            });
+            if self.catalogue.thumbs.contains_key(&key) {
+                continue;
+            }
+            if started.elapsed().as_millis() > 14 {
+                ctx.request_repaint();
+                break;
+            }
+            let tex = ctx.load_texture(&key, thumbnail(c, THUMB), egui::TextureOptions::LINEAR);
+            self.catalogue.thumbs.insert(key, tex);
         }
         let selected = self.selection.all();
         let mut open = true;
@@ -947,7 +1035,7 @@ impl CreaBimApp {
                         || c.name.to_lowercase().contains(&filter)
                         || c.description.to_lowercase().contains(&filter)
                 };
-                let all: Vec<&(CatalogueObject, Option<ElementId>, bool)> =
+                let all: Vec<&Row> =
                     shown.iter().chain(&project).filter(|r| matches(&r.0)).collect();
                 let count = |k: Option<ObjectCategory>| {
                     all.iter()
@@ -978,7 +1066,7 @@ impl CreaBimApp {
                     |ui, (_, asks)| {
                         if ui
                             .button("Import…")
-                            .on_hover_text("A .blend, .FCStd, .gltf or .glb file becomes one object of your catalogue, each mesh a part in its material")
+                            .on_hover_text("A .dae (with its textures), .blend, .FCStd, .gltf or .glb file becomes one object of your catalogue, each mesh a part in its material")
                             .clicked()
                         {
                             asks.push(CatAsk::Import);
@@ -1049,14 +1137,15 @@ impl CreaBimApp {
                             });
                         };
                         for (heading, rows) in [
-                            ("Starters", shown.iter().filter(|r| !r.2).collect::<Vec<_>>()),
-                            ("Yours", shown.iter().filter(|r| r.2).collect()),
+                            ("With textures", shown.iter().filter(|r| r.2 == From::Shipped).collect::<Vec<_>>()),
+                            ("Starters", shown.iter().filter(|r| r.2 == From::Starter).collect()),
+                            ("Yours", shown.iter().filter(|r| r.2 == From::User).collect()),
                             ("In this project", project.iter().collect()),
                         ] {
                             let rows: Vec<_> = rows.into_iter().filter(|r| wanted(&r.0)).collect();
                             if rows.is_empty() {
                                 if heading == "Yours" && cat.category.is_none() && filter.is_empty() {
-                                    crate::props::empty(ui, "Yours: nothing yet. Import one from Blender, FreeCAD or glTF, or save a selection.");
+                                    crate::props::empty(ui, "Yours: nothing yet. Import one from SketchUp, Blender, FreeCAD or glTF, or save a selection.");
                                 }
                                 continue;
                             }
@@ -1067,8 +1156,8 @@ impl CreaBimApp {
                             let per = ((ui.available_width() / (THUMB as f32 + 26.0)) as usize).max(1);
                             for chunk in rows.chunks(per) {
                                 ui.horizontal_top(|ui| {
-                                    for (c, own, user) in chunk {
-                                        tile(ui, cat, c, *own, *user, asks);
+                                    for (c, own, of) in chunk {
+                                        tile(ui, cat, c, *own, *of == From::User, asks);
                                     }
                                 });
                             }
@@ -1114,10 +1203,7 @@ impl CreaBimApp {
             CatAsk::Import => {
                 let Some(path) = rfd::FileDialog::new()
                     .set_title("Import an object")
-                    .add_filter(
-                        "Objects (Blender, FreeCAD, glTF)",
-                        &["blend", "FCStd", "fcstd", "gltf", "glb"],
-                    )
+                    .add_filter("Objects (COLLADA, Blender, FreeCAD, glTF)", IMPORTS)
                     .pick_file()
                 else {
                     return;
@@ -1214,6 +1300,53 @@ impl CreaBimApp {
             },
             Err(e) => self.status = format!("Couldn't read it: {e}"),
         }
+    }
+}
+
+#[cfg(test)]
+mod shipped_tests {
+    use super::*;
+
+    #[test]
+    fn the_import_dialog_offers_every_kind_that_can_be_read() {
+        for e in creabim_exchange::catalogue::EXTENSIONS {
+            assert!(IMPORTS.iter().any(|i| i.eq_ignore_ascii_case(e)), "{e}");
+        }
+    }
+
+    /// The program's own objects: each reads, has a symbol, a picture and
+    /// a full shape that is the same size as what drawings use.
+    #[test]
+    fn every_object_that_comes_with_the_program_is_whole() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../objects");
+        let all = load_dir(&dir);
+        assert!(all.len() >= 35, "{}", all.len());
+        for c in &all {
+            assert!(!c.object.symbol.is_empty(), "{}: no plan symbol", c.name);
+            let b = std::fs::read(full_path(&dir, &c.key).unwrap()).unwrap();
+            let d = creabim_geom::fullshape::Detail::from_bytes(&b).expect("a full shape");
+            let (lo, hi) = d.bounds().unwrap();
+            let size = c.object.size();
+            for (k, s) in [size.x, size.y, size.z].into_iter().enumerate() {
+                let full = (hi[k] - lo[k]) as f64;
+                assert!(
+                    (full - s).abs() < 0.06 + 0.04 * full,
+                    "{}: {full} {s}",
+                    c.name
+                );
+            }
+            for p in &d.pictures {
+                assert!(
+                    image::load_from_memory(p).is_ok(),
+                    "{}: a broken picture",
+                    c.name
+                );
+            }
+        }
+        // one the user has under the same name stands in for it
+        let mine = std::sync::Arc::new(all[0].clone());
+        let n = all.len();
+        assert_eq!(shipped_beside(all, &[mine]).len(), n - 1);
     }
 }
 

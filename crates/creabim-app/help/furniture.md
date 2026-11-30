@@ -9,7 +9,8 @@ To try it out, open the [starter house](starter-house), or *File › New project
 Open it with *Create › Furnishing › Catalogue*, with the sofa tool on the toolbar, or with **+** on the browser's *Furniture and fixtures* group.
 
 - Pick a category along the top (Bathroom, Kitchen, Living, Dining, Bedroom, Office, Electrical, Lighting, Plumbing, Heating and ventilation, Other), or search by name.
-- **Starters** are the objects ModelDesk BIM comes with.
+- **With textures** are detailed objects ModelDesk BIM comes with, drawn with their textures in renders. They are in the `objects` folder beside the program.
+- **Starters** are the simpler objects ModelDesk BIM comes with.
 - **Yours** are the objects you imported or saved. They are kept for every project.
 - **In this project** are the project's own object types, including any read from an IFC file.
 - Click a picture to place that object. Right-click one of yours to delete it from your catalogue. Objects already placed from it stay.

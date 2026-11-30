@@ -9,6 +9,16 @@
 
 A preview shows the result. Every field, readout, dimension, tag, schedule and sheet follows at once. The choice is saved with the project and can be undone.
 
+## Convert a project to metric
+
+*Convert the whole project to metric*, at the foot of the status bar's **Units** menu, turns a project drawn in feet and inches to millimetres in one step:
+
+- its units, number formats, drawing standard and view scales;
+- the sizes in names: *Pad footing 24" × 24"* becomes *Pad footing 610 × 610*, *Partition 2×4* becomes *Partition 38×89*;
+- the words of notes: inches, feet, square feet, psf, psi, mph, R and U values.
+
+Nothing in the model moves: a wall keeps its size and is written another way. `Ctrl+Z` undoes it. Sheets keep their paper; pick an A size in a sheet's *Properties*.
+
 ## Drawing standard
 
 A project draws to a **drawing standard**: the sheet sizes it offers, the scales, and how the scales are written. Two ship:

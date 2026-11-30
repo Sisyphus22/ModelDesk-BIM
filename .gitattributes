@@ -2,3 +2,5 @@
 docs/json-format.md text eol=lf
 docs/creabim-model.schema.json text eol=lf
 examples/*.json text eol=lf
+objects/*.json -text
+objects/*.full binary

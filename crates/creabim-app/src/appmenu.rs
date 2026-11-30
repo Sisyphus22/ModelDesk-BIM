@@ -780,6 +780,11 @@ impl CreaBimApp {
         }
         items.push(Item::Separator);
         items.push(
+            Item::new("units.metric", "Convert the whole project to metric")
+                .icon("ruler")
+                .hint("Units, number formats, scales, and the sizes written in type names and notes: Pad footing 24\" × 24\" becomes 610 × 610. Nothing in the model moves. One step to undo."),
+        );
+        items.push(
             Item::new("units", "Number formats…")
                 .icon("units")
                 .hint("Project units, and how dimensions, level heads, spot levels, tags and schedules write numbers. Saved with the style pack."),
@@ -806,6 +811,35 @@ impl CreaBimApp {
                 unit_row(u).0.to_lowercase()
             ),
         );
+    }
+
+    /// Turn the project to metric: its units, formats and scales, and what
+    /// is written in names and notes.
+    pub(super) fn convert_to_metric(&mut self) {
+        let tx = creabim_core::metric::to_metric(self.doc.model());
+        if tx.ops.is_empty() {
+            self.status = "The project is in metric already.".into();
+            return;
+        }
+        let n = tx.ops.len();
+        let r = self.doc.commit(tx);
+        let units = self.doc.model().units();
+        crate::units::set(units);
+        self.plan.members.suit_units(units.is_imperial());
+        self.report(
+            r,
+            format!("Converted to metric: {n} changes, and nothing moved. Ctrl+Z to undo."),
+        );
+    }
+
+    /// A starter house in the standard picked at setup: the American one
+    /// in metric, unless US was picked.
+    pub(crate) fn in_my_standard(&self, m: creabim_core::Model) -> creabim_core::Model {
+        if self.shell.settings.standard == "us" {
+            m
+        } else {
+            creabim_core::metric::converted(m)
+        }
     }
 
     /// The application menu's actions. Returns false for any other.
@@ -842,6 +876,7 @@ impl CreaBimApp {
                     self.levels.units_open = true;
                 }
             }
+            "units.metric" => self.convert_to_metric(),
             "units.set" => {
                 if let Some(u) = arg.parse::<usize>().ok().and_then(|i| UNIT_ORDER.get(i)) {
                     self.set_unit(*u);
@@ -1874,8 +1909,8 @@ mod tests {
             .collect();
         assert_eq!(
             ids.len(),
-            12,
-            "six units, five number formats and the window: {ids:?}"
+            13,
+            "six units, five number formats, to metric and the window: {ids:?}"
         );
         let ctx = egui::Context::default();
         app.run_action(&ctx, "units.set:3");

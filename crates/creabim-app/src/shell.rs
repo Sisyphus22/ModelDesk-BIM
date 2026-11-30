@@ -2145,7 +2145,8 @@ impl CreaBimApp {
             // this version's starter house
             "new.sample" => {
                 self.path = new_path("Ridgeline House");
-                self.load_model(crate::app::appmenu::ridgeline_house());
+                let house = self.in_my_standard(crate::app::appmenu::ridgeline_house());
+                self.load_model(house);
                 self.status = STARTER_LOADED.into();
             }
             // the starter house of 1.1

@@ -40,6 +40,7 @@ pub mod linestyle;
 pub mod lot;
 pub mod marks;
 pub mod members;
+pub mod metric;
 pub mod model;
 pub mod modgen;
 pub mod modifiers;

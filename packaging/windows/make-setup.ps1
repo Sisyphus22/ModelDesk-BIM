@@ -23,7 +23,8 @@ New-Item -ItemType Directory $stage | Out-Null
 $bin = if ([IO.Path]::IsPathRooted($Target)) { $Target } else { Join-Path $root $Target }
 Copy-Item (Join-Path $bin "modeldesk-bim.exe") (Join-Path $stage "ModelDeskBIM.exe")
 Copy-Item (Join-Path $bin "modeldesk.exe") (Join-Path $stage "modeldesk-cli.exe")
-Copy-Item (Join-Path $root "LICENSE"), (Join-Path $root "README.md") $stage
+Copy-Item (Join-Path $root "LICENSE"), (Join-Path $root "README.md"), (Join-Path $root "NOTICE.md") $stage
+Copy-Item (Join-Path $root "objects") $stage -Recurse
 Copy-Item (Join-Path $root "docs\RELEASE_README.txt") (Join-Path $stage "READ ME FIRST.txt")
 Copy-Item (Join-Path $root "crates\creabim-app\assets\logo\modeldesk.ico") $stage
 Set-Content (Join-Path $stage "VERSION.txt") $version -Encoding ascii

@@ -38,6 +38,9 @@ install -m 0755 "$target_dir/modeldesk-bim" "$stage/usr/bin/modeldesk-bim"
 install -m 0755 "$target_dir/modeldesk" "$stage/usr/bin/modeldesk-cli"
 install -m 0644 crates/creabim-app/assets/logo/png/modeldesk-app-icon-512.png \
     "$stage/usr/share/icons/hicolor/512x512/apps/modeldesk-bim.png"
+install -d "$stage/usr/share/modeldesk-bim/objects"
+install -m 0644 objects/* "$stage/usr/share/modeldesk-bim/objects/"
+install -m 0644 NOTICE.md "$stage/usr/share/doc/modeldesk-bim/NOTICE.md"
 install -m 0644 LICENSE "$stage/usr/share/doc/modeldesk-bim/copyright"
 install -m 0644 README.md "$stage/usr/share/doc/modeldesk-bim/README.md"
 install -m 0644 docs/RELEASE_README.txt "$stage/usr/share/doc/modeldesk-bim/README.txt"
@@ -89,6 +92,8 @@ cp -a "%{_sourcedir}/root/." "%{buildroot}/"
 %dir %{_datadir}/doc/modeldesk-bim
 %license %{_datadir}/doc/modeldesk-bim/copyright
 %{_datadir}/doc/modeldesk-bim/README.md
+%{_datadir}/doc/modeldesk-bim/NOTICE.md
+%{_datadir}/modeldesk-bim
 %{_datadir}/doc/modeldesk-bim/README.txt
 SPEC
 

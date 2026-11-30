@@ -664,7 +664,8 @@ impl CreaBimApp {
         // behind the splash, this version's starter house (owner, MU125:
         // Maple Lane House is opened only when asked for). It was started
         // on a thread of its own before the window, so it is ready by now
-        app.load_model(appmenu::opening_house());
+        let house = app.in_my_standard(appmenu::opening_house());
+        app.load_model(house);
         app.status = STARTER_LOADED.into();
         // `creabim-app house.modeldesk` opens that file instead
         let surveys = |a: &String| groundui::is_survey_file(a);

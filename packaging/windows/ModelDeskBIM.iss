@@ -62,6 +62,8 @@ Source: "{#Stage}\ModelDeskBIM.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\modeldesk-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Stage}\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Stage}\objects\*"; DestDir: "{app}\objects"; Flags: ignoreversion
 Source: "{#Stage}\READ ME FIRST.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\VERSION.txt"; DestDir: "{app}"; Flags: ignoreversion
 
