@@ -1,6 +1,6 @@
 # Objects that come with ModelDesk BIM
 
-Thirty-five textured objects for the Catalogue: living, dining, office, bedroom, bathroom and laundry. Each is two files: a `.json` with the light shape, plan symbol and materials drawings use, and a `.full` with the textured shape renders use.
+Seventy-two textured objects for the Catalogue: living, dining, kitchen, office, bedroom, bathroom, laundry, stairs, doors and the garden. Each is two files: a `.json` with the light shape, plan symbol and materials drawings use, and a `.full` with the textured shape renders use.
 
 - **Where they are from:** supplied by the owner of this repository, who states that they may be shared. They were imported from COLLADA files with `modeldesk catalogue-import`.
 - **What was changed:** book covers, product photos, labels, logos and prints belonging to others were replaced with plain ones made for ModelDesk BIM.

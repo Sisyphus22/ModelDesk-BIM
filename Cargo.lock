@@ -900,7 +900,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-app"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "arboard",
  "bytemuck",
@@ -931,7 +931,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-blend"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "flate2",
  "ruzstd",
@@ -940,7 +940,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-cli"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "creabim-core",
  "creabim-exchange",
@@ -955,7 +955,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-core"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "glam",
  "indexmap",
@@ -967,7 +967,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-exchange"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "calamine",
  "creabim-blend",
@@ -986,7 +986,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-freecad"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "flate2",
  "roxmltree",
@@ -996,7 +996,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-geom"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "creabim-core",
  "glam",
@@ -1011,7 +1011,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-ifc"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "creabim-core",
  "creabim-geom",
@@ -1024,7 +1024,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-render"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "creabim-core",
  "creabim-geom",
@@ -1034,7 +1034,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-spec"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "creabim-core",
  "creabim-geom",
@@ -1044,7 +1044,7 @@ dependencies = [
 
 [[package]]
 name = "creabim-store"
-version = "1.4.1"
+version = "1.5.0"
 dependencies = [
  "creabim-core",
  "creabim-exchange",
