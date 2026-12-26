@@ -19,7 +19,7 @@ ModelDesk BIM is made from [CreaBIM](https://github.com/chopinregis/CreaBIM) 1.2
 
 ## Federal House
 
-The house in the starter project is a real one, in Federal, New South Wales, designed by Edition Office, who made its original plans. Valeria redrew it in CAD as a study, and the model was built from those drawings. The design remains Edition Office's: the licence of this program covers the program, and gives no rights in the design of the house. ModelDesk BIM is not made or endorsed by Edition Office.
+The house in the starter project is a real one, in Federal, New South Wales, designed by Edition Office, who made its original plans. Valerija redrew it in CAD as a study, and the model was built from those drawings. The design remains Edition Office's: the licence of this program covers the program, and gives no rights in the design of the house. ModelDesk BIM is not made or endorsed by Edition Office.
 
 ## Kept from CreaBIM
 

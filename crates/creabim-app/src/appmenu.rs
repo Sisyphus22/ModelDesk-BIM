@@ -470,7 +470,7 @@ pub(crate) const STARTER_HOUSES: [StarterHouse; 3] = [
         version: "1.4",
         name: "Federal House",
         id: "new.sample",
-        line: "A house round a sunken courtyard in Federal, Australia. Designed by Edition Office; redrawn by Valeria.",
+        line: "A house round a sunken courtyard in Federal, Australia. Designed by Edition Office; redrawn by Valerija.",
         holds: "A house on its hillside · furnished and lit · 9 sheets, metric",
         picture: include_bytes!("../assets/starters/federal-house-1.4.jpg"),
     },
@@ -536,7 +536,7 @@ pub(crate) fn starting_house() -> creabim_core::Model {
 }
 
 /// Federal House, this version's starter: a study of a house designed by
-/// Edition Office, who made its original plans, redrawn in CAD by Valeria
+/// Edition Office, who made its original plans, redrawn in CAD by Valerija
 /// and modelled from those drawings (see NOTICE.md). Kept as a deflated
 /// model file; Ridgeline House stands in should it not read.
 pub(crate) fn federal_house() -> creabim_core::Model {
